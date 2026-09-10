@@ -1,0 +1,6 @@
+{
+  "name": "SAVED TO SERVE",
+  "description": "A youth-led anti-drug movement in Kigali, Rwanda helping young people and families rebuild lives through radical honesty, faith, second chances, and verified transformation testimonies.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

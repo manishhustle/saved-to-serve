@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Radiant Warm Cream for Light Mode */
+  --color-cream: #FFFDF9;
+  --color-cream-light: #FFFFFF;
+  --color-cream-dark: #F7F3EA;
+
+  /* Soft Sand & Champagne Tones for Subtle Visual Containers */
+  --color-champagne: #F4EFE6;
+  --color-champagne-light: #F9F6F0;
+  --color-sand: #EDE5D8;
+  --color-sand-muted: #E5DAC7;
+  --color-tan: #EDE5D8;
+  --color-tan-light: #F9F6F0;
+  --color-tan-dark: #DFD2BE;
+
+  /* Rich, Premium Satin Emerald Green for Headings & Accents (#1B4332) */
+  --color-emerald-headings: #1B4332;
+  --color-emerald-deep: #132E22;
+  --color-emerald-accent: #2D6A4F;
+  --color-emerald-bright: #40916C;
+  --color-emerald-soft: #D8F3DC;
+
+  /* Deep Velvet Obsidian (#0B1A13) & Soft Matte Charcoal (#12241B, #162C21) for Dark Mode */
+  --color-obsidian: #0B1A13;
+  --color-obsidian-surface: #11231A;
+  --color-obsidian-card: #162C21;
+  --color-obsidian-border: rgba(245, 245, 240, 0.1);
+  --color-charcoal-matte: #1A3226;
+
+  /* Elegant Ivory Typography (#F5F5F0) */
+  --color-ivory: #F5F5F0;
+  --color-ivory-muted: rgba(245, 245, 240, 0.76);
+  --color-ivory-dim: rgba(245, 245, 240, 0.52);
+
+  /* Gold / Amber warmth */
+  --color-gold-warm: #E2B857;
+  --color-gold-light: #F2D07E;
+
+  /* Mapped Olive Tokens to seamlessly update all components */
+  --color-olive-950: #0B1A13; /* Deep velvet obsidian */
+  --color-olive-900: #12241B; /* Soft matte charcoal dark surface */
+  --color-olive-850: #162C21; /* Soft matte charcoal card */
+  --color-olive-800: #1B4332; /* Rich satin emerald green */
+  --color-olive-700: #255841;
+  --color-olive-600: #2D6A4F;
+  --color-olive-500: #40916C;
+  --color-olive-400: #52B788;
+  --color-olive-300: #74C69D;
+  --color-olive-200: #D8F3DC;
+  --color-olive-100: #EAF7ED;
+  --color-olive-50: #F6FCF7;
+
+  /* Editorial & Geometric Typography */
+  --font-serif: "Newsreader", "Playfair Display", Georgia, serif;
+  --font-display: "Cinzel", "Newsreader", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #FFFDF9;
+    color: #1B4332;
+  }
+
+  html.dark {
+    background-color: #0B1A13;
+    color: #F5F5F0;
+  }
+
+  body {
+    transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Editorial serif heading refinement */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.015em;
+  }
+}
+
+/* Subtle luxury card shadows and borders */
+.luxury-card-light {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(27, 67, 50, 0.08);
+  box-shadow: 0 4px 20px -2px rgba(27, 67, 50, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.luxury-card-champagne {
+  background-color: #F9F6F0;
+  border: 1px solid rgba(237, 229, 216, 0.7);
+  box-shadow: 0 4px 18px -2px rgba(27, 67, 50, 0.03);
+}
+
+.dark .luxury-card-dark {
+  background-color: #12241B;
+  border: 1px solid rgba(245, 245, 240, 0.09);
+  box-shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.35);
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes gentle-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(45, 106, 79, 0.5), 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(45, 106, 79, 0), 0 14px 30px -5px rgba(0, 0, 0, 0.4);
+  }
+}
+
+.animate-humura-pulse {
+  animation: gentle-pulse 3s infinite ease-in-out;
+}
+
+/* Custom scrollbar for chat and modal */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(27, 67, 50, 0.2);
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(245, 245, 240, 0.2);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(27, 67, 50, 0.4);
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 245, 240, 0.4);
+}
