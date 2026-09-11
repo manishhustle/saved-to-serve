@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import { ChatMessage } from "../types";
+import { generateHumuraReply, generateIntelligentFallback } from "../services/humuraEngine";
 
 export const HumuraAI: React.FC = () => {
   const { language, t } = useLanguage();
@@ -182,45 +183,97 @@ export const HumuraAI: React.FC = () => {
     if (!textToSend) setInputMessage("");
     setIsLoading(true);
 
-    try {
-      const res = await fetch("/api/humura/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          message: query,
-          language,
-          history: messages.slice(-12).map((m) => ({
-            role: m.sender === "user" ? "user" : "model",
-            content: m.text,
-          })),
-        }),
-      });
+    const historyPayload = messages.slice(-12).map((m) => ({
+      role: m.sender === "user" ? "user" : "model",
+      content: m.text,
+    }));
 
-      if (!res.ok) {
-        throw new Error("Chat request failed");
+    let replyText = "";
+
+    try {
+      // 1. Try standard /api/humura/chat (proxied by Vite in dev, Express in fullstack, or Netlify redirects)
+      try {
+        const res = await fetch("/api/humura/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: query,
+            language,
+            history: historyPayload,
+          }),
+        });
+
+        const contentType = res.headers.get("content-type") || "";
+        if (res.ok && contentType.includes("application/json")) {
+          const data = await res.json();
+          if (data && data.reply) {
+            replyText = data.reply;
+          }
+        }
+      } catch (e) {
+        console.warn("Direct /api/humura/chat attempt skipped:", e);
       }
 
-      const data = await res.json();
+      // 2. If running on Netlify and /api redirect wasn't reached, try direct Netlify Function path
+      if (!replyText) {
+        try {
+          const netlifyRes = await fetch("/.netlify/functions/humura-chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              message: query,
+              language,
+              history: historyPayload,
+            }),
+          });
+
+          const ct = netlifyRes.headers.get("content-type") || "";
+          if (netlifyRes.ok && ct.includes("application/json")) {
+            const data = await netlifyRes.json();
+            if (data && data.reply) {
+              replyText = data.reply;
+            }
+          }
+        } catch (e) {
+          console.warn("Netlify function direct attempt skipped:", e);
+        }
+      }
+
+      // 3. If client has VITE_GEMINI_API_KEY specified in Netlify or local env, query Gemini directly
+      if (!replyText) {
+        const clientApiKey = (import.meta as any).env?.VITE_GEMINI_API_KEY;
+        if (clientApiKey) {
+          try {
+            const clientResult = await generateHumuraReply(clientApiKey, query, language, historyPayload);
+            if (clientResult?.reply) {
+              replyText = clientResult.reply;
+            }
+          } catch (err) {
+            console.warn("Direct client-side Gemini fallback attempt:", err);
+          }
+        }
+      }
+
+      // 4. Guaranteed intelligent contextual knowledge engine fallback (deep contextual recovery counsel)
+      if (!replyText) {
+        replyText = generateIntelligentFallback(query, language, historyPayload);
+      }
+
       const humuraMsg: ChatMessage = {
         id: `humura-${Date.now()}`,
         sender: "humura",
-        text: data.reply || "Humura, we are here with you.",
+        text: replyText || "Humura, we are here with you.",
         timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
         isCrisis: crisisDetected,
       };
       setMessages((prev) => [...prev, humuraMsg]);
     } catch (err) {
-      console.warn("Network error, applying emergency client guidance:", err);
-      const fallbackReplies: Record<string, string> = {
-        rw: `Humura mwana wacu, kora umutima mu nda. Ntabwo uri wenyine muri ibi. Muri SAVED TO SERVE (STS), twizera ko ahahise h'umuntu ntihakwiye kugena kazoza ke. Ushobora kutwandikira mu ibanga rikomeye kuri paji yacu ya Twandikire (/contact) cyangwa ugahamagara abashinze umuryango kuri +250 734 300 113. Niba ukeneye ubutabazi bwihuse bw'ubuvuzi cyangwa gusukura umubiri (detox), dushobora kuguhuza n'ibitaro bya Caraes Ndera cyangwa CHUK.`,
-        fr: `Soyez rassuré(e), vous n'êtes pas seul(e). Chez SAVED TO SERVE (STS), nous savons que le passé d'une personne ne doit pas décider de son avenir. Vous pouvez nous écrire en toute confidentialité via notre page Contact (/contact) ou appeler directement nos cofondateurs au +250 734 300 113. Si vous avez besoin d'une orientation hospitalière d'urgence pour un sevrage médical (détox), nous vous mettons directement en relation avec l'Hôpital de Ndera ou le CHUK.`,
-        en: `Take comfort, you are not alone in this fight. At SAVED TO SERVE (STS), we stand on the truth that a person's past does not have to decide their future. You can message our co-founders completely anonymously through our Contact page (/contact) or call directly at +250 734 300 113. If acute medical detoxification or urgent crisis care is needed, STS acts as a direct bridge to Ndera Hospital and CHUK in Kigali.`,
-      };
-
+      console.warn("Unexpected chat error, using resilient recovery counsel:", err);
+      const emergencyReply = generateIntelligentFallback(query, language, historyPayload);
       const humuraMsg: ChatMessage = {
         id: `humura-${Date.now()}`,
         sender: "humura",
-        text: fallbackReplies[language] || fallbackReplies.en,
+        text: emergencyReply,
         timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
         isCrisis: crisisDetected,
       };
