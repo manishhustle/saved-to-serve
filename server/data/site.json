@@ -1,0 +1,17 @@
+{
+  "content": [
+    {
+      "id": "1",
+      "title": "Welcome to Saved To Serve",
+      "category": "General",
+      "body": "This is our primary content database row initialized successfully."
+    }
+  ],
+  "announcements": [],
+  "groups": [],
+  "settings": {
+    "siteName": "SAVED TO SERVE",
+    "tagline": "From survival to service.",
+    "location": "Kigali, Rwanda"
+  }
+}
