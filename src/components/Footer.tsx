@@ -220,7 +220,7 @@ export const Footer: React.FC = () => {
         <div className="mt-14 pt-8 border-t border-ivory/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory/40">
           <p>{t.footer.allRights}</p>
           <p className="flex items-center gap-1.5">
-            <span>Co-founded by Manishimwe Emmanuel & Bugingo Innocent</span>
+            <span>Founded by Manishimwe Emmanuel & Bugingo Innocent (Founders of SAVED TO SERVE)</span>
           </p>
         </div>
       </div>

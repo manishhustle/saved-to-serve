@@ -187,4 +187,91 @@ export const adminContentService = {
       return { success: true, url: payload.dataUrl };
     }
   },
+
+  // ==========================================
+  // Page Announcements & Anywhere Content
+  // ==========================================
+  async getAnnouncements(): Promise<PageAnnouncement[]> {
+    try {
+      const res = await fetch("/api/announcements");
+      if (!res.ok) throw new Error("Failed to fetch announcements");
+      const data = await res.json();
+      return data.announcements || [];
+    } catch (err) {
+      console.error("Error in getAnnouncements:", err);
+      const local = localStorage.getItem("sts_local_announcements");
+      if (local) {
+        try { return JSON.parse(local); } catch (e) {}
+      }
+      return [];
+    }
+  },
+
+  async createAnnouncement(
+    payload: Omit<PageAnnouncement, "id" | "createdAt">
+  ): Promise<{ success: boolean; announcement?: PageAnnouncement; error?: string }> {
+    try {
+      const res = await fetch("/api/announcements", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        return { success: true, announcement: data.announcement };
+      }
+      return { success: false, error: data.error || "Failed to create content" };
+    } catch (err: any) {
+      const fallback: PageAnnouncement = {
+        ...payload,
+        id: `notice-${Date.now()}`,
+        createdAt: new Date().toISOString().slice(0, 10),
+      };
+      const local = localStorage.getItem("sts_local_announcements");
+      const list = local ? JSON.parse(local) : [];
+      list.unshift(fallback);
+      localStorage.setItem("sts_local_announcements", JSON.stringify(list));
+      return { success: true, announcement: fallback };
+    }
+  },
+
+  async updateAnnouncement(
+    id: string,
+    updates: Partial<PageAnnouncement>
+  ): Promise<{ success: boolean; announcement?: PageAnnouncement; error?: string }> {
+    try {
+      const res = await fetch(`/api/announcements/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(updates),
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        return { success: true, announcement: data.announcement };
+      }
+      return { success: false, error: data.error || "Failed to update content" };
+    } catch (err: any) {
+      return { success: false, error: err.message || "Network error" };
+    }
+  },
+
+  async deleteAnnouncement(id: string): Promise<{ success: boolean; error?: string }> {
+    try {
+      const res = await fetch(`/api/announcements/${id}`, {
+        method: "DELETE",
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        return { success: true };
+      }
+      return { success: false, error: data.error || "Failed to delete announcement" };
+    } catch (err: any) {
+      const local = localStorage.getItem("sts_local_announcements");
+      if (local) {
+        const list = JSON.parse(local).filter((a: any) => a.id !== id);
+        localStorage.setItem("sts_local_announcements", JSON.stringify(list));
+      }
+      return { success: true };
+    }
+  },
 };

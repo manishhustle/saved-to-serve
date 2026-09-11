@@ -152,7 +152,7 @@ export const ShareStoryForm: React.FC<ShareStoryFormProps> = ({ onSuccess, isMod
       setSubmitSuccess(true);
       setSuccessMessage(
         res.message ||
-          "Your testimony was received securely for confidential review. Co-Founders Manishimwe Emmanuel and Bugingo Innocent will verify your submission before publication."
+          "Your testimony was received securely for confidential review. Founders Manishimwe Emmanuel and Bugingo Innocent (Founder of SAVED TO SERVE) will verify your submission before publication."
       );
       if (onSuccess) {
         setTimeout(() => {
@@ -246,7 +246,7 @@ export const ShareStoryForm: React.FC<ShareStoryFormProps> = ({ onSuccess, isMod
               Strict Rule of Absolute Truth & Confidential Review
             </p>
             <p className="text-[11px] leading-relaxed opacity-90">
-              To honor our sacred pledge, <strong>nothing goes public without direct co-founder review</strong>. Submissions are securely delivered to Co-Founders <strong>Manishimwe Emmanuel</strong> and <strong>Bugingo Innocent</strong> for verification. Your contact information and identity documents are never published.
+              To honor our sacred pledge, <strong>nothing goes public without direct founder review</strong>. Submissions are securely delivered to <strong>Manishimwe Emmanuel</strong> and <strong>Bugingo Innocent (Founder of SAVED TO SERVE)</strong> for verification. Your contact information and identity documents are never published.
             </p>
           </div>
         </div>
@@ -508,7 +508,7 @@ export const ShareStoryForm: React.FC<ShareStoryFormProps> = ({ onSuccess, isMod
                   Click or drag verification document here
                 </p>
                 <p className="text-[11px] text-emerald-headings/60 dark:text-ivory/50">
-                  Optional proof for Co-Founders Manishimwe Emmanuel and Bugingo Innocent
+                  Optional proof for Founders Manishimwe Emmanuel and Bugingo Innocent (Founder of SAVED TO SERVE)
                 </p>
               </div>
             </div>

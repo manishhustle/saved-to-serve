@@ -32,7 +32,7 @@ Today, as Co-Founder of SAVED TO SERVE, my calling is on the ground. We conduct 
 
 When I met Emmanuel and our small circle of recovery brothers, everything shifted. For the first time, I wasn't being scolded; I was being understood. We took responsibility for our mistakes and began building positive routines: work, accountability, prayer, and sports.
 
-Now, as Co-Founder, I walk into neighborhoods, street corners, and directly knock door-to-door to speak to parents and youth trapped in silence. Standing before them in Kigali, I look into their eyes and say: 'I was where you are. There is a way out.' Serving others is the medicine that keeps our recovery alive.`,
+Now, as Founder of SAVED TO SERVE, I walk into neighborhoods, street corners, and directly knock door-to-door to speak to parents and youth trapped in silence. Standing before them in Kigali, I look into their eyes and say: 'I was where you are. There is a way out.' Serving others is the medicine that keeps our recovery alive.`,
     scriptureOrAnchor: "Psalm 40:2 — 'He brought me up also out of a horrible pit, out of the miry clay, and set my feet upon a rock.'",
     status: "published",
     isFeatured: true,

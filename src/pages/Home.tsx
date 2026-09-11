@@ -197,7 +197,9 @@ export const Home: React.FC = () => {
                     </div>
                     <div>
                       <p className="font-bold text-xs text-emerald-headings dark:text-ivory">{item.name}</p>
-                      <p className="text-[10px] text-emerald-headings/60 dark:text-ivory-dim">Co-Founder · {item.location}</p>
+                      <p className="text-[10px] text-emerald-headings/60 dark:text-ivory-dim">
+                        {item.name === "Bugingo Innocent" ? "Founder of SAVED TO SERVE" : "Co-Founder"} · {item.location}
+                      </p>
                     </div>
                   </div>
 

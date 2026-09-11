@@ -41,8 +41,8 @@ export const Contact: React.FC = () => {
   ];
 
   const founderEmails = [
-    { email: "manishimweemmanuel57@gmail.com", name: "Manishimwe Emmanuel (Co-Founder)" },
-    { email: "buginnocent12@gmail.com", name: "Bugingo Innocent (Co-Founder)" },
+    { email: "manishimweemmanuel57@gmail.com", name: "Manishimwe Emmanuel (Founder)" },
+    { email: "buginnocent12@gmail.com", name: "Bugingo Innocent (Founder of SAVED TO SERVE)" },
   ];
 
   const handleSubmit = (e: React.FormEvent) => {

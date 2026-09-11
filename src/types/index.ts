@@ -136,9 +136,14 @@ export interface PageAnnouncement {
   id: string;
   title: string;
   message: string;
-  type: "info" | "urgent" | "event" | "outreach";
+  type: "info" | "urgent" | "event" | "outreach" | "quote" | "update";
+  targetPage?: string;
   active: boolean;
   linkText?: string;
   linkUrl?: string;
+  imageUrl?: string;
+  author?: string;
+  badge?: string;
   createdAt: string;
+  updatedAt?: string;
 }

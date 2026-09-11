@@ -12,6 +12,7 @@ import {
   CheckCheck,
   Hospital,
   ChevronDown,
+  ChevronLeft,
 } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import { ChatMessage } from "../types";
@@ -152,6 +153,22 @@ export const HumuraAI: React.FC = () => {
       setTimeout(() => inputRef.current?.focus(), 150);
     }
   }, [messages, isOpen]);
+
+  useEffect(() => {
+    const handleOpen = () => setIsOpen(true);
+    window.addEventListener("open-humura-ai", handleOpen);
+
+    if (
+      typeof window !== "undefined" &&
+      (window.location.hash === "#humura" ||
+        window.location.hash === "#chat" ||
+        window.location.search.includes("humura"))
+    ) {
+      setIsOpen(true);
+    }
+
+    return () => window.removeEventListener("open-humura-ai", handleOpen);
+  }, []);
 
   const handleResetChat = () => {
     setMessages([
@@ -298,69 +315,66 @@ export const HumuraAI: React.FC = () => {
 
   return (
     <>
-      {/* Floating Circular Trigger Button */}
-      <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3">
-        {!isOpen && (
-          <button
-            onClick={() => setIsOpen(true)}
-            className="hidden sm:inline-flex items-center gap-2.5 bg-white dark:bg-[#17212b] border border-gray-200 dark:border-white/10 px-4 py-2 rounded-full shadow-lg text-xs font-semibold text-gray-800 dark:text-white hover:shadow-xl transition-all cursor-pointer"
-          >
-            <span className="w-2.5 h-2.5 rounded-full bg-[#4fae5c] animate-pulse" />
-            <span>
-              {t.humura.title} · {language === "rw" ? "Tuguteze Amatwi" : language === "fr" ? "À Votre Écoute" : "Online Support"}
-            </span>
-          </button>
-        )}
-
+      {/* Floating Trigger Button - Small and Round (Mobile & Desktop) */}
+      <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[9990] select-none">
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className={`w-14 h-14 rounded-full flex items-center justify-center transition-all duration-200 shadow-2xl cursor-pointer ${
-            isOpen
-              ? "bg-[#2b5278] dark:bg-[#17212b] text-white rotate-90"
-              : "bg-[#2b5278] hover:bg-[#234363] text-white hover:scale-105"
-          }`}
-          aria-label="Humura AI Assistant"
-          title="Humura AI · Telegram-Style Compassionate Listener"
+          className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-tr from-[#1B4332] via-[#244b4e] to-[#2b5278] hover:brightness-110 text-white shadow-xl hover:shadow-2xl active:scale-95 transition-all duration-200 flex items-center justify-center cursor-pointer border-2 border-white/40 dark:border-white/20 ring-4 ring-[#4fae5c]/25"
+          aria-label={isOpen ? "Close Humura AI" : "Open Humura AI"}
+          title="Humura AI · 24/7 Recovery Support"
         >
           {isOpen ? (
-            <X className="w-6 h-6 -rotate-90" />
+            <X className="w-5 h-5 sm:w-6 sm:h-6 text-white transition-transform duration-200" />
           ) : (
-            <div className="relative flex items-center justify-center">
-              <Flame className="w-7 h-7 text-[#f6be3c]" />
-              <span className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-[#4fae5c] border-2 border-[#2b5278]" />
-            </div>
+            <>
+              <Flame className="w-6 h-6 sm:w-7 sm:h-7 text-[#f6be3c] transition-transform duration-200" />
+              {/* Online Pulse Indicator */}
+              <span className="absolute top-0.5 right-0.5 flex h-3 w-3">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#4fae5c] opacity-80" />
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-[#4fae5c] border-2 border-white dark:border-[#17212b]" />
+              </span>
+            </>
           )}
         </button>
       </div>
 
-      {/* Telegram-Style Chat Modal Window */}
+      {/* Telegram-Style Chat Modal Window - Fully Responsive (Fullscreen on Mobile, Floating Card on Desktop) */}
       {isOpen && (
         <div
-          className="fixed bottom-24 right-4 sm:right-6 z-50 w-[94vw] sm:w-[420px] max-h-[85vh] h-[640px] flex flex-col rounded-2xl bg-[#e4ebf1] dark:bg-[#0e1621] shadow-2xl overflow-hidden border border-gray-300/60 dark:border-white/10 animate-in fade-in slide-in-from-bottom-6 duration-200"
+          className="fixed inset-0 sm:inset-auto sm:bottom-24 sm:right-6 z-[9999] w-full sm:w-[400px] h-[100dvh] sm:h-[600px] sm:max-h-[85vh] flex flex-col rounded-none sm:rounded-3xl bg-[#e4ebf1] dark:bg-[#0e1621] shadow-2xl overflow-hidden border-0 sm:border sm:border-gray-300/60 sm:dark:border-white/10 animate-in fade-in sm:slide-in-from-bottom-6 duration-200"
           style={{
             fontFamily:
               "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
           }}
         >
           {/* Telegram Header */}
-          <div className="bg-[#ffffff] dark:bg-[#17212b] px-4 py-3 text-gray-900 dark:text-white flex items-center justify-between border-b border-gray-200 dark:border-black/30 shrink-0 select-none shadow-xs z-20">
-            <div className="flex items-center gap-3">
+          <div className="bg-[#ffffff] dark:bg-[#17212b] px-3 sm:px-4 py-3 text-gray-900 dark:text-white flex items-center justify-between border-b border-gray-200 dark:border-black/30 shrink-0 select-none shadow-xs z-20 pt-[max(0.75rem,env(safe-area-inset-top))]">
+            <div className="flex items-center gap-2 sm:gap-3">
+              {/* Mobile Back Button */}
+              <button
+                onClick={() => setIsOpen(false)}
+                className="sm:hidden p-1.5 -ml-1 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-white/10 rounded-full transition-colors cursor-pointer"
+                aria-label="Close chat"
+              >
+                <ChevronLeft className="w-6 h-6" />
+              </button>
+
               {/* Telegram Circular Avatar */}
-              <div className="relative w-10 h-10 rounded-full bg-gradient-to-tr from-[#2b5278] to-[#3a6d9b] flex items-center justify-center text-white shrink-0 shadow-xs">
+              <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-tr from-[#2b5278] to-[#3a6d9b] flex items-center justify-center text-white shrink-0 shadow-xs">
                 <Flame className="w-5 h-5 text-[#f6be3c]" />
-                <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-[#4fae5c] border-2 border-white dark:border-[#17212b]" />
+                <span className="absolute bottom-0 right-0 w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#4fae5c] border-2 border-white dark:border-[#17212b]" />
               </div>
 
               <div>
                 <div className="flex items-center gap-1.5">
-                  <h3 className="font-semibold text-[15px] leading-tight text-gray-900 dark:text-white">
+                  <h3 className="font-semibold text-sm sm:text-[15px] leading-tight text-gray-900 dark:text-white">
                     {t.humura.title}
                   </h3>
                   <span className="bg-[#2b5278]/15 dark:bg-[#2b5278]/40 text-[#2b5278] dark:text-[#64b5f6] text-[10px] font-bold px-1.5 py-0.2 rounded leading-tight">
                     bot
                   </span>
                 </div>
-                <p className="text-[12px] text-[#4fae5c] font-medium leading-tight">
+                <p className="text-[11px] sm:text-[12px] text-[#4fae5c] font-medium leading-tight">
                   {isLoading ? (
                     <span className="text-gray-500 dark:text-gray-400">typing...</span>
                   ) : (
@@ -574,8 +588,8 @@ export const HumuraAI: React.FC = () => {
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Telegram Bottom Input Bar (Completely stripped of any Helpful Inquiries) */}
-          <div className="bg-[#ffffff] dark:bg-[#17212b] p-2.5 border-t border-gray-200 dark:border-black/30 shrink-0">
+          {/* Telegram Bottom Input Bar */}
+          <div className="bg-[#ffffff] dark:bg-[#17212b] p-2.5 sm:p-3 border-t border-gray-200 dark:border-black/30 shrink-0 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
             <div className="flex items-center gap-2">
               <input
                 ref={inputRef}
@@ -591,7 +605,7 @@ export const HumuraAI: React.FC = () => {
                     : "Write a message..."
                 }
                 disabled={isLoading}
-                className="flex-1 bg-[#f0f2f5] dark:bg-[#242f3d] text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-400 rounded-full px-4 py-2.5 text-[13.5px] outline-none border border-transparent focus:border-[#2b5278]/40 dark:focus:border-[#64b5f6]/40 transition-colors"
+                className="flex-1 bg-[#f0f2f5] dark:bg-[#242f3d] text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-400 rounded-full px-4 py-2.5 text-base sm:text-[13.5px] outline-none border border-transparent focus:border-[#2b5278]/40 dark:focus:border-[#64b5f6]/40 transition-colors"
               />
 
               {/* Telegram Circular Send Button */}

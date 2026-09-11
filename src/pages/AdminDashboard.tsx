@@ -35,6 +35,7 @@ import Footer from "../components/Footer";
 import AdminProfessionalsTab from "../components/admin/AdminProfessionalsTab";
 import AdminHumuraHubTab from "../components/admin/AdminHumuraHubTab";
 import AdminMediaUploadTab from "../components/admin/AdminMediaUploadTab";
+import AdminPageContentTab from "../components/admin/AdminPageContentTab";
 
 export default function AdminDashboard() {
   const navigate = useNavigate();
@@ -59,7 +60,7 @@ export default function AdminDashboard() {
     }
   }, [isAdmin, adminUser, navigate]);
 
-  const [activeTab, setActiveTab] = useState<"pending" | "active" | "add" | "professionals" | "hub" | "upload">("pending");
+  const [activeTab, setActiveTab] = useState<"pending" | "active" | "add" | "professionals" | "hub" | "upload" | "pages">("pending");
   const [inspectingDoc, setInspectingDoc] = useState<TestimonyItem | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<TestimonyItem | null>(null);
   const [successToast, setSuccessToast] = useState<string>("");
@@ -390,6 +391,18 @@ export default function AdminDashboard() {
           >
             <Upload className="w-3.5 h-3.5" />
             <span>Upload Anything</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab("pages")}
+            className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wider uppercase transition-all cursor-pointer flex items-center gap-2 ${
+              activeTab === "pages"
+                ? "bg-emerald-headings text-cream dark:bg-ivory dark:text-obsidian shadow-xs"
+                : "bg-cream dark:bg-obsidian-card border border-sand dark:border-ivory/15 text-emerald-headings/80 dark:text-ivory/80 hover:bg-champagne"
+            }`}
+          >
+            <Layers className="w-3.5 h-3.5 text-emerald-accent dark:text-gold-warm" />
+            <span>Page Content & Announcements</span>
           </button>
         </div>
 
@@ -896,6 +909,14 @@ export default function AdminDashboard() {
         {/* TAB 6: UNIVERSAL ASSET UPLOADER */}
         {activeTab === "upload" && (
           <AdminMediaUploadTab onNotify={(msg) => setSuccessToast(msg)} />
+        )}
+
+        {/* TAB 7: PAGE CONTENT & ANYWHERE EDITOR */}
+        {activeTab === "pages" && (
+          <AdminPageContentTab
+            onNotify={(msg) => setSuccessToast(msg)}
+            adminName={adminUser.name}
+          />
         )}
 
         {/* MODAL: VERIFICATION DOCUMENT INSPECTOR */}

@@ -11,8 +11,6 @@ import {
   ExternalLink,
   RefreshCw,
   KeyRound,
-  Eye,
-  EyeOff,
 } from "lucide-react";
 import { useTestimonies, ALLOWED_COFOUNDER_EMAILS } from "../context/TestimonyContext";
 import Header from "../components/Header";
@@ -31,7 +29,6 @@ export default function AdminLogin() {
   const [generatedToken, setGeneratedToken] = useState<string>("");
   const [usePasscodeFallback, setUsePasscodeFallback] = useState<boolean>(true);
   const [passcode, setPasscode] = useState<string>("");
-  const [showPasscode, setShowPasscode] = useState<boolean>(false);
 
   // Only auto-redirect if explicitly requested via query parameter ?redirect=true
   useEffect(() => {
@@ -226,8 +223,8 @@ export default function AdminLogin() {
                       : "bg-cream/60 dark:bg-obsidian-surface border-sand dark:border-ivory/15 text-emerald-headings/80 dark:text-ivory/80 hover:bg-champagne"
                   }`}
                 >
-                  <p className="text-xs font-bold truncate">Innocent Bugingo</p>
-                  <p className="text-[10px] opacity-75 truncate">Co-Founder</p>
+                  <p className="text-xs font-bold truncate">Bugingo Innocent</p>
+                  <p className="text-[10px] opacity-75 truncate">Founder of SAVED TO SERVE</p>
                 </button>
               </div>
             </div>
@@ -408,21 +405,14 @@ export default function AdminLogin() {
                   </div>
                   <div className="relative">
                     <input
-                      type={showPasscode ? "text" : "password"}
+                      type="password"
+                      autoComplete="current-password"
                       required
                       value={passcode}
                       onChange={(e) => setPasscode(e.target.value)}
-                      placeholder="Enter your confidential secret key"
-                      className="w-full pl-4 pr-11 py-3 rounded-2xl text-xs bg-cream dark:bg-obsidian-surface border border-sand dark:border-ivory/20 text-emerald-headings dark:text-ivory focus:outline-none focus:ring-2 focus:ring-emerald-headings"
+                      placeholder="••••••••••••"
+                      className="w-full px-4 py-3 rounded-2xl text-xs bg-cream dark:bg-obsidian-surface border border-sand dark:border-ivory/20 text-emerald-headings dark:text-ivory focus:outline-none focus:ring-2 focus:ring-emerald-headings tracking-widest"
                     />
-                    <button
-                      type="button"
-                      onClick={() => setShowPasscode(!showPasscode)}
-                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-emerald-headings/60 dark:text-ivory/60 hover:text-emerald-headings dark:hover:text-ivory transition-colors cursor-pointer"
-                      title={showPasscode ? "Hide secret key" : "Show secret key"}
-                    >
-                      {showPasscode ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                    </button>
                   </div>
                 </div>
 

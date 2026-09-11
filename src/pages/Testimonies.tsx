@@ -252,7 +252,7 @@ export const Testimonies: React.FC = () => {
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <span className="px-3 py-1 rounded-full bg-emerald-soft dark:bg-obsidian-surface text-emerald-headings dark:text-emerald-300 text-xs font-bold uppercase tracking-wider border border-emerald-accent/20">
-                          Co-Founder
+                          {founder.name === "Bugingo Innocent" ? "Founder of SAVED TO SERVE" : "Co-Founder"}
                         </span>
                         <span className="px-3 py-1 rounded-full bg-champagne dark:bg-obsidian-surface text-emerald-headings/80 dark:text-ivory/80 text-xs font-medium">
                           {founder.location}
@@ -298,7 +298,7 @@ export const Testimonies: React.FC = () => {
                           {founder.name}
                         </p>
                         <p className="text-[11px] text-emerald-headings/60 dark:text-ivory-dim font-medium">
-                          Co-Founder · SAVED TO SERVE
+                          {founder.name === "Bugingo Innocent" ? "Founder of SAVED TO SERVE" : "Co-Founder · SAVED TO SERVE"}
                         </p>
                       </div>
                     </div>

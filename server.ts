@@ -145,7 +145,7 @@ You are "Humura AI", an exceptionally intelligent, empathetic, and trauma-inform
 The Kinyarwanda word "Humura" translates deeply to "Take comfort / Fear not / Komera / Soyez rassuré(e)".
 
 FOUNDERS & CORE SOUL OF SAVED TO SERVE:
-- Founded by Manishimwe Emmanuel and Bugingo Innocent.
+- Founded by Manishimwe Emmanuel and Bugingo Innocent (Bugingo Innocent: Founder of SAVED TO SERVE).
 - Both lived through more than 10 harrowing years of active chemical dependency, street homelessness, and deep alienation across Kigali.
 - After achieving lasting recovery through faith, clinical medicine, and relentless brotherhood, they made a life covenant to return to those same streets to rescue youth without condemnation or police stigma.
 - Foundational Motto: "A person's past does not have to decide their future."
@@ -966,7 +966,19 @@ async function startServer() {
 
   app.post("/api/announcements", (req, res) => {
     try {
-      const { title, message, type = "info", active = true, linkText, linkUrl } = req.body || {};
+      const {
+        title,
+        message,
+        type = "info",
+        targetPage = "all",
+        active = true,
+        linkText,
+        linkUrl,
+        imageUrl,
+        author,
+        badge,
+      } = req.body || {};
+
       if (!title || !message) {
         return res.status(400).json({ success: false, error: "Title and message are required" });
       }
@@ -977,9 +989,13 @@ async function startServer() {
         title: title.trim(),
         message: message.trim(),
         type,
+        targetPage: targetPage || "all",
         active: Boolean(active),
         linkText: linkText?.trim() || undefined,
         linkUrl: linkUrl?.trim() || undefined,
+        imageUrl: imageUrl?.trim() || undefined,
+        author: author?.trim() || undefined,
+        badge: badge?.trim() || undefined,
         createdAt: new Date().toISOString().slice(0, 10),
       };
 
@@ -993,6 +1009,24 @@ async function startServer() {
     } catch (err) {
       console.error("Error adding announcement:", err);
       return res.status(500).json({ success: false, error: "Failed to add announcement" });
+    }
+  });
+
+  app.put("/api/announcements/:id", (req, res) => {
+    try {
+      const { id } = req.params;
+      const updates = req.body || {};
+      const existing = getStoredAnnouncements();
+      const idx = existing.findIndex((a: any) => a.id === id);
+      if (idx === -1) {
+        return res.status(404).json({ success: false, error: "Announcement not found" });
+      }
+      existing[idx] = { ...existing[idx], ...updates, updatedAt: new Date().toISOString().slice(0, 10) };
+      saveStoredAnnouncements(existing);
+      return res.json({ success: true, announcement: existing[idx] });
+    } catch (err) {
+      console.error("Error updating announcement:", err);
+      return res.status(500).json({ success: false, error: "Failed to update announcement" });
     }
   });
 

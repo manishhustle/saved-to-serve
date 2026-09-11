@@ -5,6 +5,7 @@ import { useLanguage } from "../context/LanguageContext";
 import { useTheme } from "../context/ThemeContext";
 import { useTestimonies } from "../context/TestimonyContext";
 import { Language } from "../types";
+import PageAnnouncementsBanner from "./PageAnnouncementsBanner";
 
 export const Header: React.FC = () => {
   const { language, setLanguage, t } = useLanguage();
@@ -41,7 +42,8 @@ export const Header: React.FC = () => {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-cream/95 dark:bg-obsidian/95 border-b border-[#1B4332]/10 dark:border-ivory/10 transition-colors duration-400">
+    <>
+      <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-cream/95 dark:bg-obsidian/95 border-b border-[#1B4332]/10 dark:border-ivory/10 transition-colors duration-400">
       {/* Top micro banner for crisis bridge & Co-Founder Portal access */}
       <div className="bg-emerald-deep dark:bg-obsidian text-ivory text-xs py-2 px-4 border-b border-emerald-headings/20 dark:border-ivory/10">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
@@ -179,6 +181,17 @@ export const Header: React.FC = () => {
             )}
           </button>
 
+          {/* Humura AI Header Trigger */}
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent("open-humura-ai"))}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold tracking-wider text-[#2b5278] dark:text-[#64b5f6] hover:bg-[#2b5278]/10 border border-[#2b5278]/25 transition-all cursor-pointer"
+            title="Chat with Humura AI 24/7"
+          >
+            <Flame className="w-3.5 h-3.5 text-[#f6be3c]" />
+            <span>Humura AI</span>
+          </button>
+
           {/* Prominent Round "Get Help Now" Button - Compact */}
           <Link
             to="/contact"
@@ -189,12 +202,24 @@ export const Header: React.FC = () => {
           </Link>
         </div>
 
-        {/* Mobile Hamburger Toggle */}
-        <div className="flex md:hidden items-center gap-1.5">
+        {/* Mobile Header Controls */}
+        <div className="flex md:hidden items-center gap-2">
+          {/* Quick Humura AI Trigger on mobile header */}
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent("open-humura-ai"))}
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#2b5278] hover:bg-[#234363] text-white text-xs font-semibold shadow-xs cursor-pointer border border-white/20 ring-1 ring-[#4fae5c]/40"
+            aria-label="Open Humura AI"
+            title="Humura AI 24/7"
+          >
+            <Flame className="w-3.5 h-3.5 text-[#f6be3c]" />
+            <span>Humura AI</span>
+          </button>
+
           {/* Quick theme toggle on mobile */}
           <button
             onClick={toggleTheme}
-            className="w-8.5 h-8.5 rounded-full flex items-center justify-center border border-emerald-headings/25 dark:border-ivory/20 text-emerald-headings dark:text-ivory"
+            className="w-8 h-8 rounded-full flex items-center justify-center border border-emerald-headings/25 dark:border-ivory/20 text-emerald-headings dark:text-ivory"
             aria-label="Toggle Theme"
           >
             {theme === "dark" ? <Sun className="w-3.5 h-3.5 text-gold-warm" /> : <Moon className="w-3.5 h-3.5 text-emerald-headings" />}
@@ -213,6 +238,33 @@ export const Header: React.FC = () => {
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div className="md:hidden bg-cream dark:bg-obsidian border-b border-sand dark:border-ivory/10 px-6 py-6 space-y-4 shadow-xl">
+          {/* Humura AI Quick Launch Card inside Mobile Drawer */}
+          <button
+            type="button"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              window.dispatchEvent(new CustomEvent("open-humura-ai"));
+            }}
+            className="w-full flex items-center justify-between p-3 rounded-2xl bg-gradient-to-r from-[#2b5278] to-[#1e3c5a] text-white shadow-md border border-white/15 text-left cursor-pointer"
+          >
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                <Flame className="w-4 h-4 text-[#f6be3c]" />
+              </div>
+              <div>
+                <p className="text-xs font-bold flex items-center gap-1.5">
+                  <span>Humura AI Support</span>
+                  <span className="w-2 h-2 rounded-full bg-[#4fae5c] animate-pulse" />
+                </p>
+                <p className="text-[10px] text-white/80">
+                  {language === "rw" ? "Ubufasha bwa 24/7 mu ibanga" : language === "fr" ? "Soutien confidentiel 24/7" : "24/7 Confidential Listening"}
+                </p>
+              </div>
+            </div>
+            <span className="text-[11px] font-semibold bg-white/20 px-2.5 py-0.5 rounded-full">
+              Chat →
+            </span>
+          </button>
           <nav className="flex flex-col gap-1.5">
             {navLinks.map((link) => (
               <Link
@@ -273,6 +325,8 @@ export const Header: React.FC = () => {
         </div>
       )}
     </header>
+    <PageAnnouncementsBanner />
+  </>
   );
 };
 

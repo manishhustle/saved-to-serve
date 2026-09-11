@@ -81,10 +81,10 @@ export const About: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Unified Co-Founder Ground Mission Footer */}
+                {/* Unified Ground Mission Footer */}
                 <div className="mt-8 pt-5 border-t border-sand dark:border-ivory/10 flex items-center justify-between text-xs text-emerald-headings/70 dark:text-ivory-dim">
                   <span className="font-medium">Street & Door-to-Door Outreach · Kigali</span>
-                  <span className="font-semibold text-emerald-headings dark:text-gold-warm">Co-Founder</span>
+                  <span className="font-semibold text-emerald-headings dark:text-gold-warm">{founder.role}</span>
                 </div>
               </div>
             ))}

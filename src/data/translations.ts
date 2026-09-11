@@ -185,15 +185,15 @@ export const translations: Record<Language, TranslationData> = {
         },
         {
           name: "Bugingo Innocent",
-          role: "Co-Founder",
+          role: "Founder of SAVED TO SERVE",
           yearsInAddiction: "11 Years in Chemical Dependency",
           quote: "Brokenness is not the end of your identity. It is simply the place where honesty begins.",
           storyParagraphs: [
             "Eleven years of dependency taught me how quickly isolation swallows a person. In Rwandan society, shame often forces young people and their families into hiding. Parents suffer in silence; youth feel like condemned outcasts.",
             "When I hit rock bottom, I finally had to surrender my pride and accept that I could not heal alone. Through clinical detox support, community restoration, and unyielding faith, I was given a fresh slate. Rebuilding the trust of those I hurt was painful and slow, but it was real.",
-            "At SAVED TO SERVE, as Co-Founder, I focus on street outreach and door-to-door family visits. When parents are heartbroken behind closed doors, we knock, listen without judgment, and walk with them. There is always a way forward."
+            "At SAVED TO SERVE, as Founder of SAVED TO SERVE, I focus on street outreach and door-to-door family visits. When parents are heartbroken behind closed doors, we knock, listen without judgment, and walk with them. There is always a way forward."
           ],
-          currentFocus: "Co-Founder · Street outreach, door-to-door family restoration, and peer circles.",
+          currentFocus: "Founder of SAVED TO SERVE · Street outreach, door-to-door family restoration, and peer circles.",
         },
       ],
       promiseTitle: "Our Promise of Absolute Truth",
@@ -504,15 +504,15 @@ export const translations: Record<Language, TranslationData> = {
         },
         {
           name: "Bugingo Innocent",
-          role: "Co-Founder",
+          role: "Founder of SAVED TO SERVE",
           yearsInAddiction: "Imyaka 11 mu buretwa bw'ibiyobyabwenge",
           quote: "Gushenjagurika ntabwo ari iherezo ryawe. Ahubwo ni aho ukuri gutangirira.",
           storyParagraphs: [
             "Imyaka cumi n'umwe yanyigishije ukuntu kwiheba kumira umuntu vuba. Mu muryango nyarwanda, ipfunwe rikunda gutuma abasore n'imiryango yabo bikingirana mu mwijima. Ababyeyi barira mu ibanga; urubyiruko rukumva rwaraciwe.",
             "Igihe nari ngeze ku munsi wa nyuma w'akaga, nahatiwe kureka ubwibone nkemera ko ntashobora kwikiza njyenyine. Binyuze mu kwivuza no gusukura umubiri (detox), gufashwa n'umuryango, no kwizera gushikamye, nahawe amahirwe mashya. Gusana icyizere n'abo nakomerekeje byari biruhije, ariko byari ukuri.",
-            "Muri SAVED TO SERVE, nk'Umwe mu Batangije Umuryango (Co-Founder), nzirikana cyane ubutumwa bwo ku muhanda no ku nzu n'inzu. Iyo umubyeyi ampamagaye arira nijoro, mba nsobanukiwe agahinda ke n'umubabaro w'umwana we. Hahora hari inzira y'ejo heza."
+            "Muri SAVED TO SERVE, nk'Umushinga w'Umuryango (Founder of SAVED TO SERVE), nzirikana cyane ubutumwa bwo ku muhanda no ku nzu n'inzu. Iyo umubyeyi ampamagaye arira nijoro, mba nsobanukiwe agahinda ke n'umubabaro w'umwana we. Hahora hari inzira y'ejo heza."
           ],
-          currentFocus: "Co-Founder · Ubukangurambaga bwo ku muhanda, gufasha imiryango ku nzu n'inzu, no kunga ubumwe.",
+          currentFocus: "Founder of SAVED TO SERVE · Ubukangurambaga bwo ku muhanda, gufasha imiryango ku nzu n'inzu, no kunga ubumwe.",
         },
       ],
       promiseTitle: "Isezerano Ryacu ry'Ukuri Kwambaye Ubusa",
@@ -823,15 +823,15 @@ export const translations: Record<Language, TranslationData> = {
         },
         {
           name: "Bugingo Innocent",
-          role: "Cofondateur",
+          role: "Fondateur de SAVED TO SERVE",
           yearsInAddiction: "11 années de dépendance chimique",
           quote: "La brisure n'est pas la fin de votre identité. C'est simplement l'endroit où commence la vérité.",
           storyParagraphs: [
             "Onze ans de dépendance m'ont enseigné avec quelle rapidité l'isolement dévore une personne. Dans la société rwandaise, la honte pousse trop souvent les jeunes et leurs familles à se cacher. Les parents souffrent en silence ; les jeunes se sentent condamnés au rebut.",
             "Lorsque j'ai touché le fond absolu, j'ai dû abandonner ma fierté et accepter que je ne pouvais pas guérir seul. Grâce au sevrage clinique, à la restauration fraternelle et à une foi inébranlable, j'ai reçu une nouvelle page blanche. Reconstruire la confiance de ceux que j'avais blessés fut lent et exigeant, mais bien réel.",
-            "Chez SAVED TO SERVE, en tant que Cofondateur, mon cœur est dédié aux maraudes de rue et aux visites porte-à-porte auprès des familles. Quand un parent pleure en silence, nous frappons à la porte pour écouter sans jugement. Il y a toujours un chemin vers la lumière."
+            "Chez SAVED TO SERVE, en tant que Fondateur de SAVED TO SERVE, mon cœur est dédié aux maraudes de rue et aux visites porte-à-porte auprès des familles. Quand un parent pleure en silence, nous frappons à la porte pour écouter sans jugement. Il y a toujours un chemin vers la lumière."
           ],
-          currentFocus: "Cofondateur · Maraudes de rue, médiation familiale porte-à-porte et cercles de pairs.",
+          currentFocus: "Fondateur de SAVED TO SERVE · Maraudes de rue, médiation familiale porte-à-porte et cercles de pairs.",
         },
       ],
       promiseTitle: "Notre Promesse de Vérité Absolue",
