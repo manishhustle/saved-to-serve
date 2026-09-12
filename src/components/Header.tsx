@@ -6,6 +6,7 @@ import { useTheme } from "../context/ThemeContext";
 import { useTestimonies } from "../context/TestimonyContext";
 import { Language } from "../types";
 import PageAnnouncementsBanner from "./PageAnnouncementsBanner";
+import SavedToServeLogo from "./SavedToServeLogo";
 
 export const Header: React.FC = () => {
   const { language, setLanguage, t } = useLanguage();
@@ -87,8 +88,8 @@ export const Header: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-3.5 group" onClick={() => setMobileMenuOpen(false)}>
-          <div className="w-11 h-11 rounded-full bg-emerald-headings dark:bg-obsidian-surface flex items-center justify-center border border-emerald-accent/40 dark:border-ivory/20 shadow-sm transition-transform group-hover:scale-105">
-            <Flame className="w-6 h-6 text-gold-warm" />
+          <div className="shrink-0 transition-transform group-hover:scale-105">
+            <SavedToServeLogo className="w-12 h-12" animated />
           </div>
           <div>
             <div className="flex items-baseline gap-2">

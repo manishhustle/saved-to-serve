@@ -4,6 +4,7 @@ import { Flame, ArrowRight, ShieldCheck, Heart, Users, FileCheck, CheckCircle2 }
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import DailyVerse from "@/components/DailyVerse";
+import SavedToServeLogo from "@/components/SavedToServeLogo";
 import { useLanguage } from "@/context/LanguageContext";
 
 export const About: React.FC = () => {
@@ -17,6 +18,9 @@ export const About: React.FC = () => {
         <section className="bg-obsidian text-ivory px-6 py-24 sm:py-28 relative overflow-hidden border-b border-ivory/10">
           <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#d8f3dc_1px,transparent_1px)] [background-size:20px_20px]" />
           <div className="max-w-4xl mx-auto text-center relative z-10 space-y-6">
+            <div className="flex justify-center mb-2">
+              <SavedToServeLogo className="w-20 h-20 sm:w-24 sm:h-24 drop-shadow-2xl" animated />
+            </div>
             <span className="text-xs uppercase tracking-[0.3em] text-gold-warm font-semibold block">
               {t.about.badge}
             </span>

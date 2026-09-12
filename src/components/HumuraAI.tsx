@@ -17,6 +17,7 @@ import {
 import { useLanguage } from "../context/LanguageContext";
 import { ChatMessage } from "../types";
 import { generateHumuraReply, generateIntelligentFallback } from "../services/humuraEngine";
+import SavedToServeLogo from "./SavedToServeLogo";
 
 export const HumuraAI: React.FC = () => {
   const { language, t } = useLanguage();
@@ -359,9 +360,9 @@ export const HumuraAI: React.FC = () => {
                 <ChevronLeft className="w-6 h-6" />
               </button>
 
-              {/* Telegram Circular Avatar */}
-              <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-tr from-[#2b5278] to-[#3a6d9b] flex items-center justify-center text-white shrink-0 shadow-xs">
-                <Flame className="w-5 h-5 text-[#f6be3c]" />
+              {/* Saved to Serve Circular Avatar */}
+              <div className="relative w-9 h-9 sm:w-10 sm:h-10 shrink-0">
+                <SavedToServeLogo className="w-full h-full" />
                 <span className="absolute bottom-0 right-0 w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#4fae5c] border-2 border-white dark:border-[#17212b]" />
               </div>
 

@@ -36,6 +36,7 @@ import AdminProfessionalsTab from "../components/admin/AdminProfessionalsTab";
 import AdminHumuraHubTab from "../components/admin/AdminHumuraHubTab";
 import AdminMediaUploadTab from "../components/admin/AdminMediaUploadTab";
 import AdminPageContentTab from "../components/admin/AdminPageContentTab";
+import SavedToServeLogo from "../components/SavedToServeLogo";
 
 export default function AdminDashboard() {
   const navigate = useNavigate();
@@ -202,16 +203,20 @@ export default function AdminDashboard() {
           <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-accent/20 rounded-full blur-3xl pointer-events-none" />
 
           <div className="space-y-2 relative z-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cream/15 text-cream text-[11px] font-bold tracking-wider uppercase border border-cream/20">
-              <ShieldCheck className="w-3.5 h-3.5 text-gold-warm" />
-              <span>Superadmin Control Center · Verified Session</span>
+            <div className="flex items-center gap-3">
+              <SavedToServeLogo className="w-12 h-12 shrink-0 drop-shadow-md" />
+              <div>
+                <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-cream/15 text-cream text-[11px] font-bold tracking-wider uppercase border border-cream/20">
+                  <ShieldCheck className="w-3.5 h-3.5 text-gold-warm" />
+                  <span>Superadmin Control Center · Verified Session</span>
+                </div>
+                <h1 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight">
+                  SAVED TO SERVE Superadmin Dashboard
+                </h1>
+              </div>
             </div>
 
-            <h1 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight">
-              SAVED TO SERVE Superadmin Dashboard
-            </h1>
-
-            <p className="text-xs sm:text-sm text-cream/80 max-w-2xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-cream/80 max-w-2xl leading-relaxed pt-1">
               Authenticated Superadmin: <strong className="text-cream">{adminUser.name}</strong> ({adminUser.email}).
               Full management privileges enabled: verify testimonies, register professional psychologists and doctors, publish books & skill guides to HUMURA Hub, and upload assets across the platform.
             </p>

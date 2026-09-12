@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import DailyVerse from "@/components/DailyVerse";
 import bgHills from "@/assets/bg-hills.jpg";
+import SavedToServeLogo from "@/components/SavedToServeLogo";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTestimonies } from "@/context/TestimonyContext";
 
@@ -20,9 +21,9 @@ export const Home: React.FC = () => {
         className="absolute inset-0 w-full h-full object-cover opacity-25"
       />
       <div className="absolute inset-0 bg-gradient-to-br from-olive-950/95 via-olive-950/85 to-olive-950" />
-      <div className="relative z-10 w-full max-w-5xl mx-auto px-6 py-28 sm:py-36 text-center">
-        <div className="inline-flex p-3 rounded-full bg-olive-900/80 border border-amber-300/30 mb-8 shadow-inner">
-          <Flame className="w-10 h-10 text-amber-300 mx-auto" />
+      <div className="relative z-10 w-full max-w-5xl mx-auto px-6 py-24 sm:py-32 text-center">
+        <div className="flex justify-center mb-6">
+          <SavedToServeLogo className="w-24 h-24 sm:w-28 sm:h-28 drop-shadow-2xl" animated />
         </div>
         <p className="text-[11px] uppercase tracking-[0.3em] text-cream/70 mb-6 font-semibold">
           {t.subLocation}
@@ -124,7 +125,7 @@ export const Home: React.FC = () => {
             </div>
           ))}
           <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-emerald-accent/30 dark:border-ivory/20 p-8 bg-champagne/60 dark:bg-obsidian-surface/60 text-center">
-            <Flame className="w-10 h-10 text-gold-warm mb-3" />
+            <SavedToServeLogo className="w-12 h-12 mb-3 drop-shadow-sm" />
             <p className="text-xs sm:text-sm font-serif text-emerald-headings dark:text-ivory max-w-xs italic">
               "A person's past does not have to decide their future."
             </p>

@@ -15,6 +15,7 @@ import {
 import { useTestimonies, ALLOWED_COFOUNDER_EMAILS } from "../context/TestimonyContext";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import SavedToServeLogo from "../components/SavedToServeLogo";
 
 export default function AdminLogin() {
   const navigate = useNavigate();
@@ -134,6 +135,10 @@ export default function AdminLogin() {
         <div className="w-full max-w-md relative z-10 space-y-8">
           {/* Header Card / Security Notice */}
           <div className="text-center space-y-3">
+            <div className="flex justify-center mb-1">
+              <SavedToServeLogo className="w-16 h-16" animated />
+            </div>
+
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-soft dark:bg-obsidian-card border border-emerald-accent/30 dark:border-ivory/15 text-xs font-semibold uppercase tracking-wider text-emerald-headings dark:text-gold-warm shadow-xs">
               <ShieldCheck className="w-4 h-4 text-emerald-accent dark:text-gold-warm" />
               <span>Superadmin Portal · Co-Founder Access</span>

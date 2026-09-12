@@ -14,6 +14,7 @@ import {
   Lock,
 } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
+import SavedToServeLogo from "./SavedToServeLogo";
 
 export const Footer: React.FC = () => {
   const { t, language } = useLanguage();
@@ -80,9 +81,7 @@ export const Footer: React.FC = () => {
           {/* Brand & Mission Column */}
           <div className="md:col-span-5 space-y-5">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-obsidian-card flex items-center justify-center border border-ivory/20">
-                <Flame className="w-5 h-5 text-gold-warm" />
-              </div>
+              <SavedToServeLogo className="w-11 h-11 shrink-0" />
               <span className="font-serif font-bold text-2xl tracking-tight text-ivory">
                 SAVED TO SERVE
               </span>
