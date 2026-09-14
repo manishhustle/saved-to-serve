@@ -62,11 +62,19 @@ export interface TestimonyItem {
   fullStory: string;
   scriptureOrAnchor?: string;
   imageUrl?: string;
-  // Optional verification document or media uploaded by user
+  // Optional verification document or media uploaded by user or admin
   verificationFileUrl?: string;
   verificationFileName?: string;
   verificationFileType?: string;
   verificationFileSize?: string;
+  // Audio & video testimony files
+  audioUrl?: string;
+  audioFileName?: string;
+  videoUrl?: string;
+  attachmentUrl?: string;
+  attachmentName?: string;
+  attachmentType?: string;
+  attachmentSize?: string;
   status: "published" | "draft" | "pending";
   isFeatured?: boolean;
   authorEmail?: string;

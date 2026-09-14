@@ -538,6 +538,13 @@ async function startServer() {
         verificationFileName,
         verificationFileType,
         verificationFileSize,
+        audioUrl,
+        audioFileName,
+        videoUrl,
+        attachmentUrl,
+        attachmentName,
+        attachmentType,
+        attachmentSize,
         authorPhone,
         isAnonymous = false,
         status = "pending", // Default to pending review unless explicitly published by verified co-founder
@@ -552,9 +559,13 @@ async function startServer() {
         });
       }
 
-      // Check if request is authenticated as co-founder
+      // Check if request is authenticated as co-founder / superadmin
       const authHeader = req.headers.authorization || "";
-      const isCoFounderAuth = authHeader.startsWith("Bearer sts-admin-");
+      const isCoFounderAuth =
+        authHeader.startsWith("Bearer sts-admin-") ||
+        authHeader.startsWith("Bearer sts-superadmin-") ||
+        authHeader.startsWith("Bearer sts-local-token-") ||
+        authHeader.startsWith("Bearer sts_ml_");
 
       // Public submissions are STRICTLY forced to "pending" review!
       const finalStatus = isCoFounderAuth ? (status || "published") : "pending";
@@ -575,6 +586,13 @@ async function startServer() {
         verificationFileName: verificationFileName || undefined,
         verificationFileType: verificationFileType || undefined,
         verificationFileSize: verificationFileSize || undefined,
+        audioUrl: audioUrl || undefined,
+        audioFileName: audioFileName || undefined,
+        videoUrl: videoUrl || undefined,
+        attachmentUrl: attachmentUrl || undefined,
+        attachmentName: attachmentName || undefined,
+        attachmentType: attachmentType || undefined,
+        attachmentSize: attachmentSize || undefined,
         authorPhone: authorPhone ? authorPhone.trim() : undefined,
         isAnonymous: Boolean(isAnonymous),
         status: finalStatus,

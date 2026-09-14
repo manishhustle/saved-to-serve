@@ -36,6 +36,7 @@ import AdminProfessionalsTab from "../components/admin/AdminProfessionalsTab";
 import AdminHumuraHubTab from "../components/admin/AdminHumuraHubTab";
 import AdminMediaUploadTab from "../components/admin/AdminMediaUploadTab";
 import AdminPageContentTab from "../components/admin/AdminPageContentTab";
+import AdminUploadTestimonyTab from "../components/admin/AdminUploadTestimonyTab";
 import SavedToServeLogo from "../components/SavedToServeLogo";
 
 export default function AdminDashboard() {
@@ -61,7 +62,9 @@ export default function AdminDashboard() {
     }
   }, [isAdmin, adminUser, navigate]);
 
-  const [activeTab, setActiveTab] = useState<"pending" | "active" | "add" | "professionals" | "hub" | "upload" | "pages">("pending");
+  const [activeTab, setActiveTab] = useState<
+    "pending" | "active" | "upload-testimony" | "add" | "professionals" | "hub" | "upload" | "pages"
+  >("pending");
   const [inspectingDoc, setInspectingDoc] = useState<TestimonyItem | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<TestimonyItem | null>(null);
   const [successToast, setSuccessToast] = useState<string>("");
@@ -303,19 +306,19 @@ export default function AdminDashboard() {
           </button>
 
           <button
-            onClick={() => setActiveTab("add")}
+            onClick={() => setActiveTab("upload-testimony")}
             className={`p-5 rounded-3xl text-left border transition-all cursor-pointer ${
-              activeTab === "add"
+              activeTab === "upload-testimony" || activeTab === "add"
                 ? "bg-emerald-headings text-cream dark:bg-ivory dark:text-obsidian border-emerald-headings dark:border-ivory shadow-sm"
                 : "bg-cream dark:bg-obsidian-card border-sand dark:border-ivory/15 hover:bg-champagne"
             }`}
           >
             <div className="flex items-center justify-between text-xs font-semibold opacity-75">
-              <span>Direct Founder Entry</span>
-              <PlusCircle className="w-4 h-4" />
+              <span>Superadmin Upload</span>
+              <Upload className="w-4 h-4 text-gold-warm" />
             </div>
-            <p className="font-serif text-xl font-bold mt-2">Log Outreach Story</p>
-            <p className="text-[11px] opacity-75 mt-1">Street or Door-to-Door Outreaches</p>
+            <p className="font-serif text-xl font-bold mt-2">Upload Testimony</p>
+            <p className="text-[11px] opacity-75 mt-1">Story, Audio, Video & Verified Files</p>
           </button>
         </div>
 
@@ -351,15 +354,15 @@ export default function AdminDashboard() {
           </button>
 
           <button
-            onClick={() => setActiveTab("add")}
+            onClick={() => setActiveTab("upload-testimony")}
             className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wider uppercase transition-all cursor-pointer flex items-center gap-2 ${
-              activeTab === "add"
+              activeTab === "upload-testimony" || activeTab === "add"
                 ? "bg-emerald-headings text-cream dark:bg-ivory dark:text-obsidian shadow-xs"
                 : "bg-cream dark:bg-obsidian-card border border-sand dark:border-ivory/15 text-emerald-headings/80 dark:text-ivory/80 hover:bg-champagne"
             }`}
           >
-            <PlusCircle className="w-3.5 h-3.5" />
-            <span>Direct Story Entry</span>
+            <Upload className="w-3.5 h-3.5 text-gold-warm" />
+            <span>Upload Testimony</span>
           </button>
 
           <button
@@ -414,7 +417,7 @@ export default function AdminDashboard() {
         {/* TAB 1: PENDING SUBMISSIONS */}
         {activeTab === "pending" && (
           <div className="space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <h2 className="font-serif text-xl font-bold text-emerald-headings dark:text-ivory">
                   Pending Community Stories ({pendingTestimonies.length})
@@ -423,6 +426,15 @@ export default function AdminDashboard() {
                   Submissions are confidential. Carefully inspect attached verification documents before approving to ensure absolute truth.
                 </p>
               </div>
+
+              <button
+                type="button"
+                onClick={() => setActiveTab("upload-testimony")}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-headings text-cream dark:bg-ivory dark:text-obsidian text-xs font-bold uppercase tracking-wider hover:bg-emerald-deep dark:hover:bg-sand transition-all shadow-xs cursor-pointer shrink-0"
+              >
+                <Upload className="w-3.5 h-3.5 text-gold-warm" />
+                <span>Upload New Testimony</span>
+              </button>
             </div>
 
             {pendingTestimonies.length === 0 ? (
@@ -602,7 +614,7 @@ export default function AdminDashboard() {
         {/* TAB 2: ACTIVE LIVE STORIES */}
         {activeTab === "active" && (
           <div className="space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <h2 className="font-serif text-xl font-bold text-emerald-headings dark:text-ivory">
                   Active Live Testimonies ({testimonies.length})
@@ -611,6 +623,15 @@ export default function AdminDashboard() {
                   Currently displayed publicly on the SAVED TO SERVE testimonies feed. You can spotlight stories, move them to pending, or permanently remove them.
                 </p>
               </div>
+
+              <button
+                type="button"
+                onClick={() => setActiveTab("upload-testimony")}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-headings text-cream dark:bg-ivory dark:text-obsidian text-xs font-bold uppercase tracking-wider hover:bg-emerald-deep dark:hover:bg-sand transition-all shadow-xs cursor-pointer shrink-0"
+              >
+                <Upload className="w-3.5 h-3.5 text-gold-warm" />
+                <span>Upload New Testimony</span>
+              </button>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
