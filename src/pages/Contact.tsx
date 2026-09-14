@@ -35,13 +35,11 @@ export const Contact: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
 
   const realPhones = [
-    { number: "+250 734 300 113", clean: "250734300113", label: "Line 1" },
-    { number: "+250 724 359 185", clean: "250724359185", label: "Line 2" },
-    { number: "+250 781 993 342", clean: "250781993342", label: "Line 3" },
+    { number: "+250 724 359 185", clean: "250724359185", label: "Primary Direct Line" },
+    { number: "+250 781 993 342", clean: "250781993342", label: "Secondary Hotline" },
   ];
 
   const founderEmails = [
-    { email: "manishimweemmanuel57@gmail.com", name: "Manishimwe Emmanuel (Founder)" },
     { email: "buginnocent12@gmail.com", name: "Bugingo Innocent (Founder of SAVED TO SERVE)" },
   ];
 
@@ -68,7 +66,7 @@ export const Contact: React.FC = () => {
     setSubmitted(false);
   };
 
-  const mailtoLink = `mailto:manishimweemmanuel57@gmail.com,buginnocent12@gmail.com?subject=${encodeURIComponent(
+  const mailtoLink = `mailto:buginnocent12@gmail.com?subject=${encodeURIComponent(
     `[STS Safe Intake] ${formData.topic}`
   )}&body=${encodeURIComponent(
     `Sender: ${formData.isAnonymous ? "Anonymous Friend" : formData.name || "Anonymous Friend"}\nPreferred Contact: ${formData.contactMethod} (${formData.contactValue})\nTopic: ${formData.topic}\n\nMessage:\n${formData.message}`
@@ -291,7 +289,7 @@ export const Contact: React.FC = () => {
                         ? "Ubutumwa bwawe burinzwe mu ibanga rikomeye ry'abajyanama."
                         : language === "fr"
                         ? "Transmission sécurisée et strictement confidentielle."
-                        : "Encrypted and reviewed confidentially by co-founders."}
+                        : "Encrypted and reviewed confidentially by the founder."}
                     </span>
                   </div>
 
@@ -371,7 +369,7 @@ export const Contact: React.FC = () => {
                   </p>
                 </div>
 
-                {/* Direct Co-Founders Email Links */}
+                {/* Direct Founder Email Link */}
                 <div className="p-5 rounded-2xl bg-champagne dark:bg-obsidian-surface border border-emerald-accent/20 dark:border-ivory/15 space-y-3">
                   <div className="flex items-center gap-2 text-xs font-semibold text-emerald-accent dark:text-gold-warm uppercase tracking-wider">
                     <Mail className="w-4 h-4" />

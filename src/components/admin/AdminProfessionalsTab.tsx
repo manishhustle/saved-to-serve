@@ -349,7 +349,7 @@ export const AdminProfessionalsTab: React.FC<Props> = ({ onNotify }) => {
                     {editingId ? "Edit Professional Profile" : "Register Professional Help"}
                   </h3>
                   <p className="text-[11px] text-emerald-headings/60 dark:text-ivory/60">
-                    Superadmin direct control (Emmanuel & Bugingo)
+                    Superadmin direct control (Founder Bugingo Innocent)
                   </p>
                 </div>
               </div>

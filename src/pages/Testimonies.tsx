@@ -57,17 +57,17 @@ export const Testimonies: React.FC = () => {
     refreshTestimonies();
   }, [refreshTestimonies]);
 
-  // Verified Co-Founders Baseline (IDs sts-testimony-001 and sts-testimony-002)
-  const coFounders = useMemo(() => {
+  // Verified Founder Baseline (ID sts-testimony-002: Bugingo Innocent)
+  const founderTestimonies = useMemo(() => {
     return testimonies.filter(
-      (t) => (t.id === "sts-testimony-001" || t.id === "sts-testimony-002") && t.status === "published"
+      (t) => t.id === "sts-testimony-002" && t.status === "published"
     );
   }, [testimonies]);
 
   // Dynamic live collection of additional community testimonies (excluding mock/dummy data)
   const additionalTestimonies = useMemo(() => {
     return testimonies.filter((t) => {
-      if (t.id === "sts-testimony-001" || t.id === "sts-testimony-002") return false;
+      if (t.id === "sts-testimony-002") return false;
       // If not admin, only show verified published stories
       if (!isAdmin && t.status !== "published") return false;
 
@@ -161,7 +161,7 @@ export const Testimonies: React.FC = () => {
                 </p>
               </div>
 
-              {/* Action Buttons & Co-Founder Portal Shortcut */}
+              {/* Action Buttons & Founder Portal Shortcut */}
               <div className="flex flex-wrap items-center gap-3 shrink-0">
                 <button
                   onClick={() => setShowSubmitModal(true)}
@@ -193,7 +193,7 @@ export const Testimonies: React.FC = () => {
                   }`}
                 >
                   <Lock className="w-3.5 h-3.5" />
-                  <span>{isAdmin ? "Co-Founder Dashboard" : "Co-Founder Portal"}</span>
+                  <span>{isAdmin ? "Founder Dashboard" : "Founder Portal"}</span>
                 </Link>
               </div>
             </div>
@@ -214,7 +214,7 @@ export const Testimonies: React.FC = () => {
                     ? "Nta nkuru z'amahimbano. Ubuhamya bwose buva mu bikorwa byacu byo ku muhanda no gusura imiryango ku nzu n'inzu i Kigali. Twongeramo ubuhamya bwacu bw'abantu bafashijwe n'umuryango."
                     : language === "fr"
                     ? "Aucun profil fictif. Tous les témoignages proviennent directement de nos maraudes dans les rues de Kigali et de nos visites familiales porte-à-porte. Nous publions nos propres récits de transformation."
-                    : "Zero fake profiles, stock pictures, or template stories. Our foundation rests strictly on the verified testimonies of our Co-Founders and authenticated recovery journeys reviewed by leadership."}
+                    : "Zero fake profiles, stock pictures, or template stories. Our foundation rests strictly on the verified testimony of Founder Bugingo Innocent and authenticated recovery journeys reviewed by leadership."}
                 </p>
               </div>
               <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-accent dark:text-gold-warm shrink-0 self-end sm:self-auto">
@@ -224,26 +224,26 @@ export const Testimonies: React.FC = () => {
           </div>
         </section>
 
-        {/* SECTION 1: VERIFIED CO-FOUNDERS FOUNDATION */}
+        {/* SECTION 1: VERIFIED FOUNDER'S LIVING TESTIMONY */}
         <section className="py-14 border-b border-sand dark:border-ivory/10 bg-ivory/40 dark:bg-obsidian-surface/50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div className="space-y-2">
                 <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-emerald-accent dark:text-gold-warm">
                   <Sparkles className="w-4 h-4" />
-                  <span>Founding Leaders · Verified Baseline</span>
+                  <span>Founding Leader · Verified Baseline</span>
                 </div>
                 <h2 className="font-serif text-2xl sm:text-3xl font-bold text-emerald-headings dark:text-ivory">
-                  The Co-Founders' Living Testimonies
+                  The Founder's Living Testimony
                 </h2>
                 <p className="text-xs sm:text-sm text-emerald-headings/75 dark:text-ivory/70 max-w-2xl leading-relaxed">
-                  The mission of SAVED TO SERVE was born from personal redemption. These real, unaltered journeys represent the standard of absolute authenticity for our community.
+                  The mission of SAVED TO SERVE was born from personal redemption. This real, unaltered journey represents the standard of absolute authenticity for our community.
                 </p>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              {coFounders.map((founder) => (
+            <div className="grid grid-cols-1 max-w-3xl mx-auto gap-8">
+              {founderTestimonies.map((founder) => (
                 <div
                   key={founder.id}
                   className="rounded-3xl bg-cream dark:bg-obsidian-card border border-sand dark:border-ivory/15 p-7 sm:p-9 flex flex-col justify-between space-y-6 shadow-sm hover:shadow-md transition-all hover:border-emerald-accent/40"
@@ -252,7 +252,7 @@ export const Testimonies: React.FC = () => {
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <span className="px-3 py-1 rounded-full bg-emerald-soft dark:bg-obsidian-surface text-emerald-headings dark:text-emerald-300 text-xs font-bold uppercase tracking-wider border border-emerald-accent/20">
-                          {founder.name === "Bugingo Innocent" ? "Founder of SAVED TO SERVE" : "Co-Founder"}
+                          Founder of SAVED TO SERVE
                         </span>
                         <span className="px-3 py-1 rounded-full bg-champagne dark:bg-obsidian-surface text-emerald-headings/80 dark:text-ivory/80 text-xs font-medium">
                           {founder.location}
@@ -291,14 +291,14 @@ export const Testimonies: React.FC = () => {
                   <div className="pt-5 border-t border-sand dark:border-ivory/10 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-full bg-emerald-headings text-cream dark:bg-ivory dark:text-obsidian flex items-center justify-center font-bold text-xs shadow-xs">
-                        {founder.name === "Manishimwe Emmanuel" ? "ME" : "BI"}
+                        BI
                       </div>
                       <div>
                         <p className="font-bold text-sm text-emerald-headings dark:text-ivory">
                           {founder.name}
                         </p>
                         <p className="text-[11px] text-emerald-headings/60 dark:text-ivory-dim font-medium">
-                          {founder.name === "Bugingo Innocent" ? "Founder of SAVED TO SERVE" : "Co-Founder · SAVED TO SERVE"}
+                          Founder of SAVED TO SERVE
                         </p>
                       </div>
                     </div>
@@ -340,7 +340,7 @@ export const Testimonies: React.FC = () => {
                   Verified Community Healing Journeys
                 </h2>
                 <p className="text-xs sm:text-sm text-emerald-headings/70 dark:text-ivory/70 max-w-xl">
-                  Stories submitted by recovered youth and restored families, each verified through responsible co-founder review.
+                  Stories submitted by recovered youth and restored families, each verified through responsible founder review.
                 </p>
               </div>
 
@@ -569,10 +569,10 @@ export const Testimonies: React.FC = () => {
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <a
-                href="tel:+250734300113"
+                href="tel:+250724359185"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-sand dark:border-ivory/20 text-emerald-headings dark:text-ivory text-xs font-semibold uppercase tracking-wider hover:bg-champagne dark:hover:bg-obsidian-card transition-all"
               >
-                <span>Call Hotline +250 734 300 113</span>
+                <span>Call Hotline +250 724 359 185</span>
               </a>
             </div>
           </div>

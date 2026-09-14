@@ -152,7 +152,7 @@ export const ShareStoryForm: React.FC<ShareStoryFormProps> = ({ onSuccess, isMod
       setSubmitSuccess(true);
       setSuccessMessage(
         res.message ||
-          "Your testimony was received securely for confidential review. Founders Manishimwe Emmanuel and Bugingo Innocent (Founder of SAVED TO SERVE) will verify your submission before publication."
+          "Your testimony was received securely for confidential review. Founder Bugingo Innocent (Founder of SAVED TO SERVE) will verify your submission before publication."
       );
       if (onSuccess) {
         setTimeout(() => {
@@ -204,7 +204,7 @@ export const ShareStoryForm: React.FC<ShareStoryFormProps> = ({ onSuccess, isMod
             <span>Absolute Truth Guarantee</span>
           </p>
           <p className="text-[11px] leading-relaxed">
-            Every submission is held strictly in private co-founder custody. Nothing goes public without prior review. If further verification is needed, Emmanuel or Innocent will reach out confidentially.
+            Every submission is held strictly in private founder custody. Nothing goes public without prior review. If further verification is needed, Bugingo Innocent will reach out confidentially.
           </p>
         </div>
 
@@ -238,7 +238,7 @@ export const ShareStoryForm: React.FC<ShareStoryFormProps> = ({ onSuccess, isMod
           Your honest story can bring hope to a youth on Kigali's streets or an anxious family searching for a way out. We uphold the strictest standards of absolute truth and confidentiality.
         </p>
 
-        {/* Co-founder Escrow & Truth Protocol Banner */}
+        {/* Founder Escrow & Truth Protocol Banner */}
         <div className="p-4 rounded-2xl bg-amber-500/10 dark:bg-amber-950/30 border border-amber-500/30 text-amber-900 dark:text-amber-200 text-xs flex items-start gap-3">
           <ShieldCheck className="w-5 h-5 shrink-0 text-amber-600 dark:text-gold-warm mt-0.5" />
           <div className="space-y-1">
@@ -246,7 +246,7 @@ export const ShareStoryForm: React.FC<ShareStoryFormProps> = ({ onSuccess, isMod
               Strict Rule of Absolute Truth & Confidential Review
             </p>
             <p className="text-[11px] leading-relaxed opacity-90">
-              To honor our sacred pledge, <strong>nothing goes public without direct founder review</strong>. Submissions are securely delivered to <strong>Manishimwe Emmanuel</strong> and <strong>Bugingo Innocent (Founder of SAVED TO SERVE)</strong> for verification. Your contact information and identity documents are never published.
+              To honor our sacred pledge, <strong>nothing goes public without direct founder review</strong>. Submissions are securely delivered to <strong>Bugingo Innocent (Founder of SAVED TO SERVE)</strong> for verification. Your contact information and identity documents are never published.
             </p>
           </div>
         </div>
@@ -312,14 +312,14 @@ export const ShareStoryForm: React.FC<ShareStoryFormProps> = ({ onSuccess, isMod
           </div>
         </div>
 
-        {/* Private Contact Details for Co-Founders only */}
+        {/* Private Contact Details for Founder only */}
         <div className="p-4 rounded-2xl bg-champagne/50 dark:bg-obsidian-surface/60 border border-sand dark:border-ivory/15 space-y-3">
           <div className="flex items-center gap-2 text-xs font-bold text-emerald-headings dark:text-ivory">
             <Lock className="w-3.5 h-3.5 text-gold-warm" />
-            <span>Confidential Contact Details (Seen ONLY by Emmanuel & Innocent)</span>
+            <span>Confidential Contact Details (Seen ONLY by Bugingo Innocent)</span>
           </div>
           <p className="text-[11px] text-emerald-headings/70 dark:text-ivory/60">
-            Provide your phone or email so the co-founders can verify your journey privately before publishing.
+            Provide your phone or email so the founder can verify your journey privately before publishing.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -451,7 +451,7 @@ export const ShareStoryForm: React.FC<ShareStoryFormProps> = ({ onSuccess, isMod
           </label>
 
           <p className="text-[11px] text-emerald-headings/65 dark:text-ivory/65 leading-relaxed">
-            Attach a document verifying your healing journey (e.g., hospital detox note, rehab completion slip, pastor/mentor endorsement, or identity document). This document is strictly for co-founders to review and will never be published online.
+            Attach a document verifying your healing journey (e.g., hospital detox note, rehab completion slip, pastor/mentor endorsement, or identity document). This document is strictly for the founder to review and will never be published online.
           </p>
 
           <input
@@ -508,7 +508,7 @@ export const ShareStoryForm: React.FC<ShareStoryFormProps> = ({ onSuccess, isMod
                   Click or drag verification document here
                 </p>
                 <p className="text-[11px] text-emerald-headings/60 dark:text-ivory/50">
-                  Optional proof for Founders Manishimwe Emmanuel and Bugingo Innocent (Founder of SAVED TO SERVE)
+                  Optional proof for Founder Bugingo Innocent (Founder of SAVED TO SERVE)
                 </p>
               </div>
             </div>
@@ -525,7 +525,7 @@ export const ShareStoryForm: React.FC<ShareStoryFormProps> = ({ onSuccess, isMod
         <div className="pt-4 border-t border-sand dark:border-ivory/10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-[11px] text-emerald-headings/60 dark:text-ivory/50 flex items-center gap-1.5">
             <Lock className="w-3.5 h-3.5 text-gold-warm" />
-            <span>Guaranteed confidential co-founder custody</span>
+            <span>Guaranteed confidential founder custody</span>
           </p>
 
           <button

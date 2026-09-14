@@ -45,7 +45,7 @@ export const Header: React.FC = () => {
   return (
     <>
       <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-cream/95 dark:bg-obsidian/95 border-b border-[#1B4332]/10 dark:border-ivory/10 transition-colors duration-400">
-      {/* Top micro banner for crisis bridge & Co-Founder Portal access */}
+      {/* Top micro banner for crisis bridge & Founder Portal access */}
       <div className="bg-emerald-deep dark:bg-obsidian text-ivory text-xs py-2 px-4 border-b border-emerald-headings/20 dark:border-ivory/10">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-2.5">
@@ -59,11 +59,11 @@ export const Header: React.FC = () => {
             </span>
           </div>
           <div className="flex items-center gap-3.5 shrink-0">
-            {/* Superadmin / Co-Founder Login Link right in top banner */}
+            {/* Superadmin / Founder Login Link right in top banner */}
             <Link
               to={isAdmin ? "/admin-dashboard" : "/admin-login"}
               className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-gold-warm hover:text-white transition-colors bg-white/10 dark:bg-obsidian-surface px-2.5 py-0.5 rounded-full border border-gold-warm/30"
-              title="Co-Founders & Superadmin Portal"
+              title="Founder & Superadmin Portal"
             >
               {isAdmin ? (
                 <ShieldCheck className="w-3 h-3 text-gold-warm" />

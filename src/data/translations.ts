@@ -144,11 +144,11 @@ export const translations: Record<Language, TranslationData> = {
       getHelpBtn: "Get Help Now",
       ourProgramsBtn: "Our Programs",
       marqueeText: "A person's past does not have to decide their future.",
-      foundersIntroPre: "A word from the co-founders",
-      foundersIntroTitle: "We were saved from addiction, so now we live to serve.",
-      foundersIntroP1: "We are Manishimwe Emmanuel and Bugingo Innocent. Each of us spent more than ten years trapped in drug addiction, and each of us lost things we can never fully get back. We rebuilt slowly — through faith, learning, and people who refused to give up on us. SAVED TO SERVE is how we hand that same chance forward.",
+      foundersIntroPre: "A word from the founder",
+      foundersIntroTitle: "Saved from addiction, now living to serve.",
+      foundersIntroP1: "I am Bugingo Innocent, Founder of SAVED TO SERVE. I spent more than ten years trapped in drug addiction, and I lost things I can never fully get back. I rebuilt slowly — through faith, learning, and people who refused to give up on me. SAVED TO SERVE is how I hand that same chance forward.",
       foundersIntroP2: "You will find no fake numbers here, no manufactured testimonies, and no stock photos pretending to be recovery. Only the truth, and a real next step.",
-      foundersIntroBtn: "Read our story",
+      foundersIntroBtn: "Read my story",
       valuesTitle: "Our seven core values",
       valuesSubtitle: "The principles our leaders follow daily to keep this work honest and rooted in real community change.",
       values: [
@@ -165,24 +165,12 @@ export const translations: Record<Language, TranslationData> = {
       ctaBtn: "Get Help Now",
     },
     about: {
-      badge: "The Co-Founders & The Mandate",
+      badge: "The Founder & The Mandate",
       title: "Born From Darkness, Bound to Serve",
-      subtitle: "We are not distant theorists. We are two men from Kigali who spent over a decade each in the deepest valleys of chemical dependency before finding life again.",
-      foundersTitle: "Two Paths, One Collective Calling",
-      foundersSubtitle: "Read the real, unfiltered journeys of Manishimwe Emmanuel and Bugingo Innocent.",
+      subtitle: "I am not a distant theorist. I am a man from Kigali who spent over a decade in the deepest valleys of chemical dependency before finding life again.",
+      foundersTitle: "The Founder's Journey",
+      foundersSubtitle: "Read the real, unfiltered journey of Bugingo Innocent, Founder of SAVED TO SERVE.",
       founders: [
-        {
-          name: "Manishimwe Emmanuel",
-          role: "Co-Founder",
-          yearsInAddiction: "10+ Years in Substance Abuse",
-          quote: "I thought my youth was completely thrown away. But grace took my deepest shame and turned it into my life's highest calling.",
-          storyParagraphs: [
-            "For over a decade in Kigali, my life was dictated by drugs. I watched friendships crumble, educational dreams pause, and family trust erode to near nothing. The guilt of addiction is heavy; it tells you every morning that you are unworthy of a clean tomorrow.",
-            "My recovery began not with a miraculous easy fix, but when a group of faithful mentors sat across from me, looked me in the eye without judgment, and said: 'Emmanuel, your past does not own you.' Slowly, with medical discipline, daily prayer, and transparent accountability, the chains broke.",
-            "Today, as Co-Founder of STS, I walk directly into street corners, market alleys, and knock door-to-door across Kigali neighborhoods. We meet youth right where they are, speaking with zero sugarcoating: drugs will take everything you love, but you can walk out of that fire alive."
-          ],
-          currentFocus: "Co-Founder · Street outreach, door-to-door home visits, and youth recovery.",
-        },
         {
           name: "Bugingo Innocent",
           role: "Founder of SAVED TO SERVE",
@@ -217,7 +205,7 @@ export const translations: Record<Language, TranslationData> = {
           id: "street-outreach",
           title: "Street Outreach",
           tagline: "Meeting youth directly in street corners, alleys, and market gathering points",
-          description: "Emmanuel and Innocent walk directly into Kigali neighborhoods, dark corners, and street corridors where young people gather. With no condemnation, they share their own past of 10+ years trapped on the streets, listen to untold stories, distribute hydration and sustenance, and extend an immediate hand of recovery.",
+          description: "Bugingo Innocent walks directly into Kigali neighborhoods, dark corners, and street corridors where young people gather. With no condemnation, he shares his own past of 10+ years trapped on the streets, listens to untold stories, distributes hydration and sustenance, and extends an immediate hand of recovery.",
           keyActivities: [
             "Day and night walking sweeps through hotspot streets and alleys across Kigali",
             "Direct peer-to-peer intervention and active listening without police or social stigma",
@@ -232,7 +220,7 @@ export const translations: Record<Language, TranslationData> = {
           id: "door-to-door-outreach",
           title: "Door-to-Door Outreach",
           tagline: "Confidential home-by-home visits bringing hope to silent families",
-          description: "In many Rwandan homes, addiction is hidden behind closed gates due to heavy family shame and fear of neighborhood exposure. Through door-to-door visits, our co-founders knock with respect, sitting in living rooms to listen to desperate parents, de-escalate household trauma, and reach youths isolated inside their rooms.",
+          description: "In many Rwandan homes, addiction is hidden behind closed gates due to heavy family shame and fear of neighborhood exposure. Through door-to-door visits, our founder knocks with respect, sitting in living rooms to listen to desperate parents, de-escalate household trauma, and reach youths isolated inside their rooms.",
           keyActivities: [
             "Disconnecting stigma by visiting households in quiet dignity and complete confidentiality",
             "Private living-room consultations with exhausted parents and overwhelmed siblings",
@@ -262,7 +250,7 @@ export const translations: Record<Language, TranslationData> = {
           id: "school-outreach",
           title: "School Outreach",
           tagline: "Honest prevention dialogues in secondary schools & universities",
-          description: "We visit secondary schools, TVET institutions, and university campuses across Kigali and Rwandan districts. Instead of lecturing from textbooks, Emmanuel and Innocent speak with radical transparency about how addiction starts, how peer pressure deceives, and how to protect oneself.",
+          description: "We visit secondary schools, TVET institutions, and university campuses across Kigali and Rwandan districts. Instead of lecturing from textbooks, Bugingo Innocent speaks with radical transparency about how addiction starts, how peer pressure deceives, and how to protect oneself.",
           keyActivities: [
             "Interactive student assemblies addressing cannabis, synthetic drugs, and alcohol",
             "Confidential Q&A dropboxes allowing students to ask anonymous questions",
@@ -295,7 +283,7 @@ export const translations: Record<Language, TranslationData> = {
           description: "Addiction thrives in loneliness. Our weekly peer circles in Kigali bring together recovering youth to share real struggles, celebrate milestones, and lean on mentors who have walked the exact same path.",
           keyActivities: [
             "Weekly in-person safe-space sharing circles in Kigali",
-            "One-on-one recovery sponsorship with Manishimwe and Bugingo",
+            "One-on-one recovery sponsorship with Bugingo Innocent",
             "24/7 peer crisis check-ins via direct calls and WhatsApp brotherhood",
             "Recreational healthy social gatherings (sports, faith fellowships, hiking)"
           ],
@@ -372,7 +360,7 @@ export const translations: Record<Language, TranslationData> = {
         submitBtn: "Send Confidential Message",
         submitting: "Submitting securely...",
         successTitle: "Your message has been safely received.",
-        successMsg: "Thank you for taking this brave step. One of our co-founders or compassionate mentors will reach back out to you promptly through your preferred method with deep respect.",
+        successMsg: "Thank you for taking this brave step. Founder Bugingo Innocent or our compassionate mentors will reach back out to you promptly through your preferred method with deep respect.",
         sendAnother: "Send another message",
       },
       directReach: {
@@ -380,9 +368,9 @@ export const translations: Record<Language, TranslationData> = {
         locationTitle: "Kigali Gathering Center",
         locationDesc: "Gasabo District, Kigali, Rwanda (Safe meeting spaces arranged confidentially upon request)",
         phoneTitle: "Direct WhatsApp & Crisis Lines",
-        phoneDesc: "+250 734 300 113 · +250 724 359 185 · +250 781 993 342",
-        emailTitle: "Co-Founders Direct Email",
-        emailDesc: "manishimweemmanuel57@gmail.com · buginnocent12@gmail.com",
+        phoneDesc: "+250 724 359 185 · +250 781 993 342",
+        emailTitle: "Founder Direct Email",
+        emailDesc: "buginnocent12@gmail.com",
         hoursTitle: "Response Availability",
         hoursDesc: "Crisis inquiries monitored 24/7; general inquiries responded to within 12 hours.",
       },
@@ -400,14 +388,14 @@ export const translations: Record<Language, TranslationData> = {
         "I feel trapped in drugs and don't know where to start.",
         "How can I talk to my parents without them disowning me?",
         "Where can someone get medical detox in Kigali?",
-        "Can I speak with Emmanuel or Innocent privately?",
+        "Can I speak with Innocent privately?",
       ],
       crisisHelpBtn: "Emergency & Hospital Guidance",
       contactFormBtn: "Open Private Contact Form",
     },
     dailyVerse: {
       title: "Verse of Grace & Second Chances",
-      subtitle: "Words that anchored Emmanuel and Innocent in their darkest seasons.",
+      subtitle: "Words that anchored Bugingo Innocent in his darkest seasons.",
       verses: [
         {
           text: "Therefore, if anyone is in Christ, the new creation has come: The old has gone, the new is here!",
@@ -463,11 +451,11 @@ export const translations: Record<Language, TranslationData> = {
       getHelpBtn: "Bona Ubufasha Nonaha",
       ourProgramsBtn: "Gahunda Zacu",
       marqueeText: "Ahahise h’umuntu ntihakwiye kugena kazoza ke.",
-      foundersIntroPre: "Ijambo ry'abatangije umuryango",
-      foundersIntroTitle: "Twarakijijwe ububata bw'ibiyobyabwenge, ubu tubereyeho gukorera abandi.",
-      foundersIntroP1: "Turi Manishimwe Emmanuel na Bugingo Innocent. Buri wese muri twe yamaze imyaka irenga icumi yaraheze mu bubata bw'ibiyobyabwenge, kandi buri wese yatakaje ibintu bitazigera bigaruka byose. Twongeye kwiyubaka gahoro gahoro — binyuze mu kwizera, kwiga, no gufashwa n'abantu banze kudutererana. SAVED TO SERVE ni uburyo dusangiza ayo mahirwe abandi.",
+      foundersIntroPre: "Ijambo ry'umushinga w'umuryango",
+      foundersIntroTitle: "Narakijijwe ububata bw'ibiyobyabwenge, ubu mbereyeho gukorera abandi.",
+      foundersIntroP1: "Ndi Bugingo Innocent, Umushinga wa SAVED TO SERVE. Namaze imyaka irenga icumi naraheze mu bubata bw'ibiyobyabwenge, kandi natakaje ibintu bitazigera bigaruka byose. Nongeye kwiyubaka gahoro gahoro — binyuze mu kwizera, kwiga, no gufashwa n'abantu banze kudutererana. SAVED TO SERVE ni uburyo nsangiza ayo mahirwe abandi.",
       foundersIntroP2: "Hano ntabwo uzahasanga imibare y'amahimbano, ubuhamya bwacuzwe, cyangwa amafoto y'abanyamahanga bishushanya gukira. Ahubwo uzasanga ukuri nyako, n'intambwe ifatika yo gutera.",
-      foundersIntroBtn: "Soma inkuru yacu",
+      foundersIntroBtn: "Soma inkuru yanjye",
       valuesTitle: "Indangagaciro zacu ndakuka ndwi",
       valuesSubtitle: "Amahame abayobozi bacu bagenderaho buri munsi kugira ngo uyu murimo ukomeze kuba uw'ukuri no guhindura umuryango nyarwanda.",
       values: [
@@ -484,24 +472,12 @@ export const translations: Record<Language, TranslationData> = {
       ctaBtn: "Bona Ubufasha Nonaha",
     },
     about: {
-      badge: "Abatangije Umuryango & Intego",
-      title: "Twaravutse mu Mwijima, Ubu Twihebeye Gukorera Abandi",
-      subtitle: "Ntabwo turi impuguke zivugira ibyo zitazi. Turi abasore babiri b'i Kigali bamaze buri wese imyaka irenga 10 mu manga y'ibiyobyabwenge mbere yo kubona ubuzima bushya.",
-      foundersTitle: "Inzira Ebyiri, Guhamagarwa Kumwe",
-      foundersSubtitle: "Soma inkuru nyakuri z'ubuzima bwa Manishimwe Emmanuel na Bugingo Innocent.",
+      badge: "Umushinga w'Umuryango & Intego",
+      title: "Naravutse mu Mwijima, Ubu Ndihebeye Gukorera Abandi",
+      subtitle: "Ntabwo ndi impuguke yivugira ibyo itazi. Ndi umugabo w'i Kigali wamaze imyaka irenga 10 mu manga y'ibiyobyabwenge mbere yo kubona ubuzima bushya.",
+      foundersTitle: "Urugendo rw'Umushinga w'Umuryango",
+      foundersSubtitle: "Soma inkuru nyakuri y'ubuzima bwa Bugingo Innocent, Umushinga wa SAVED TO SERVE.",
       founders: [
-        {
-          name: "Manishimwe Emmanuel",
-          role: "Co-Founder",
-          yearsInAddiction: "Imyaka irenga 10 mu bubata bw'ibiyobyabwenge",
-          quote: "Natekerezaga ko ubusore bwanjye burangiye burundu. Ariko ubuntu bw'Imana bwakuye ipfunwe ryanjye rikomeye burihinduramo umurimo w'agaciro mu buzima bwanjye.",
-          storyParagraphs: [
-            "Mu gihe kirenga imyaka icumi i Kigali, ubuzima bwanjye bwayoborwaga n'ibiyobyabwenge. Nabonye ubushuti busenyuka, amashuri ahagarara, n'icyizere cy'umuryango kiyoyoka burundu. Icyaha cy'ububata kiraremerera; cyakubwiraga buri gitondo ko udakwiye ejo heza.",
-            "Gukira kwanjye ntikwatangiye mu buryo bw'igitangaza bwihuse, ahubwo byatangiye ubwo abajyanama bizerwa bandebaga mu maso nta guca urubanza bakambwira bati: 'Emmanuel, ahahise hawe ntihakugenza.' Gahoro gahoro, binyuze mu kwivuza neza, isengesho rya buri munsi, no kugaragaza ukuri, iminyururu yaracitse.",
-            "Uyu munsi, nk'Umwe mu Batangije STS (Co-Founder), nsohoka mu mihanda no mu ngo z'abaturage ku nzu n'inzu i Kigali. Mbwira urubyiruko nta kurunda amagambo: ibiyobyabwenge bizatwara ibyo ukunda byose, ariko ushobora gusohoka muri uwo muriro uri muzima."
-          ],
-          currentFocus: "Co-Founder · Ubukangurambaga bwo ku muhanda, gusura imiryango ku nzu n'inzu, no gukiza ubuzima.",
-        },
         {
           name: "Bugingo Innocent",
           role: "Founder of SAVED TO SERVE",
@@ -536,7 +512,7 @@ export const translations: Record<Language, TranslationData> = {
           id: "street-outreach",
           title: "Ibikorwa byo mu Muhanda (Street Outreach)",
           tagline: "Gusanga urubyiruko aho ruri mu muhanda, mu masanteri no mu tuyira tw'i Kigali",
-          description: "Emmanuel na Innocent bajya mu tuyira no mu mfuruka z'imihanda aho urubyiruko ruhurira mu bwigunge bw'ibiyobyabwenge. Nta guca urubanza, bababwira inkuru y'imyaka 10+ bamaze mu mwijima, bakabatega amatwi kandi bakabafasha kubona inzira yo gukira.",
+          description: "Bugingo Innocent ajya mu tuyira no mu mfuruka z'imihanda aho urubyiruko ruhurira mu bwigunge bw'ibiyobyabwenge. Nta guca urubanza, ababwira inkuru y'imyaka 10+ yamaze mu mwijima, akabatega amatwi kandi akabafasha kubona inzira yo gukira.",
           keyActivities: [
             "Kugenda mu mirenge no mu muhanda ijoro n'amanywa gusura urubyiruko ruri mu kaga",
             "Kuganira n'urubyiruko nta gitsure cyangwa ipfunwe, babereka ko gukira bishoboka",
@@ -551,7 +527,7 @@ export const translations: Record<Language, TranslationData> = {
           id: "door-to-door-outreach",
           title: "Gusura Ingo ku Nzu n'Inzu (Door-to-Door Outreach)",
           tagline: "Gusanga imiryango mu ngo mu ibanga no kubazanamo ibyiringiro bishya",
-          description: "Mu ngo nyinshi mu Rwanda, ibiyobyabwenge bihishwa mu ngo kubera ipfunwe n'ubwoba bw'uko abaturanyi babimenya. Binyuze mu gusura inzu ku yindi, abashinze STS bakomanga mu kinyabupfura, bakicara mu nzu bakaganira n'ababyeyi bihebye ndetse n'urubyiruko rwihebye mu byumba byabo.",
+          description: "Mu ngo nyinshi mu Rwanda, ibiyobyabwenge bihishwa mu ngo kubera ipfunwe n'ubwoba bw'uko abaturanyi babimenya. Binyuze mu gusura inzu ku yindi, umushinga wa STS akomanga mu kinyabupfura, akicara mu nzu akaganira n'ababyeyi bihebye ndetse n'urubyiruko rwihebye mu byumba byabo.",
           keyActivities: [
             "Gukuraho ipfunwe binyuze mu gusura ingo mu kinyabupfura n'ibanga ryuzuye",
             "Kuganira n'ababyeyi n'abavandimwe barihebye batazi icyo gukora",
@@ -581,7 +557,7 @@ export const translations: Record<Language, TranslationData> = {
           id: "school-outreach",
           title: "Gusura Amashuri",
           tagline: "Ibiganiro bitaziguye byo gukumira mu mashuri yisumbuye na kaminuza",
-          description: "Dusanga abanyeshuri mu mashuri yisumbuye, ay'imyuga (TVET), na kaminuza i Kigali no mu ntara. Aho kwigisha ibyo mu bitabo gusa, Emmanuel na Innocent bavuga bafite ubuhamya bw'ukuri ku buryo ibiyobyabwenge bitangira n'uko umuntu abyirinda.",
+          description: "Dusanga abanyeshuri mu mashuri yisumbuye, ay'imyuga (TVET), na kaminuza i Kigali no mu ntara. Aho kwigisha ibyo mu bitabo gusa, Bugingo Innocent avuga afite ubuhamya bw'ukuri ku buryo ibiyobyabwenge bitangira n'uko umuntu abyirinda.",
           keyActivities: [
             "Ibiganiro n'abanyeshuri ku kanyafu, urumogi, ibinini binyuranye na alukolo",
             "Agasanduku k'ibanga ko gutangamo ibibazo nta gutinya",
@@ -691,7 +667,7 @@ export const translations: Record<Language, TranslationData> = {
         submitBtn: "Ohereza Ubutumwa mu Ibanga",
         submitting: "Birimo koherezwa mu mutekano...",
         successTitle: "Ubutumwa bwawe bwakiriwe neza mu mutekano.",
-        successMsg: "Urakoze ku butwari bwo gutera iyi ntambwe. Umwe mu batangije umuryango cyangwa abajyanama bacu azakuvugisha vuba ku buryo wahisemo mu cyubahiro cyinshi.",
+        successMsg: "Urakoze ku butwari bwo gutera iyi ntambwe. Bugingo Innocent Umushinga wa STS cyangwa abajyanama bacu azakuvugisha vuba ku buryo wahisemo mu cyubahiro cyinshi.",
         sendAnother: "Ohereza ubundi butumwa",
       },
       directReach: {
@@ -699,9 +675,9 @@ export const translations: Record<Language, TranslationData> = {
         locationTitle: "Ibiro n'Aho Duhurira i Kigali",
         locationDesc: "Akarere ka Gasabo, Kigali, Rwanda (Ibiganiro by'ibanga bitegurwa ku bwumvikane)",
         phoneTitle: "WhatsApp & Imirongo y'Ubutabazi Bwihuse",
-        phoneDesc: "+250 734 300 113 · +250 724 359 185 · +250 781 993 342",
-        emailTitle: "Imeli y'Abatangije Umuryango",
-        emailDesc: "manishimweemmanuel57@gmail.com · buginnocent12@gmail.com",
+        phoneDesc: "+250 724 359 185 · +250 781 993 342",
+        emailTitle: "Imeli y'Umushinga w'Umuryango",
+        emailDesc: "buginnocent12@gmail.com",
         hoursTitle: "Amasaha yo Gusubiza",
         hoursDesc: "Ubutabazi bwihuse bukurikiranwa amasaha 24/7; ubutumwa busanzwe busubizwa mu masaha 12.",
       },
@@ -719,14 +695,14 @@ export const translations: Record<Language, TranslationData> = {
         "Numva nafunzwe n'ibiyobyabwenge, ntabwo nzi aho nazahera.",
         "Nabwira ababyeyi banjye nte ibyo ndimo ntatinya ko banyirukana?",
         "Ni he umuntu yakwisukuriramo umubiri (detox) mu Rwanda?",
-        "Nshobora kuvugana na Emmanuel cyangwa Innocent mu ibanga?",
+        "Nshobora kuvugana na Innocent mu ibanga?",
       ],
       crisisHelpBtn: "Ubutabazi Bwihuse & Ibitaro",
       contactFormBtn: "Fungura Urupapuro rw'Ibanga",
     },
     dailyVerse: {
       title: "Umurongo w'Ubuntu n'Amahirwe Mashya",
-      subtitle: "Amagambo yashoboje Emmanuel na Innocent guhagarara bemye mu bihe by'umwijima.",
+      subtitle: "Amagambo yashoboje Bugingo Innocent guhagarara bemye mu bihe by'umwijima.",
       verses: [
         {
           text: "Noneho rero, umuntu wese iyo ari muri Kristo aba abaye icyaremwe gishya: ibya kera biba bishize, dore byose biba bihindutse bishya!",
@@ -782,11 +758,11 @@ export const translations: Record<Language, TranslationData> = {
       getHelpBtn: "Obtenir de l'Aide",
       ourProgramsBtn: "Nos Programmes",
       marqueeText: "Le passé d'une personne ne doit pas décider de son avenir.",
-      foundersIntroPre: "Un mot des cofondateurs",
-      foundersIntroTitle: "Nous avons été sauvés de l'addiction, alors nous vivons pour servir.",
-      foundersIntroP1: "Nous sommes Manishimwe Emmanuel et Bugingo Innocent. Chacun de nous a passé plus de dix ans enfermé dans la toxicomanie, et chacun de nous a perdu des choses irremplaçables. Nous nous sommes reconstruits pas à pas — grâce à la foi, à l'apprentissage et à des personnes qui ont refusé de nous abandonner. SAVED TO SERVE est notre manière de transmettre cette même chance.",
+      foundersIntroPre: "Un mot du fondateur",
+      foundersIntroTitle: "J'ai été sauvé de l'addiction, alors je vis pour servir.",
+      foundersIntroP1: "Je suis Bugingo Innocent, Fondateur de SAVED TO SERVE. J'ai passé plus de dix ans enfermé dans la toxicomanie, et j'ai perdu des choses irremplaçables. Je me suis reconstruit pas à pas — grâce à la foi, à l'apprentissage et à des personnes qui ont refusé de m'abandonner. SAVED TO SERVE est ma manière de transmettre cette même chance.",
       foundersIntroP2: "Vous ne trouverez ici aucun faux chiffre, aucun témoignage monté de toutes pièces et aucune photo d'agence feignant la guérison. Seulement la vérité pure, et une vraie étape à franchir.",
-      foundersIntroBtn: "Lire notre histoire",
+      foundersIntroBtn: "Lire mon histoire",
       valuesTitle: "Nos sept valeurs fondamentales",
       valuesSubtitle: "Les principes que nos leaders appliquent au quotidien pour garder cette mission intègre et ancrée dans le changement communautaire.",
       values: [
@@ -803,24 +779,12 @@ export const translations: Record<Language, TranslationData> = {
       ctaBtn: "Obtenir de l'Aide",
     },
     about: {
-      badge: "Les Cofondateurs & Le Mandat",
-      title: "Nés des Ténèbres, Dévoués à Servir",
-      subtitle: "Nous ne sommes pas de lointains théoriciens. Nous sommes deux hommes de Kigali ayant chacun traversé plus d'une décennie dans les abîmes de la dépendance avant de retrouver la vie.",
-      foundersTitle: "Deux Parcours, Un Unique Appel",
-      foundersSubtitle: "Découvrez les témoignages sans filtre de Manishimwe Emmanuel et Bugingo Innocent.",
+      badge: "Le Fondateur & Le Mandat",
+      title: "Né des Ténèbres, Dévoué à Servir",
+      subtitle: "Je ne suis pas un lointain théoricien. Je suis un homme de Kigali ayant traversé plus d'une décennie dans les abîmes de la dépendance avant de retrouver la vie.",
+      foundersTitle: "Le Parcours du Fondateur",
+      foundersSubtitle: "Découvrez le témoignage sans filtre de Bugingo Innocent, Fondateur de SAVED TO SERVE.",
       founders: [
-        {
-          name: "Manishimwe Emmanuel",
-          role: "Cofondateur",
-          yearsInAddiction: "Plus de 10 ans dans l'addiction aux drogues",
-          quote: "Je croyais ma jeunesse irrémédiablement gâchée. Mais la grâce a pris ma honte la plus profonde pour en faire la mission suprême de ma vie.",
-          storyParagraphs: [
-            "Pendant plus d'une décennie à Kigali, ma vie a été dictée par les substances. J'ai vu mes amitiés s'écrouler, mes études s'interrompre et la confiance de ma famille disparaître. La culpabilité de l'addiction est écrasante ; elle vous murmure chaque matin que vous ne méritez pas un avenir pur.",
-            "Mon rétablissement n'a pas commencé par une formule magique facile, mais lorsqu'un groupe de mentors dévoués m'a regardé droit dans les yeux, sans jugement, pour me dire : 'Emmanuel, ton passé ne te possède pas.' Peu à peu, avec une discipline médicale, la prière quotidienne et une transparence totale, les chaînes se sont brisées.",
-            "Aujourd'hui, en tant que Cofondateur de STS, je vais directement dans les rues, les ruelles et de porte-à-porte dans les quartiers de Kigali. Je parle aux jeunes sans artifices : la drogue prendra tout ce que vous aimez, mais vous pouvez sortir vivant de ce feu."
-          ],
-          currentFocus: "Cofondateur · Maraudes de rue, visites porte-à-porte et accompagnement des jeunes.",
-        },
         {
           name: "Bugingo Innocent",
           role: "Fondateur de SAVED TO SERVE",
@@ -855,7 +819,7 @@ export const translations: Record<Language, TranslationData> = {
           id: "street-outreach",
           title: "Maraudes & Action dans la Rue (Street Outreach)",
           tagline: "Aller à la rencontre directe des jeunes dans les ruelles et les carrefours de Kigali",
-          description: "Emmanuel et Innocent se rendent personnellement au cœur des quartiers et des lieux de rassemblement où les jeunes sont pris au piège de l'errance et de la drogue. Sans jugement ni condamnation, ils témoignent de leurs 10 ans de captivité passée et tendent une main fraternelle vers la guérison.",
+          description: "Bugingo Innocent se rend personnellement au cœur des quartiers et des lieux de rassemblement où les jeunes sont pris au piège de l'errance et de la drogue. Sans jugement ni condamnation, il témoigne de ses 10 ans de captivité passée et tend une main fraternelle vers la guérison.",
           keyActivities: [
             "Maraudes pédestres de jour comme de nuit dans les zones sensibles de Kigali",
             "Écoute active et dialogue direct sans stigmatisation sociale ni intervention répressive",
@@ -870,7 +834,7 @@ export const translations: Record<Language, TranslationData> = {
           id: "door-to-door-outreach",
           title: "Porte-à-Porte & Visites à Domicile (Door-to-Door Outreach)",
           tagline: "Visites bienveillantes au cœur des foyers pour briser le silence et la honte",
-          description: "Dans de nombreuses familles rwandaises, l'addiction est dissimulée derrière les portes closes par honte du regard d'autrui. Grâce au porte-à-porte, nos cofondateurs frappent avec respect aux portes des maisons pour écouter les parents désemparés et rejoindre les jeunes repliés sur eux-mêmes.",
+          description: "Dans de nombreuses familles rwandaises, l'addiction est dissimulée derrière les portes closes par honte du regard d'autrui. Grâce au porte-à-porte, notre fondateur frappe avec respect aux portes des maisons pour écouter les parents désemparés et rejoindre les jeunes repliés sur eux-mêmes.",
           keyActivities: [
             "Démanteler la honte par des visites à domicile discrètes et strictement confidentielles",
             "Entretiens de soutien au salon avec les parents et les fratries éprouvés",
@@ -900,7 +864,7 @@ export const translations: Record<Language, TranslationData> = {
           id: "school-outreach",
           title: "Sensibilisation en Milieu Scolaire",
           tagline: "Des dialogues honnêtes dans les écoles secondaires et universités",
-          description: "Nous intervenons dans les lycées, centres TVET et campus universitaires à Kigali et en province. Loin des cours théoriques froids, Emmanuel et Innocent témoignent avec une sincérité percutante sur la genèse de l'addiction et les pièges de la pression sociale.",
+          description: "Nous intervenons dans les lycées, centres TVET et campus universitaires à Kigali et en province. Loin des cours théoriques froids, Bugingo Innocent témoigne avec une sincérité percutante sur la genèse de l'addiction et les pièges de la pression sociale.",
           keyActivities: [
             "Conférences interactives abordant le cannabis, l'alcool et les substances de synthèse",
             "Boîtes aux lettres confidentielles pour poser des questions sans crainte",
@@ -933,7 +897,7 @@ export const translations: Record<Language, TranslationData> = {
           description: "La dépendance prospère dans la solitude. Nos cercles réguliers à Kigali rassemblent des jeunes en voie de rétablissement pour partager leurs défis réels, célébrer chaque jour de sobriété et s'appuyer sur des aînés passés par là.",
           keyActivities: [
             "Rencontres hebdomadaires sécurisées en petits groupes à Kigali",
-            "Parrainage individualisé avec Manishimwe et Bugingo",
+            "Parrainage individualisé avec Bugingo Innocent",
             "Permanence d'écoute 24/7 par appel et messagerie WhatsApp",
             "Activités sociales saines (rencontres sportives, randonnées, foi partagée)"
           ],
@@ -1010,7 +974,7 @@ export const translations: Record<Language, TranslationData> = {
         submitBtn: "Envoyer le Message Confidentiel",
         submitting: "Transmission sécurisée...",
         successTitle: "Votre message a été transmis en toute sécurité.",
-        successMsg: "Merci pour votre courage. L'un de nos cofondateurs ou mentors dévoués vous répondra très rapidement par le moyen choisi, avec la plus haute bienveillance.",
+        successMsg: "Merci pour votre courage. Le fondateur Bugingo Innocent ou nos mentors dévoués vous répondront très rapidement par le moyen choisi, avec la plus haute bienveillance.",
         sendAnother: "Envoyer un autre message",
       },
       directReach: {
@@ -1018,9 +982,9 @@ export const translations: Record<Language, TranslationData> = {
         locationTitle: "Espaces d'Accueil à Kigali",
         locationDesc: "District de Gasabo, Kigali, Rwanda (Rencontres organisées confidentiellement sur rendez-vous)",
         phoneTitle: "Lignes WhatsApp & d'Urgence",
-        phoneDesc: "+250 734 300 113 · +250 724 359 185 · +250 781 993 342",
-        emailTitle: "E-mails des Cofondateurs",
-        emailDesc: "manishimweemmanuel57@gmail.com · buginnocent12@gmail.com",
+        phoneDesc: "+250 724 359 185 · +250 781 993 342",
+        emailTitle: "E-mail du Fondateur",
+        emailDesc: "buginnocent12@gmail.com",
         hoursTitle: "Disponibilité d'Écoute",
         hoursDesc: "Urgences traitées 24h/24 et 7j/7 ; demandes courantes traitées sous 12 heures.",
       },
@@ -1038,14 +1002,14 @@ export const translations: Record<Language, TranslationData> = {
         "Je me sens prisonnier de la drogue et ne sais par où commencer.",
         "Comment en parler à mes parents sans qu'ils me rejettent ?",
         "Où peut-on faire un sevrage médical (détox) au Rwanda ?",
-        "Puis-je échanger en privé avec Emmanuel ou Innocent ?",
+        "Puis-je échanger en privé avec Innocent ?",
       ],
       crisisHelpBtn: "Urgences & Hôpitaux Partenaires",
       contactFormBtn: "Ouvrir le Formulaire Privé",
     },
     dailyVerse: {
       title: "Verset de Grâce & de Seconde Chance",
-      subtitle: "Des paroles qui ont ancré Emmanuel et Innocent dans leurs saisons les plus sombres.",
+      subtitle: "Des paroles qui ont ancré Bugingo Innocent dans ses saisons les plus sombres.",
       verses: [
         {
           text: "Si quelqu'un est en Christ, il est une nouvelle créature. Les choses anciennes sont passées ; voici, toutes choses sont devenues nouvelles.",

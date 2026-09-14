@@ -22,17 +22,17 @@ export const Footer: React.FC = () => {
   const socialLinks = [
     {
       name: "WhatsApp Crisis Line",
-      href: "https://wa.me/250734300113",
+      href: "https://wa.me/250724359185",
       icon: MessageCircle,
     },
     {
       name: "Emergency Voice Call",
-      href: "tel:+250734300113",
+      href: "tel:+250724359185",
       icon: Phone,
     },
     {
-      name: "Co-Founders Direct Email",
-      href: "mailto:manishimweemmanuel57@gmail.com,buginnocent12@gmail.com",
+      name: "Founder Direct Email",
+      href: "mailto:buginnocent12@gmail.com",
       icon: Mail,
     },
   ];
@@ -180,11 +180,11 @@ export const Footer: React.FC = () => {
               </p>
               <p className="text-xs text-ivory/70 pt-1">
                 <span className="text-gold-warm font-semibold">Hotlines: </span>
-                +250 734 300 113 · +250 724 359 185 · +250 781 993 342
+                +250 724 359 185 · +250 781 993 342
               </p>
               <p className="text-xs text-ivory/70">
                 <span className="text-gold-warm font-semibold">Email: </span>
-                manishimweemmanuel57@gmail.com · buginnocent12@gmail.com
+                buginnocent12@gmail.com
               </p>
             </div>
 
@@ -219,7 +219,7 @@ export const Footer: React.FC = () => {
         <div className="mt-14 pt-8 border-t border-ivory/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory/40">
           <p>{t.footer.allRights}</p>
           <p className="flex items-center gap-1.5">
-            <span>Founded by Manishimwe Emmanuel & Bugingo Innocent (Founders of SAVED TO SERVE)</span>
+            <span>Founded by Bugingo Innocent (Founder of SAVED TO SERVE)</span>
           </p>
         </div>
       </div>

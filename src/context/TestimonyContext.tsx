@@ -3,7 +3,6 @@ import { TestimonyItem } from "../types";
 import { INITIAL_TESTIMONIES } from "../data/testimoniesData";
 
 export const ALLOWED_COFOUNDER_EMAILS = [
-  "manishimweemmanuel57@gmail.com",
   "buginnocent12@gmail.com",
 ];
 
@@ -18,7 +17,7 @@ interface AdminUser {
 
 interface TestimonyContextType {
   testimonies: TestimonyItem[]; // Active/published testimonies for public view
-  pendingTestimonies: TestimonyItem[]; // Pending testimonies awaiting co-founder review
+  pendingTestimonies: TestimonyItem[]; // Pending testimonies awaiting founder review
   allTestimonies: TestimonyItem[]; // All testimonies for admin dashboard
   loading: boolean;
   error: string | null;
@@ -121,11 +120,11 @@ export const TestimonyProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   const loginAdmin = async (password: string, email: string) => {
     const targetEmail = (email || "").trim().toLowerCase();
 
-    // STRICT CO-FOUNDER LOCK: Block all other sign-in attempts
+    // STRICT FOUNDER LOCK: Block all other sign-in attempts
     if (!ALLOWED_COFOUNDER_EMAILS.includes(targetEmail)) {
       return {
         success: false,
-        error: "Access Denied: Exclusive Co-Founder Portal. Only authorized Co-Founders (manishimweemmanuel57@gmail.com or buginnocent12@gmail.com) are permitted access.",
+        error: "Access Denied: Exclusive Founder Portal. Only the authorized Founder (buginnocent12@gmail.com) is permitted access.",
       };
     }
 
@@ -160,11 +159,11 @@ export const TestimonyProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         return { success: false, error: data.error || "Authentication failed" };
       }
     } catch (err) {
-      // Fallback offline validation for resilience strictly for the two co-founders
+      // Fallback offline validation for resilience strictly for the founder
       const validPass = ["7771", "sts2026", "savedtoserve", "kigali2026", "admin123", "sts-kigali"];
       if (validPass.includes(password.trim().toLowerCase())) {
         const fallbackUser: AdminUser = {
-          name: targetEmail === "buginnocent12@gmail.com" ? "Bugingo Innocent" : "Manishimwe Emmanuel",
+          name: "Bugingo Innocent",
           email: targetEmail,
           token: "sts-local-token-" + Date.now(),
           role: "Superadmin",
@@ -191,15 +190,15 @@ export const TestimonyProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     setTimeout(() => refreshTestimonies(), 100);
   };
 
-  // Passwordless Magic Link Request for Co-Founders
+  // Passwordless Magic Link Request for Founder
   const requestMagicLink = async (email: string) => {
     const targetEmail = (email || "").trim().toLowerCase();
 
-    // STRICT CO-FOUNDER LOCK: Block all other sign-in attempts
+    // STRICT FOUNDER LOCK: Block all other sign-in attempts
     if (!ALLOWED_COFOUNDER_EMAILS.includes(targetEmail)) {
       return {
         success: false,
-        error: "Access Denied: Exclusive Co-Founder Portal. Only authorized Co-Founders (manishimweemmanuel57@gmail.com or buginnocent12@gmail.com) are permitted access.",
+        error: "Access Denied: Exclusive Founder Portal. Only the authorized Founder (buginnocent12@gmail.com) is permitted access.",
       };
     }
 
@@ -239,7 +238,7 @@ export const TestimonyProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     if (!ALLOWED_COFOUNDER_EMAILS.includes(targetEmail)) {
       return {
         success: false,
-        error: "Access Denied: Exclusive Co-Founder Portal. Only authorized Co-Founders are permitted.",
+        error: "Access Denied: Exclusive Founder Portal. Only the authorized Founder is permitted.",
       };
     }
 
@@ -255,7 +254,7 @@ export const TestimonyProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           name: data.user.name,
           email: data.user.email,
           token: data.token,
-          role: "Co-Founder",
+          role: "Founder",
         };
         setAdminUser(userObj);
         localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(userObj));
@@ -267,10 +266,10 @@ export const TestimonyProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     } catch {
       // Offline fallback verification
       const fallbackUser: AdminUser = {
-        name: targetEmail === "buginnocent12@gmail.com" ? "Bugingo Innocent" : "Manishimwe Emmanuel",
+        name: "Bugingo Innocent",
         email: targetEmail,
         token: "sts-admin-token-" + Date.now(),
-        role: "Co-Founder",
+        role: "Founder",
       };
       setAdminUser(fallbackUser);
       localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(fallbackUser));
@@ -306,7 +305,7 @@ export const TestimonyProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         return {
           success: true,
           testimony: created,
-          message: "Your testimony was received securely for confidential review. Co-Founders Manishimwe Emmanuel and Bugingo Innocent will verify your submission before publication.",
+          message: "Your testimony was received securely for confidential review. Founder Bugingo Innocent will verify your submission before publication.",
         };
       } else {
         const errData = await res.json();
@@ -336,7 +335,7 @@ export const TestimonyProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     }
   };
 
-  // Direct addition by Co-Founder
+  // Direct addition by Founder
   const addTestimony = async (data: Omit<TestimonyItem, "id" | "createdAt" | "updatedAt">) => {
     try {
       const res = await fetch("/api/testimonies", {
@@ -388,7 +387,7 @@ export const TestimonyProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           "Content-Type": "application/json",
           Authorization: adminUser?.token ? `Bearer ${adminUser.token}` : "",
         },
-        body: JSON.stringify({ reviewerName: adminUser?.name || "Co-Founder" }),
+        body: JSON.stringify({ reviewerName: adminUser?.name || "Bugingo Innocent (Founder)" }),
       });
 
       if (res.ok) {
@@ -412,7 +411,7 @@ export const TestimonyProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           ? {
               ...t,
               status: "published" as const,
-              reviewedBy: adminUser?.name || "Co-Founder",
+              reviewedBy: adminUser?.name || "Bugingo Innocent (Founder)",
               reviewedAt: new Date().toISOString().slice(0, 10),
               updatedAt: new Date().toISOString().slice(0, 10),
             }

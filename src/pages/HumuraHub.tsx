@@ -257,9 +257,8 @@ export const HumuraHub: React.FC = () => {
               </h1>
 
               <p className="text-sm sm:text-base text-cream/80 dark:text-ivory/80 leading-relaxed">
-                Free practical books, vocational manuals, relapse prevention blueprints, and mental wellness workbooks curated by Founders{" "}
-                <strong className="text-white dark:text-gold-warm font-semibold">Manishimwe Emmanuel</strong>,{" "}
-                <strong className="text-white dark:text-gold-warm font-semibold">Bugingo Innocent (Founder of SAVED TO SERVE)</strong>, and Rwandan clinical specialists.
+                Free practical books, vocational manuals, relapse prevention blueprints, and mental wellness workbooks curated by Founder{" "}
+                <strong className="text-white dark:text-gold-warm font-semibold">Bugingo Innocent (Founder of SAVED TO SERVE)</strong> and Rwandan clinical specialists.
               </p>
             </div>
 
@@ -374,7 +373,7 @@ export const HumuraHub: React.FC = () => {
             <div className="flex items-center gap-2 text-emerald-headings dark:text-ivory">
               <ShieldCheck className="w-5 h-5 text-emerald-accent dark:text-gold-warm shrink-0" />
               <span>
-                <strong>Superadmin Active ({adminUser?.name || "Co-Founder"}):</strong> You have direct privileges to add, edit, or delete any book or learning guide.
+                <strong>Superadmin Active ({adminUser?.name || "Founder"}):</strong> You have direct privileges to add, edit, or delete any book or learning guide.
               </span>
             </div>
             <button
@@ -548,7 +547,7 @@ export const HumuraHub: React.FC = () => {
                 Need One-on-One Guidance with a Psychologist or Recovery Mentor?
               </h2>
               <p className="text-xs sm:text-sm text-cream/80 dark:text-ivory/80 leading-relaxed max-w-2xl">
-                Learning new skills is one pillar; having compassionate professional accompaniment is another. Connect with licensed psychologists from Caraes Ndera, CHUK, and Kigali counseling centers or speak privately with Emmanuel and Bugingo.
+                Learning new skills is one pillar; having compassionate professional accompaniment is another. Connect with licensed psychologists from Caraes Ndera, CHUK, and Kigali counseling centers or speak privately with Founder Bugingo Innocent.
               </p>
             </div>
 
@@ -681,7 +680,7 @@ export const HumuraHub: React.FC = () => {
                     {editingId ? "Edit HUMURA Hub Material" : "Post New Book or Material"}
                   </h3>
                   <p className="text-[11px] text-emerald-headings/60 dark:text-ivory/60">
-                    Superadmin privileged action (Emmanuel & Bugingo)
+                    Superadmin privileged action (Founder Bugingo Innocent)
                   </p>
                 </div>
               </div>
@@ -732,7 +731,7 @@ export const HumuraHub: React.FC = () => {
                     required
                     value={formData.author}
                     onChange={(e) => setFormData({ ...formData, author: e.target.value })}
-                    placeholder="e.g. Manishimwe Emmanuel & Bugingo Innocent"
+                    placeholder="e.g. Bugingo Innocent or STS Vocational Guild"
                     className="w-full px-4 py-2.5 rounded-2xl bg-cream dark:bg-obsidian-surface border border-sand dark:border-ivory/20 text-emerald-headings dark:text-ivory focus:outline-none"
                   />
                 </div>

@@ -441,14 +441,14 @@ export const HumuraAI: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-2">
                 <a
-                  href="tel:+250734300113"
+                  href="tel:+250724359185"
                   className="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg bg-[#2b5278] text-white font-medium hover:bg-[#234363] transition-colors"
                 >
                   <Phone className="w-3.5 h-3.5" />
-                  <span>Call +250 734 300 113</span>
+                  <span>Call +250 724 359 185</span>
                 </a>
                 <a
-                  href="https://wa.me/250734300113"
+                  href="https://wa.me/250724359185"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg bg-[#25D366] text-white font-medium hover:opacity-90 transition-opacity"
@@ -525,14 +525,14 @@ export const HumuraAI: React.FC = () => {
                         </div>
                         <div className="flex flex-wrap gap-1.5">
                           <a
-                            href="tel:+250734300113"
+                            href="tel:+250724359185"
                             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#2b5278] text-white text-[11px] font-semibold hover:opacity-90 transition-opacity"
                           >
                             <Phone className="w-3 h-3" />
-                            <span>+250 734 300 113</span>
+                            <span>+250 724 359 185</span>
                           </a>
                           <a
-                            href="https://wa.me/250734300113"
+                            href="https://wa.me/250724359185"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#25D366] text-white text-[11px] font-semibold hover:opacity-90 transition-opacity"

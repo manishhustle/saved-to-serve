@@ -1,80 +1,123 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
-  <!-- Clean White Circular Badge -->
-  <circle cx="250" cy="250" r="244" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+  <!-- Crisp Pure White Canvas -->
+  <rect width="500" height="500" fill="#FFFFFF"/>
 
-  <g id="emblem-and-text" transform="translate(0, 5)">
-    <!-- ==================== BASE CRADLE / SWOOSH ==================== -->
+  <g id="saved-to-serve-logo-group" transform="translate(0, 10)">
+    <!-- ======================================================== -->
+    <!-- 1. CENTER FIGURE: UPWARD GREEN WINGS                     -->
+    <!-- ======================================================== -->
     <path
-      d="M 154 278 C 188 316, 312 316, 346 278 C 348 275, 351 277, 349 281 C 313 328, 187 328, 151 281 C 149 277, 152 275, 154 278 Z"
-      fill="#5A351B"
+      d="M 248 168 
+         C 236 150, 214 130, 188 118 
+         C 185 116, 187 114, 191 115 
+         C 216 124, 240 144, 250 164 Z"
+      fill="#1EB348"
     />
-
-    <!-- ==================== LEFT FIGURE (BROWN) ==================== -->
-    <!-- Head -->
-    <circle cx="194" cy="208" r="13.5" fill="#5A351B" />
-    <!-- Upward outer reaching arm -->
     <path
-      d="M 144 182 C 148 189, 168 214, 184 230 C 190 236, 196 238, 202 241 C 197 243, 190 241, 182 234 C 166 220, 151 198, 144 182 Z"
-      fill="#5A351B"
-    />
-    <!-- Body and inner curve -->
-    <path
-      d="M 193 226 C 198 226, 205 233, 210 244 C 218 258, 224 282, 226 300 C 223 300, 218 285, 211 270 C 204 254, 195 240, 190 233 C 188 230, 190 226, 193 226 Z"
-      fill="#5A351B"
-    />
-    <!-- Left to center linking arm -->
-    <path
-      d="M 200 233 C 210 227, 226 224, 238 231 C 240 232, 238 235, 235 235 C 225 231, 211 232, 203 238 Z"
-      fill="#5A351B"
+      d="M 252 168 
+         C 264 150, 286 130, 312 118 
+         C 315 116, 313 114, 309 115 
+         C 284 124, 260 144, 250 164 Z"
+      fill="#1EB348"
     />
 
-    <!-- ==================== CENTER FIGURE (BROWN) ==================== -->
-    <!-- Head (Tallest) -->
-    <circle cx="250" cy="170" r="16" fill="#5A351B" />
-    <!-- Central upright torso -->
+    <!-- ======================================================== -->
+    <!-- 2. CENTER FIGURE: HEAD (WARM EARTH BROWN)                -->
+    <!-- ======================================================== -->
+    <circle cx="250" cy="126" r="14" fill="#6B3F21" />
+
+    <!-- ======================================================== -->
+    <!-- 3. LEFT FIGURE (WARM EARTH BROWN)                        -->
+    <!-- ======================================================== -->
+    <circle cx="214" cy="158" r="11" fill="#6B3F21" />
     <path
-      d="M 246 195 C 246 191, 254 191, 254 195 C 255 222, 255 258, 252 304 C 250 306, 248 306, 248 304 C 245 258, 245 222, 246 195 Z"
-      fill="#5A351B"
+      d="M 205 170 
+         C 190 158, 174 150, 156 144 
+         C 153 143, 154 140, 158 141 
+         C 178 148, 194 160, 208 173 Z"
+      fill="#6B3F21"
     />
-    <!-- Arching wings/arms -->
     <path
-      d="M 248 206 C 231 197, 212 197, 199 202 C 195 204, 195 199, 199 197 C 214 190, 234 192, 250 201 Z"
-      fill="#5A351B"
-    />
-    <path
-      d="M 252 206 C 269 197, 288 197, 301 202 C 305 204, 305 199, 301 197 C 286 190, 266 192, 250 201 Z"
-      fill="#5A351B"
+      d="M 206 172 
+         C 198 190, 199 214, 217 238 
+         C 224 247, 233 254, 243 256 
+         C 238 253, 231 244, 227 234 
+         C 217 211, 216 190, 224 177 
+         C 218 174, 211 173, 206 172 Z"
+      fill="#6B3F21"
     />
 
-    <!-- ==================== RIGHT FIGURE (GREEN) ==================== -->
-    <!-- Head -->
-    <circle cx="306" cy="208" r="13.5" fill="#2EB142" />
-    <!-- Upward outer reaching arm -->
+    <!-- ======================================================== -->
+    <!-- 4. RIGHT FIGURE (VIBRANT GREEN)                          -->
+    <!-- ======================================================== -->
+    <circle cx="286" cy="158" r="11" fill="#1EB348" />
     <path
-      d="M 356 182 C 352 189, 332 214, 316 230 C 310 236, 304 238, 298 241 C 303 243, 310 241, 318 234 C 334 220, 349 198, 356 182 Z"
-      fill="#2EB142"
+      d="M 295 170 
+         C 310 158, 326 150, 344 144 
+         C 347 143, 346 140, 342 141 
+         C 322 148, 306 160, 292 173 Z"
+      fill="#1EB348"
     />
-    <!-- Body and inner curve -->
     <path
-      d="M 307 226 C 302 226, 295 233, 290 244 C 282 258, 276 282, 274 300 C 277 300, 282 285, 289 270 C 296 254, 305 240, 310 233 C 312 230, 310 226, 307 226 Z"
-      fill="#2EB142"
-    />
-    <!-- Right to center linking arm -->
-    <path
-      d="M 300 233 C 290 227, 274 224, 262 231 C 260 232, 262 235, 265 235 C 275 231, 289 232, 297 238 Z"
-      fill="#2EB142"
+      d="M 294 172 
+         C 302 190, 301 214, 283 238 
+         C 276 247, 267 254, 257 256 
+         C 262 253, 269 244, 273 234 
+         C 283 211, 284 190, 276 177 
+         C 282 176, 289 175, 294 172 Z"
+      fill="#1EB348"
     />
 
-    <!-- ==================== EXACT TYPOGRAPHY: SAVED TO SERVE ==================== -->
-    <text
-      x="250"
-      y="366"
-      text-anchor="middle"
-      fill="#5A351B"
-      font-family="'Liberation Sans', 'FreeSans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
-      font-size="29"
-      font-weight="900"
-      letter-spacing="0.13em"
-    >SAVED TO SERVE</text>
+    <path
+      d="M 248.5 144 C 248.5 180, 248 215, 250 252 C 252 215, 251.5 180, 251.5 144 Z"
+      fill="#6B3F21"
+      stroke="#6B3F21"
+      stroke-width="3"
+    />
+
+    <!-- ======================================================== -->
+    <!-- 5. BASE ELLIPTICAL CRADLE / RING (BROWN)                 -->
+    <!-- ======================================================== -->
+    <path
+      d="M 152 226 
+         C 144 246, 180 270, 250 271 
+         C 320 270, 356 246, 348 226 
+         C 345 220, 332 212, 312 206 
+         C 309 205, 309 207, 312 208 
+         C 334 217, 350 230, 343 241 
+         C 328 262, 288 266, 250 266 
+         C 212 266, 172 262, 157 241 
+         C 150 230, 166 217, 188 208 
+         C 191 207, 191 205, 188 206 
+         C 168 212, 155 220, 152 226 Z"
+      fill="#6B3F21"
+    />
+
+    <!-- ======================================================== -->
+    <!-- 6. TYPOGRAPHY: EXACT EMBEDDED TEXT LAYER                 -->
+    <!-- ======================================================== -->
+    <image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAAAyCAMAAACwEDRaAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAC5VBMVEUAAABrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyFrPyEAAACYzgyNAAAA9XRSTlMAEFubzer58t+2fwpSAwcZQAESOk9NBC1kD2MzBSRHcJnD6PrzYhjGuQZxox1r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" x="110" y="285" width="280" height="50" />
+
+    <!-- ======================================================== -->
+    <!-- 7. DYNAMIC GREEN BRUSH UNDERLINES                        -->
+    <!-- ======================================================== -->
+    <!-- Primary Green Underline -->
+    <path
+      d="M 152 342 
+         C 190 336, 240 333, 296 334 
+         C 328 335, 354 337, 372 339 
+         C 358 342, 322 344, 286 344 
+         C 226 344, 178 343, 152 342 Z"
+      fill="#1EB348"
+    />
+
+    <!-- Secondary Accent Green Underline -->
+    <path
+      d="M 222 350 
+         C 255 348, 290 348, 342 350 
+         C 322 353, 286 353, 248 352 
+         C 234 352, 226 351, 222 350 Z"
+      fill="#1EB348"
+    />
   </g>
 </svg>

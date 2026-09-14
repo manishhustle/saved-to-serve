@@ -31,7 +31,7 @@ export const AdminHumuraHubTab: React.FC<Props> = ({ onNotify }) => {
 
   const [formData, setFormData] = useState({
     title: "",
-    author: "Manishimwe Emmanuel & Bugingo Innocent",
+    author: "Bugingo Innocent",
     category: "Books & Handbooks" as MaterialCategory,
     description: "",
     fileType: "PDF Book" as const,
@@ -317,7 +317,7 @@ export const AdminHumuraHubTab: React.FC<Props> = ({ onNotify }) => {
                     {editingId ? "Edit HUMURA Hub Publication" : "Add Book or Skill Material"}
                   </h3>
                   <p className="text-[11px] text-emerald-headings/60 dark:text-ivory/60">
-                    Superadmin direct control (Emmanuel & Bugingo)
+                    Superadmin direct control (Founder Bugingo Innocent)
                   </p>
                 </div>
               </div>
@@ -362,7 +362,7 @@ export const AdminHumuraHubTab: React.FC<Props> = ({ onNotify }) => {
                     required
                     value={formData.author}
                     onChange={(e) => setFormData({ ...formData, author: e.target.value })}
-                    placeholder="e.g. Manishimwe Emmanuel or STS Vocational Guild"
+                    placeholder="e.g. Bugingo Innocent or STS Vocational Guild"
                     className="w-full px-4 py-2.5 rounded-2xl bg-cream dark:bg-obsidian-surface border border-sand dark:border-ivory/20 text-emerald-headings dark:text-ivory focus:outline-none"
                   />
                 </div>

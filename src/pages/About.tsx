@@ -33,7 +33,7 @@ export const About: React.FC = () => {
           </div>
         </section>
 
-        {/* The Co-Founders Testimonies (Separate & Detailed) */}
+        {/* The Founder's Testimony */}
         <section className="max-w-6xl mx-auto px-6 py-24 sm:py-28">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="text-xs uppercase tracking-[0.25em] text-emerald-accent dark:text-gold-warm font-semibold block mb-3">
@@ -44,7 +44,7 @@ export const About: React.FC = () => {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+          <div className="max-w-3xl mx-auto">
             {t.about.founders.map((founder) => (
               <div
                 key={founder.name}
@@ -156,10 +156,10 @@ export const About: React.FC = () => {
             </h3>
             <p className="text-emerald-deep/80 dark:text-ivory/70 text-base">
               {language === "rw"
-                ? "Emmanuel na Innocent bahora biteguye kwakira buri wese nta kwishisha."
+                ? "Bugingo Innocent ahora yiteguye kwakira buri wese nta kwishisha."
                 : language === "fr"
-                ? "Emmanuel et Innocent se tiennent toujours prêts à vous écouter avec bienveillance."
-                : "Emmanuel and Innocent remain on the ground in Kigali, ready to walk with you."}
+                ? "Bugingo Innocent se tient toujours prêt à vous écouter avec bienveillance."
+                : "Bugingo Innocent remains on the ground in Kigali, ready to walk with you."}
             </p>
             <div className="pt-2">
               <Link

@@ -67,7 +67,7 @@ export default function AdminDashboard() {
   const [successToast, setSuccessToast] = useState<string>("");
   const [actionLoading, setActionLoading] = useState<string | null>(null);
 
-  // Direct Entry Form State for Co-Founders
+  // Direct Entry Form State for Founder
   const [newAuthor, setNewAuthor] = useState("");
   const [newTitle, setNewTitle] = useState("");
   const [newCategory, setNewCategory] = useState<TestimonyCategory>("Street Outreach");
@@ -166,7 +166,7 @@ export default function AdminDashboard() {
       status: "published",
       isFeatured: newIsFeatured,
       authorEmail: adminUser?.email,
-      reviewedBy: adminUser?.name || "Co-Founder",
+      reviewedBy: adminUser?.name || "Bugingo Innocent (Founder)",
       reviewedAt: new Date().toISOString().slice(0, 10),
     });
     setIsSubmittingDirect(false);
@@ -278,7 +278,7 @@ export default function AdminDashboard() {
               {pendingTestimonies.length}
             </p>
             <p className="text-[11px] text-emerald-headings/60 dark:text-ivory/60 mt-1">
-              Awaiting co-founder verification
+              Awaiting founder verification
             </p>
           </button>
 
@@ -311,7 +311,7 @@ export default function AdminDashboard() {
             }`}
           >
             <div className="flex items-center justify-between text-xs font-semibold opacity-75">
-              <span>Direct Co-Founder Entry</span>
+              <span>Direct Founder Entry</span>
               <PlusCircle className="w-4 h-4" />
             </div>
             <p className="font-serif text-xl font-bold mt-2">Log Outreach Story</p>
@@ -457,7 +457,7 @@ export default function AdminDashboard() {
                         </span>
                       </div>
 
-                      {/* Author Contact (Confidential to Co-Founders) */}
+                      {/* Author Contact (Confidential to Founder) */}
                       <div className="flex flex-wrap items-center gap-3 text-xs text-emerald-headings/70 dark:text-ivory/70">
                         {item.authorEmail && (
                           <span className="inline-flex items-center gap-1">
@@ -545,7 +545,7 @@ export default function AdminDashboard() {
                           <p className="text-[11px] text-emerald-headings/60 dark:text-ivory-dim">
                             {item.verificationFileName
                               ? `${item.verificationFileName} ${item.verificationFileSize ? `(${item.verificationFileSize})` : ""}`
-                              : "Strictly confidential co-founder proof (rehab release, certificate, mentor note)."}
+                              : "Strictly confidential founder proof (rehab release, certificate, mentor note)."}
                           </p>
                         </div>
                       </div>
@@ -699,7 +699,7 @@ export default function AdminDashboard() {
           </div>
         )}
 
-        {/* TAB 3: DIRECT CO-FOUNDER ENTRY */}
+        {/* TAB 3: DIRECT FOUNDER ENTRY */}
         {activeTab === "add" && (
           <div className="max-w-3xl mx-auto rounded-3xl bg-cream dark:bg-obsidian-card border border-sand dark:border-ivory/15 p-6 sm:p-9 shadow-lg space-y-6">
             <div className="space-y-2 border-b border-sand dark:border-ivory/10 pb-4">
@@ -711,7 +711,7 @@ export default function AdminDashboard() {
                 Direct Testimony Entry
               </h2>
               <p className="text-xs text-emerald-headings/70 dark:text-ivory/70 leading-relaxed">
-                Log real testimonies gathered directly during your street outreaches (*Ku Muhanda*) or door-to-door home visits (*Ku Nzu n'Inzu*) across Kigali. Stories entered here are instantly published to the public website under your co-founder credentials.
+                Log real testimonies gathered directly during your street outreaches (*Ku Muhanda*) or door-to-door home visits (*Ku Nzu n'Inzu*) across Kigali. Stories entered here are instantly published to the public website under your founder credentials.
               </p>
             </div>
 
@@ -951,7 +951,7 @@ export default function AdminDashboard() {
               <div className="space-y-4">
                 <div className="p-3 rounded-2xl bg-emerald-deep/10 dark:bg-emerald-950/40 border border-emerald-accent/25 text-xs text-emerald-headings/90 dark:text-ivory/90 leading-relaxed">
                   <ShieldCheck className="w-4 h-4 text-gold-warm inline mr-1.5" />
-                  <strong>Strict Co-Founder Confidentiality:</strong> This file was submitted solely to verify rehabilitation release, clinical detox, or pastoral endorsement. It will not be exposed to the public.
+                  <strong>Strict Founder Confidentiality:</strong> This file was submitted solely to verify rehabilitation release, clinical detox, or pastoral endorsement. It will not be exposed to the public.
                 </div>
 
                 {inspectingDoc.verificationFileUrl ? (
