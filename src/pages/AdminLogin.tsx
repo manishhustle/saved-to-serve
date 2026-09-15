@@ -156,7 +156,8 @@ export default function AdminLogin() {
 
             <p className="text-xs sm:text-sm text-emerald-headings/70 dark:text-ivory/70 max-w-sm mx-auto leading-relaxed">
               Superadmin login for Founder{" "}
-              <strong className="text-emerald-headings dark:text-ivory font-semibold">Bugingo Innocent</strong> with confidential superadmin credentials.
+              <strong className="text-emerald-headings dark:text-ivory font-semibold">Bugingo Innocent</strong> and Administrator{" "}
+              <strong className="text-emerald-headings dark:text-ivory font-semibold">Emmanuel Manishimwe</strong>.
             </p>
           </div>
 
