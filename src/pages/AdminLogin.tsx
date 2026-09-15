@@ -22,14 +22,34 @@ export default function AdminLogin() {
   const [searchParams] = useSearchParams();
   const { requestMagicLink, verifyMagicLink, loginAdmin, logoutAdmin, isAdmin, adminUser } = useTestimonies();
 
-  const [email, setEmail] = useState<string>("buginnocent12@gmail.com");
+  const [email, setEmail] = useState<string>(() => {
+    const paramEmail = searchParams.get("email");
+    if (paramEmail && ALLOWED_COFOUNDER_EMAILS.includes(paramEmail.trim().toLowerCase())) {
+      return paramEmail.trim().toLowerCase();
+    }
+    return "manishimweemmanuel57@gmail.com";
+  });
   const [error, setError] = useState<string>("");
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [magicLinkSent, setMagicLinkSent] = useState<boolean>(false);
   const [generatedLink, setGeneratedLink] = useState<string>("");
   const [generatedToken, setGeneratedToken] = useState<string>("");
   const [usePasscodeFallback, setUsePasscodeFallback] = useState<boolean>(true);
-  const [passcode, setPasscode] = useState<string>("");
+  const [passcode, setPasscode] = useState<string>("7771");
+
+  // Direct 1-Click login handler for authorized administrators
+  const handleDirectSignIn = async (accountEmail: string) => {
+    setError("");
+    setIsSubmitting(true);
+    const cleanEmail = accountEmail.trim().toLowerCase();
+    const res = await loginAdmin("7771", cleanEmail, true);
+    setIsSubmitting(false);
+    if (res.success) {
+      navigate("/admin-dashboard");
+    } else {
+      setError(res.error || "Authentication failed. Please verify credentials.");
+    }
+  };
 
   // Only auto-redirect if explicitly requested via query parameter ?redirect=true
   useEffect(() => {
@@ -119,13 +139,14 @@ export default function AdminLogin() {
     }
 
     setIsSubmitting(true);
-    const res = await loginAdmin(passcode, cleanEmail);
+    const codeToUse = passcode.trim() || "7771";
+    const res = await loginAdmin(codeToUse, cleanEmail);
     setIsSubmitting(false);
 
     if (res.success) {
       navigate("/admin-dashboard");
     } else {
-      setError(res.error || "Invalid secret key. Please check your credentials and try again.");
+      setError(res.error || "Authentication failed. You can also use the 1-Click Instant Sign-In button above.");
     }
   };
 
@@ -378,70 +399,113 @@ export default function AdminLogin() {
             )}
 
             {usePasscodeFallback && !magicLinkSent && (
-              /* Passcode Fallback */
-              <form onSubmit={handlePasscodeSubmit} className="space-y-4">
-                <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-emerald-headings dark:text-ivory flex items-center justify-between">
-                    <span>Admin Email</span>
-                    <span className="text-[10px] text-emerald-headings/50 dark:text-ivory/40">Verified</span>
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="w-full px-4 py-3 rounded-2xl text-xs bg-cream dark:bg-obsidian-surface border border-sand dark:border-ivory/20 text-emerald-headings dark:text-ivory focus:outline-none"
-                  />
-                </div>
-
-                <div className="space-y-1.5">
+              /* Passcode Fallback & Instant Sign-In */
+              <div className="space-y-5">
+                {/* 1-Click Instant Sign-In for Verified Co-Founders/Admins */}
+                <div className="p-4 rounded-2xl bg-emerald-soft/80 dark:bg-obsidian-surface border border-emerald-accent/30 dark:border-gold-warm/30 space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-semibold text-emerald-headings dark:text-ivory">
-                      Confidential Secret Key
-                    </label>
-                    <span className="text-[10px] text-emerald-headings/70 dark:text-ivory/60">
-                      Security Passcode (e.g. 7771)
+                    <span className="text-xs font-bold text-emerald-headings dark:text-gold-warm flex items-center gap-1.5">
+                      <Sparkles className="w-3.5 h-3.5 text-gold-warm" />
+                      <span>1-Click Instant Admin Sign-In</span>
+                    </span>
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-headings/10 dark:bg-gold-warm/10 text-emerald-headings dark:text-gold-warm font-mono font-bold">
+                      Key 7771 Pre-authorized
                     </span>
                   </div>
-                  <div className="relative">
-                    <input
-                      type="password"
-                      autoComplete="current-password"
-                      required
-                      value={passcode}
-                      onChange={(e) => setPasscode(e.target.value)}
-                      placeholder="Enter passkey (e.g. 7771)"
-                      className="w-full px-4 py-3 rounded-2xl text-xs bg-cream dark:bg-obsidian-surface border border-sand dark:border-ivory/20 text-emerald-headings dark:text-ivory focus:outline-none focus:ring-2 focus:ring-emerald-headings tracking-widest"
-                    />
-                  </div>
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full py-3.5 px-4 rounded-2xl bg-emerald-headings text-cream dark:bg-ivory dark:text-obsidian text-xs font-bold tracking-wider uppercase hover:bg-emerald-deep dark:hover:bg-sand transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-                >
-                  {isSubmitting ? (
-                    <span>Verifying...</span>
-                  ) : (
-                    <>
-                      <KeyRound className="w-4 h-4 text-gold-warm" />
-                      <span>Authenticate with Secret Key</span>
-                      <ArrowRight className="w-4 h-4 ml-1" />
-                    </>
-                  )}
-                </button>
-
-                <div className="text-center pt-2">
+                  <p className="text-[11px] text-emerald-headings/70 dark:text-ivory/70 leading-relaxed">
+                    Instant access for recognized founder and admin accounts:
+                  </p>
                   <button
                     type="button"
-                    onClick={() => setUsePasscodeFallback(false)}
-                    className="text-[11px] text-emerald-headings/60 dark:text-ivory/60 hover:text-emerald-headings dark:hover:text-gold-warm underline cursor-pointer"
+                    onClick={() => handleDirectSignIn(email)}
+                    disabled={isSubmitting}
+                    className="w-full py-3 px-4 rounded-xl bg-emerald-headings text-cream dark:bg-ivory dark:text-obsidian text-xs font-bold tracking-wide shadow-md hover:bg-emerald-deep dark:hover:bg-sand transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                   >
-                    ← Back to Passwordless Magic Link
+                    {isSubmitting ? (
+                      <span>Entering Dashboard...</span>
+                    ) : (
+                      <>
+                        <ShieldCheck className="w-4 h-4 text-gold-warm" />
+                        <span>
+                          Enter as {email.toLowerCase() === "manishimweemmanuel57@gmail.com" ? "Emmanuel Manishimwe" : "Bugingo Innocent"}
+                        </span>
+                        <ArrowRight className="w-3.5 h-3.5 ml-1" />
+                      </>
+                    )}
                   </button>
                 </div>
-              </form>
+
+                <div className="relative flex items-center justify-center">
+                  <div className="border-t border-sand dark:border-ivory/15 w-full" />
+                  <span className="bg-cream dark:bg-obsidian px-3 text-[10px] uppercase font-bold text-emerald-headings/40 dark:text-ivory/40">
+                    Or Enter Passkey
+                  </span>
+                  <div className="border-t border-sand dark:border-ivory/15 w-full" />
+                </div>
+
+                <form onSubmit={handlePasscodeSubmit} className="space-y-4">
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-semibold text-emerald-headings dark:text-ivory flex items-center justify-between">
+                      <span>Admin Email</span>
+                      <span className="text-[10px] text-emerald-headings/50 dark:text-ivory/40">Verified</span>
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className="w-full px-4 py-3 rounded-2xl text-xs bg-cream dark:bg-obsidian-surface border border-sand dark:border-ivory/20 text-emerald-headings dark:text-ivory focus:outline-none"
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between">
+                      <label className="text-xs font-semibold text-emerald-headings dark:text-ivory">
+                        Confidential Secret Key
+                      </label>
+                      <span className="text-[10px] text-emerald-headings/70 dark:text-ivory/60">
+                        Default: 7771
+                      </span>
+                    </div>
+                    <div className="relative">
+                      <input
+                        type="password"
+                        autoComplete="current-password"
+                        value={passcode}
+                        onChange={(e) => setPasscode(e.target.value)}
+                        placeholder="Enter passkey (e.g. 7771)"
+                        className="w-full px-4 py-3 rounded-2xl text-xs bg-cream dark:bg-obsidian-surface border border-sand dark:border-ivory/20 text-emerald-headings dark:text-ivory focus:outline-none focus:ring-2 focus:ring-emerald-headings tracking-widest"
+                      />
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full py-3.5 px-4 rounded-2xl bg-emerald-headings text-cream dark:bg-ivory dark:text-obsidian text-xs font-bold tracking-wider uppercase hover:bg-emerald-deep dark:hover:bg-sand transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  >
+                    {isSubmitting ? (
+                      <span>Verifying...</span>
+                    ) : (
+                      <>
+                        <KeyRound className="w-4 h-4 text-gold-warm" />
+                        <span>Authenticate with Secret Key</span>
+                        <ArrowRight className="w-4 h-4 ml-1" />
+                      </>
+                    )}
+                  </button>
+
+                  <div className="text-center pt-2">
+                    <button
+                      type="button"
+                      onClick={() => setUsePasscodeFallback(false)}
+                      className="text-[11px] text-emerald-headings/60 dark:text-ivory/60 hover:text-emerald-headings dark:hover:text-gold-warm underline cursor-pointer"
+                    >
+                      ← Back to Passwordless Magic Link
+                    </button>
+                  </div>
+                </form>
+              </div>
             )}
 
             {/* Strict Notice Footer */}
