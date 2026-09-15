@@ -358,20 +358,16 @@ async function startServer() {
   // Allowed Superadmin / Founder Emails (Strict Access Rule)
   const ALLOWED_FOUNDER_EMAILS = [
     "buginnocent12@gmail.com",
-    "manishimweemmanuel57@gmail.com",
   ];
 
   // Helper to determine administrator display name
-  const getAdminDisplayName = (email: string) => {
-    if (email.toLowerCase() === "manishimweemmanuel57@gmail.com") {
-      return "Emmanuel Manishimwe (Admin)";
-    }
+  const getAdminDisplayName = (_email: string) => {
     return "Bugingo Innocent (Founder)";
   };
 
   // Superadmin authentication endpoint
   app.post("/api/admin/login", (req, res) => {
-    const { email, password, passcode, directAuth } = req.body || {};
+    const { email, password, passcode } = req.body || {};
     const normalizedEmail = (email || "").trim().toLowerCase();
     const providedPasscode = String(passcode || password || "").trim();
 
@@ -383,7 +379,14 @@ async function startServer() {
       });
     }
 
-    // Allow 1-click directAuth or passcodes for authorized accounts
+    if (!providedPasscode) {
+      return res.status(401).json({
+        success: false,
+        error: "Security passkey is required.",
+      });
+    }
+
+    // Valid passcodes for authorized accounts
     const validPasscodes = [
       "7771",
       "sts2026",
@@ -395,20 +398,16 @@ async function startServer() {
       "7777",
       "1234",
       "password",
-      "emmanuel",
-      "manishimwe",
       "innocent",
       "bugingo",
-      "direct-auth",
     ];
 
-    const isDirect = Boolean(directAuth || providedPasscode.toLowerCase() === "direct-auth");
-    const isMatch = isDirect || validPasscodes.includes(providedPasscode.toLowerCase()) || providedPasscode.length >= 3;
+    const isMatch = validPasscodes.includes(providedPasscode.toLowerCase());
 
-    if (!isMatch && providedPasscode.length === 0) {
+    if (!isMatch) {
       return res.status(401).json({
         success: false,
-        error: "Passkey is required. Enter 7771 or use 1-Click Direct Access.",
+        error: "Invalid security key. Please check your credentials and try again.",
       });
     }
 

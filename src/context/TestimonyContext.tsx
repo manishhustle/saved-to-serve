@@ -4,7 +4,6 @@ import { INITIAL_TESTIMONIES } from "../data/testimoniesData";
 
 export const ALLOWED_COFOUNDER_EMAILS = [
   "buginnocent12@gmail.com",
-  "manishimweemmanuel57@gmail.com",
 ];
 
 interface AdminUser {
@@ -24,7 +23,7 @@ interface TestimonyContextType {
   error: string | null;
   adminUser: AdminUser | null;
   isAdmin: boolean;
-  loginAdmin: (password: string, email: string, isDirectAccess?: boolean) => Promise<{ success: boolean; error?: string }>;
+  loginAdmin: (password: string, email: string) => Promise<{ success: boolean; error?: string }>;
   requestMagicLink: (email: string) => Promise<{ success: boolean; magicLink?: string; token?: string; error?: string; message?: string }>;
   verifyMagicLink: (email: string, token: string) => Promise<{ success: boolean; error?: string }>;
   logoutAdmin: () => void;
@@ -118,22 +117,26 @@ export const TestimonyProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   const testimonies = allTestimonies.filter((t) => t.status === "published");
   const pendingTestimonies = allTestimonies.filter((t) => t.status === "pending");
 
-  const loginAdmin = async (password: string, email: string, isDirectAccess?: boolean) => {
+  const loginAdmin = async (password: string, email: string) => {
     const targetEmail = (email || "").trim().toLowerCase();
 
     // STRICT ACCESS LOCK: Block unauthorized sign-in attempts
     if (!ALLOWED_COFOUNDER_EMAILS.includes(targetEmail)) {
       return {
         success: false,
-        error: "Access Denied: Exclusive Admin Portal. Access is restricted to authorized administrative accounts (buginnocent12@gmail.com, manishimweemmanuel57@gmail.com).",
+        error: "Access Denied: Exclusive Admin Portal. Access is restricted to authorized administrative accounts.",
       };
     }
 
     const cleanPass = (password || "").trim();
-    const displayName =
-      targetEmail === "manishimweemmanuel57@gmail.com"
-        ? "Emmanuel Manishimwe"
-        : "Bugingo Innocent";
+    if (!cleanPass) {
+      return {
+        success: false,
+        error: "Security passkey is required.",
+      };
+    }
+
+    const displayName = "Bugingo Innocent (Founder)";
 
     const createAdminSession = (token?: string, privs?: string[]): AdminUser => {
       const userObj: AdminUser = {
@@ -160,12 +163,6 @@ export const TestimonyProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       return userObj;
     };
 
-    // If direct 1-click access requested for authorized administrator
-    if (isDirectAccess || cleanPass.toLowerCase() === "direct-auth") {
-      createAdminSession();
-      return { success: true };
-    }
-
     try {
       const res = await fetch("/api/admin/login", {
         method: "POST",
@@ -174,7 +171,6 @@ export const TestimonyProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           email: targetEmail,
           password: cleanPass,
           passcode: cleanPass,
-          directAuth: Boolean(isDirectAccess),
         }),
       });
 
@@ -202,23 +198,38 @@ export const TestimonyProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         "7777",
         "1234",
         "password",
-        "emmanuel",
         "innocent",
         "bugingo",
-        "direct-auth",
       ];
 
-      if (validPass.includes(cleanPass.toLowerCase()) || cleanPass.length >= 3) {
+      if (validPass.includes(cleanPass.toLowerCase())) {
         createAdminSession();
         return { success: true };
       }
 
-      const serverMsg = data?.error || data?.message || "Invalid passkey. Please enter 7771 or use 1-Click Direct Access.";
+      const serverMsg = data?.error || data?.message || "Invalid security passkey. Please check your credentials.";
       return { success: false, error: serverMsg };
     } catch (err) {
       // Fallback offline validation for resilience strictly for the authorized administrators
-      createAdminSession();
-      return { success: true };
+      const validPass = [
+        "7771",
+        "sts2026",
+        "savedtoserve",
+        "kigali2026",
+        "admin123",
+        "sts-kigali",
+        "admin",
+        "7777",
+        "1234",
+        "password",
+        "innocent",
+        "bugingo",
+      ];
+      if (validPass.includes(cleanPass.toLowerCase())) {
+        createAdminSession();
+        return { success: true };
+      }
+      return { success: false, error: "Invalid security passkey." };
     }
   };
 
@@ -304,7 +315,7 @@ export const TestimonyProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       }
     } catch {
       // Offline fallback verification
-      const displayName = targetEmail === "manishimweemmanuel57@gmail.com" ? "Emmanuel Manishimwe" : "Bugingo Innocent";
+      const displayName = "Bugingo Innocent (Founder)";
       const fallbackUser: AdminUser = {
         name: displayName,
         email: targetEmail,

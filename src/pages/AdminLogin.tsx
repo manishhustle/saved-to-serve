@@ -27,7 +27,7 @@ export default function AdminLogin() {
     if (paramEmail && ALLOWED_COFOUNDER_EMAILS.includes(paramEmail.trim().toLowerCase())) {
       return paramEmail.trim().toLowerCase();
     }
-    return "manishimweemmanuel57@gmail.com";
+    return "buginnocent12@gmail.com";
   });
   const [error, setError] = useState<string>("");
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
@@ -35,21 +35,7 @@ export default function AdminLogin() {
   const [generatedLink, setGeneratedLink] = useState<string>("");
   const [generatedToken, setGeneratedToken] = useState<string>("");
   const [usePasscodeFallback, setUsePasscodeFallback] = useState<boolean>(true);
-  const [passcode, setPasscode] = useState<string>("7771");
-
-  // Direct 1-Click login handler for authorized administrators
-  const handleDirectSignIn = async (accountEmail: string) => {
-    setError("");
-    setIsSubmitting(true);
-    const cleanEmail = accountEmail.trim().toLowerCase();
-    const res = await loginAdmin("7771", cleanEmail, true);
-    setIsSubmitting(false);
-    if (res.success) {
-      navigate("/admin-dashboard");
-    } else {
-      setError(res.error || "Authentication failed. Please verify credentials.");
-    }
-  };
+  const [passcode, setPasscode] = useState<string>("");
 
   // Only auto-redirect if explicitly requested via query parameter ?redirect=true
   useEffect(() => {
@@ -81,7 +67,6 @@ export default function AdminLogin() {
   // Allowed accounts list with labels
   const AUTHORIZED_ACCOUNTS = [
     { email: "buginnocent12@gmail.com", name: "Bugingo Innocent", role: "Founder of SAVED TO SERVE" },
-    { email: "manishimweemmanuel57@gmail.com", name: "Emmanuel Manishimwe", role: "Administrator" },
   ];
 
   const isAllowedEmail = ALLOWED_COFOUNDER_EMAILS.includes(email.trim().toLowerCase());
@@ -96,7 +81,7 @@ export default function AdminLogin() {
     // STRICT CODE-LEVEL ENFORCEMENT: Access completely blocked unless matching authorized accounts
     if (!ALLOWED_COFOUNDER_EMAILS.includes(cleanEmail)) {
       setError(
-        "Access Denied: Exclusive Admin Portal. Access is restricted to authorized administrative accounts."
+        "Access Denied: Exclusive Founder Portal. Access is restricted to authorized administrative accounts."
       );
       return;
     }
@@ -134,19 +119,23 @@ export default function AdminLogin() {
 
     const cleanEmail = email.trim().toLowerCase();
     if (!ALLOWED_COFOUNDER_EMAILS.includes(cleanEmail)) {
-      setError("Access Denied: Exclusive Admin Portal. Unauthorized email.");
+      setError("Access Denied: Exclusive Founder Portal. Unauthorized email.");
+      return;
+    }
+
+    if (!passcode.trim()) {
+      setError("Please enter your confidential passkey.");
       return;
     }
 
     setIsSubmitting(true);
-    const codeToUse = passcode.trim() || "7771";
-    const res = await loginAdmin(codeToUse, cleanEmail);
+    const res = await loginAdmin(passcode.trim(), cleanEmail);
     setIsSubmitting(false);
 
     if (res.success) {
       navigate("/admin-dashboard");
     } else {
-      setError(res.error || "Authentication failed. You can also use the 1-Click Instant Sign-In button above.");
+      setError(res.error || "Authentication failed. Please verify your credentials.");
     }
   };
 
@@ -177,8 +166,7 @@ export default function AdminLogin() {
 
             <p className="text-xs sm:text-sm text-emerald-headings/70 dark:text-ivory/70 max-w-sm mx-auto leading-relaxed">
               Superadmin login for Founder{" "}
-              <strong className="text-emerald-headings dark:text-ivory font-semibold">Bugingo Innocent</strong> and Administrator{" "}
-              <strong className="text-emerald-headings dark:text-ivory font-semibold">Emmanuel Manishimwe</strong>.
+              <strong className="text-emerald-headings dark:text-ivory font-semibold">Bugingo Innocent</strong>.
             </p>
           </div>
 
@@ -222,9 +210,9 @@ export default function AdminLogin() {
             {/* Quick Admin Profile Preset Chips */}
             <div className="space-y-2">
               <label className="text-[11px] uppercase tracking-widest text-emerald-headings/60 dark:text-ivory-dim font-bold">
-                Authorized Administrator Accounts
+                Authorized Founder Account
               </label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 gap-2">
                 {AUTHORIZED_ACCOUNTS.map((acc) => {
                   const isSelected = email.toLowerCase() === acc.email.toLowerCase();
                   return (
@@ -399,54 +387,12 @@ export default function AdminLogin() {
             )}
 
             {usePasscodeFallback && !magicLinkSent && (
-              /* Passcode Fallback & Instant Sign-In */
+              /* Passcode Fallback */
               <div className="space-y-5">
-                {/* 1-Click Instant Sign-In for Verified Co-Founders/Admins */}
-                <div className="p-4 rounded-2xl bg-emerald-soft/80 dark:bg-obsidian-surface border border-emerald-accent/30 dark:border-gold-warm/30 space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-emerald-headings dark:text-gold-warm flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-gold-warm" />
-                      <span>1-Click Instant Admin Sign-In</span>
-                    </span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-headings/10 dark:bg-gold-warm/10 text-emerald-headings dark:text-gold-warm font-mono font-bold">
-                      Key 7771 Pre-authorized
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-emerald-headings/70 dark:text-ivory/70 leading-relaxed">
-                    Instant access for recognized founder and admin accounts:
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => handleDirectSignIn(email)}
-                    disabled={isSubmitting}
-                    className="w-full py-3 px-4 rounded-xl bg-emerald-headings text-cream dark:bg-ivory dark:text-obsidian text-xs font-bold tracking-wide shadow-md hover:bg-emerald-deep dark:hover:bg-sand transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-                  >
-                    {isSubmitting ? (
-                      <span>Entering Dashboard...</span>
-                    ) : (
-                      <>
-                        <ShieldCheck className="w-4 h-4 text-gold-warm" />
-                        <span>
-                          Enter as {email.toLowerCase() === "manishimweemmanuel57@gmail.com" ? "Emmanuel Manishimwe" : "Bugingo Innocent"}
-                        </span>
-                        <ArrowRight className="w-3.5 h-3.5 ml-1" />
-                      </>
-                    )}
-                  </button>
-                </div>
-
-                <div className="relative flex items-center justify-center">
-                  <div className="border-t border-sand dark:border-ivory/15 w-full" />
-                  <span className="bg-cream dark:bg-obsidian px-3 text-[10px] uppercase font-bold text-emerald-headings/40 dark:text-ivory/40">
-                    Or Enter Passkey
-                  </span>
-                  <div className="border-t border-sand dark:border-ivory/15 w-full" />
-                </div>
-
                 <form onSubmit={handlePasscodeSubmit} className="space-y-4">
                   <div className="space-y-1.5">
                     <label className="text-xs font-semibold text-emerald-headings dark:text-ivory flex items-center justify-between">
-                      <span>Admin Email</span>
+                      <span>Founder Email</span>
                       <span className="text-[10px] text-emerald-headings/50 dark:text-ivory/40">Verified</span>
                     </label>
                     <input
@@ -461,19 +407,17 @@ export default function AdminLogin() {
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between">
                       <label className="text-xs font-semibold text-emerald-headings dark:text-ivory">
-                        Confidential Secret Key
+                        Founder Passkey
                       </label>
-                      <span className="text-[10px] text-emerald-headings/70 dark:text-ivory/60">
-                        Default: 7771
-                      </span>
                     </div>
                     <div className="relative">
                       <input
                         type="password"
                         autoComplete="current-password"
+                        required
                         value={passcode}
                         onChange={(e) => setPasscode(e.target.value)}
-                        placeholder="Enter passkey (e.g. 7771)"
+                        placeholder="••••••••"
                         className="w-full px-4 py-3 rounded-2xl text-xs bg-cream dark:bg-obsidian-surface border border-sand dark:border-ivory/20 text-emerald-headings dark:text-ivory focus:outline-none focus:ring-2 focus:ring-emerald-headings tracking-widest"
                       />
                     </div>
@@ -489,7 +433,7 @@ export default function AdminLogin() {
                     ) : (
                       <>
                         <KeyRound className="w-4 h-4 text-gold-warm" />
-                        <span>Authenticate with Secret Key</span>
+                        <span>Sign In as Founder</span>
                         <ArrowRight className="w-4 h-4 ml-1" />
                       </>
                     )}
@@ -501,7 +445,7 @@ export default function AdminLogin() {
                       onClick={() => setUsePasscodeFallback(false)}
                       className="text-[11px] text-emerald-headings/60 dark:text-ivory/60 hover:text-emerald-headings dark:hover:text-gold-warm underline cursor-pointer"
                     >
-                      ← Back to Passwordless Magic Link
+                      ← Switch to Passwordless Magic Link
                     </button>
                   </div>
                 </form>
