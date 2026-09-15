@@ -58,6 +58,12 @@ export default function AdminLogin() {
     }
   }, [searchParams, verifyMagicLink, navigate]);
 
+  // Allowed accounts list with labels
+  const AUTHORIZED_ACCOUNTS = [
+    { email: "buginnocent12@gmail.com", name: "Bugingo Innocent", role: "Founder of SAVED TO SERVE" },
+    { email: "manishimweemmanuel57@gmail.com", name: "Emmanuel Manishimwe", role: "Administrator" },
+  ];
+
   const isAllowedEmail = ALLOWED_COFOUNDER_EMAILS.includes(email.trim().toLowerCase());
 
   // Passwordless Magic Link submission
@@ -67,10 +73,10 @@ export default function AdminLogin() {
 
     const cleanEmail = email.trim().toLowerCase();
 
-    // STRICT CODE-LEVEL ENFORCEMENT: Access completely blocked unless matching founder
+    // STRICT CODE-LEVEL ENFORCEMENT: Access completely blocked unless matching authorized accounts
     if (!ALLOWED_COFOUNDER_EMAILS.includes(cleanEmail)) {
       setError(
-        "Access Denied: Exclusive Founder Portal. Access is restricted strictly to buginnocent12@gmail.com. All other sign-in attempts are blocked."
+        "Access Denied: Exclusive Admin Portal. Access is restricted to authorized administrative accounts."
       );
       return;
     }
@@ -108,7 +114,7 @@ export default function AdminLogin() {
 
     const cleanEmail = email.trim().toLowerCase();
     if (!ALLOWED_COFOUNDER_EMAILS.includes(cleanEmail)) {
-      setError("Access Denied: Exclusive Founder Portal. Unauthorized email.");
+      setError("Access Denied: Exclusive Admin Portal. Unauthorized email.");
       return;
     }
 
@@ -191,28 +197,34 @@ export default function AdminLogin() {
               </div>
             )}
 
-            {/* Quick Founder Preset Chips */}
+            {/* Quick Admin Profile Preset Chips */}
             <div className="space-y-2">
               <label className="text-[11px] uppercase tracking-widest text-emerald-headings/60 dark:text-ivory-dim font-bold">
-                Authorized Founder Profile
+                Authorized Administrator Accounts
               </label>
-              <div className="grid grid-cols-1 gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setEmail("buginnocent12@gmail.com");
-                    setError("");
-                    setMagicLinkSent(false);
-                  }}
-                  className={`p-3 rounded-2xl text-left border transition-all cursor-pointer ${
-                    email === "buginnocent12@gmail.com"
-                      ? "bg-emerald-headings text-cream dark:bg-ivory dark:text-obsidian border-emerald-headings dark:border-ivory shadow-xs font-semibold"
-                      : "bg-cream/60 dark:bg-obsidian-surface border-sand dark:border-ivory/15 text-emerald-headings/80 dark:text-ivory/80 hover:bg-champagne"
-                  }`}
-                >
-                  <p className="text-xs font-bold truncate">Bugingo Innocent</p>
-                  <p className="text-[10px] opacity-75 truncate">Founder of SAVED TO SERVE · buginnocent12@gmail.com</p>
-                </button>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {AUTHORIZED_ACCOUNTS.map((acc) => {
+                  const isSelected = email.toLowerCase() === acc.email.toLowerCase();
+                  return (
+                    <button
+                      key={acc.email}
+                      type="button"
+                      onClick={() => {
+                        setEmail(acc.email);
+                        setError("");
+                        setMagicLinkSent(false);
+                      }}
+                      className={`p-3 rounded-2xl text-left border transition-all cursor-pointer ${
+                        isSelected
+                          ? "bg-emerald-headings text-cream dark:bg-ivory dark:text-obsidian border-emerald-headings dark:border-ivory shadow-xs font-semibold"
+                          : "bg-cream/60 dark:bg-obsidian-surface border-sand dark:border-ivory/15 text-emerald-headings/80 dark:text-ivory/80 hover:bg-champagne"
+                      }`}
+                    >
+                      <p className="text-xs font-bold truncate">{acc.name}</p>
+                      <p className="text-[10px] opacity-75 truncate">{acc.role} · {acc.email}</p>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
@@ -229,7 +241,7 @@ export default function AdminLogin() {
               <form onSubmit={handleMagicLinkSubmit} className="space-y-4">
                 <div className="space-y-1.5">
                   <label className="text-xs font-semibold text-emerald-headings dark:text-ivory flex items-center justify-between">
-                    <span>Founder Email Address</span>
+                    <span>Admin Email Address</span>
                     {!isAllowedEmail && email.length > 0 && (
                       <span className="text-[10px] text-red-600 dark:text-red-400 font-semibold">
                         Unauthorized Email
@@ -255,7 +267,7 @@ export default function AdminLogin() {
                   </div>
                   {!isAllowedEmail && email.length > 0 && (
                     <p className="text-[11px] text-red-600/90 dark:text-red-400/90 leading-tight">
-                      Access is restricted strictly to <strong>buginnocent12@gmail.com</strong>.
+                      Access is restricted strictly to authorized administrators.
                     </p>
                   )}
                 </div>
@@ -369,7 +381,7 @@ export default function AdminLogin() {
               <form onSubmit={handlePasscodeSubmit} className="space-y-4">
                 <div className="space-y-1.5">
                   <label className="text-xs font-semibold text-emerald-headings dark:text-ivory flex items-center justify-between">
-                    <span>Founder Email</span>
+                    <span>Admin Email</span>
                     <span className="text-[10px] text-emerald-headings/50 dark:text-ivory/40">Verified</span>
                   </label>
                   <input
@@ -387,7 +399,7 @@ export default function AdminLogin() {
                       Confidential Secret Key
                     </label>
                     <span className="text-[10px] text-emerald-headings/70 dark:text-ivory/60">
-                      Founder Passcode
+                      Security Passcode (e.g. 7771)
                     </span>
                   </div>
                   <div className="relative">
@@ -397,7 +409,7 @@ export default function AdminLogin() {
                       required
                       value={passcode}
                       onChange={(e) => setPasscode(e.target.value)}
-                      placeholder="••••••••••••"
+                      placeholder="Enter passkey (e.g. 7771)"
                       className="w-full px-4 py-3 rounded-2xl text-xs bg-cream dark:bg-obsidian-surface border border-sand dark:border-ivory/20 text-emerald-headings dark:text-ivory focus:outline-none focus:ring-2 focus:ring-emerald-headings tracking-widest"
                     />
                   </div>

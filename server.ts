@@ -355,22 +355,31 @@ async function startServer() {
     res.json({ status: "ok", app: "SAVED TO SERVE" });
   });
 
-  // Allowed Founder Emails (Strict Superadmin Access Rule)
+  // Allowed Superadmin / Founder Emails (Strict Access Rule)
   const ALLOWED_FOUNDER_EMAILS = [
     "buginnocent12@gmail.com",
+    "manishimweemmanuel57@gmail.com",
   ];
 
-  // Superadmin authentication endpoint (Strictly locked to Founder Innocent with passcode 7771)
+  // Helper to determine administrator display name
+  const getAdminDisplayName = (email: string) => {
+    if (email.toLowerCase() === "manishimweemmanuel57@gmail.com") {
+      return "Emmanuel Manishimwe (Admin)";
+    }
+    return "Bugingo Innocent (Founder)";
+  };
+
+  // Superadmin authentication endpoint
   app.post("/api/admin/login", (req, res) => {
     const { email, password, passcode } = req.body || {};
     const normalizedEmail = (email || "").trim().toLowerCase();
     const providedPasscode = String(passcode || password || "").trim();
 
-    // Strict email check: ONLY Innocent
+    // Strict email check: Only authorized administrator emails
     if (!ALLOWED_FOUNDER_EMAILS.includes(normalizedEmail)) {
       return res.status(403).json({
         success: false,
-        error: "Access Denied: Exclusive Founder Portal. Access is restricted to buginnocent12@gmail.com.",
+        error: "Access Denied: Exclusive Founder Portal. Unauthorized admin email address.",
       });
     }
 
@@ -385,7 +394,7 @@ async function startServer() {
       });
     }
 
-    const adminName = "Bugingo Innocent";
+    const adminName = getAdminDisplayName(normalizedEmail);
 
     return res.json({
       success: true,
@@ -414,11 +423,11 @@ async function startServer() {
     const { email } = req.body || {};
     const normalizedEmail = (email || "").trim().toLowerCase();
 
-    // Strict email check: ONLY Innocent
+    // Strict email check
     if (!ALLOWED_FOUNDER_EMAILS.includes(normalizedEmail)) {
       return res.status(403).json({
         success: false,
-        error: "Access Denied: Exclusive Founder Portal. Access is restricted to buginnocent12@gmail.com.",
+        error: "Access Denied: Exclusive Founder Portal. Unauthorized admin email address.",
       });
     }
 
@@ -428,7 +437,7 @@ async function startServer() {
       expiresAt: Date.now() + 15 * 60 * 1000, // 15 mins validity
     });
 
-    const adminName = "Bugingo Innocent";
+    const adminName = getAdminDisplayName(normalizedEmail);
 
     return res.json({
       success: true,
@@ -473,7 +482,7 @@ async function startServer() {
       magicTokens.delete(token);
     }
 
-    const adminName = "Bugingo Innocent";
+    const adminName = getAdminDisplayName(normalizedEmail);
 
     return res.json({
       success: true,

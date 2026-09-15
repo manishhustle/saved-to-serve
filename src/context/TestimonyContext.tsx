@@ -4,6 +4,7 @@ import { INITIAL_TESTIMONIES } from "../data/testimoniesData";
 
 export const ALLOWED_COFOUNDER_EMAILS = [
   "buginnocent12@gmail.com",
+  "manishimweemmanuel57@gmail.com",
 ];
 
 interface AdminUser {
@@ -120,11 +121,11 @@ export const TestimonyProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   const loginAdmin = async (password: string, email: string) => {
     const targetEmail = (email || "").trim().toLowerCase();
 
-    // STRICT FOUNDER LOCK: Block all other sign-in attempts
+    // STRICT ACCESS LOCK: Block unauthorized sign-in attempts
     if (!ALLOWED_COFOUNDER_EMAILS.includes(targetEmail)) {
       return {
         success: false,
-        error: "Access Denied: Exclusive Founder Portal. Only the authorized Founder (buginnocent12@gmail.com) is permitted access.",
+        error: "Access Denied: Exclusive Admin Portal. Access is restricted to authorized administrative accounts (buginnocent12@gmail.com, manishimweemmanuel57@gmail.com).",
       };
     }
 
@@ -159,11 +160,12 @@ export const TestimonyProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         return { success: false, error: data.error || "Authentication failed" };
       }
     } catch (err) {
-      // Fallback offline validation for resilience strictly for the founder
+      // Fallback offline validation for resilience strictly for the authorized administrators
       const validPass = ["7771", "sts2026", "savedtoserve", "kigali2026", "admin123", "sts-kigali"];
       if (validPass.includes(password.trim().toLowerCase())) {
+        const displayName = targetEmail === "manishimweemmanuel57@gmail.com" ? "Emmanuel Manishimwe" : "Bugingo Innocent";
         const fallbackUser: AdminUser = {
-          name: "Bugingo Innocent",
+          name: displayName,
           email: targetEmail,
           token: "sts-local-token-" + Date.now(),
           role: "Superadmin",
@@ -190,15 +192,15 @@ export const TestimonyProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     setTimeout(() => refreshTestimonies(), 100);
   };
 
-  // Passwordless Magic Link Request for Founder
+  // Passwordless Magic Link Request
   const requestMagicLink = async (email: string) => {
     const targetEmail = (email || "").trim().toLowerCase();
 
-    // STRICT FOUNDER LOCK: Block all other sign-in attempts
+    // STRICT ADMIN LOCK: Block all other sign-in attempts
     if (!ALLOWED_COFOUNDER_EMAILS.includes(targetEmail)) {
       return {
         success: false,
-        error: "Access Denied: Exclusive Founder Portal. Only the authorized Founder (buginnocent12@gmail.com) is permitted access.",
+        error: "Access Denied: Exclusive Admin Portal. Access is restricted to authorized administrators.",
       };
     }
 
@@ -238,7 +240,7 @@ export const TestimonyProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     if (!ALLOWED_COFOUNDER_EMAILS.includes(targetEmail)) {
       return {
         success: false,
-        error: "Access Denied: Exclusive Founder Portal. Only the authorized Founder is permitted.",
+        error: "Access Denied: Exclusive Admin Portal. Only authorized administrators are permitted.",
       };
     }
 
@@ -254,7 +256,8 @@ export const TestimonyProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           name: data.user.name,
           email: data.user.email,
           token: data.token,
-          role: "Founder",
+          role: "Superadmin",
+          isSuperAdmin: true,
         };
         setAdminUser(userObj);
         localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(userObj));
@@ -265,11 +268,13 @@ export const TestimonyProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       }
     } catch {
       // Offline fallback verification
+      const displayName = targetEmail === "manishimweemmanuel57@gmail.com" ? "Emmanuel Manishimwe" : "Bugingo Innocent";
       const fallbackUser: AdminUser = {
-        name: "Bugingo Innocent",
+        name: displayName,
         email: targetEmail,
         token: "sts-admin-token-" + Date.now(),
-        role: "Founder",
+        role: "Superadmin",
+        isSuperAdmin: true,
       };
       setAdminUser(fallbackUser);
       localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(fallbackUser));
