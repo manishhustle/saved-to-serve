@@ -3,56 +3,89 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Radiant Warm Cream for Light Mode */
-  --color-cream: #FFFDF9;
+  /* ========================================================================= */
+  /* SAVED TO SERVE (STS) - OFFICIAL LOGO BRAND PALETTE                        */
+  /* Directly extracted from the organization's official emblem:               */
+  /* • STS Vibrant Restoration Green: #1EB348                                  */
+  /* • STS Warm Earth Brown / Rwandan Clay: #6B3F21                            */
+  /* ========================================================================= */
+
+  /* 1. Official Primary Brand Color: Restoration Green (#1EB348) */
+  --color-sts-green: #1EB348;
+  --color-sts-green-light: #39D667;
+  --color-sts-green-dark: #16963B;
+  --color-sts-green-deep: #0F6B29;
+  --color-sts-green-soft: #E8F8EC;
+  --color-sts-green-muted: #D1F2DA;
+  --color-sts-green-glow: rgba(30, 179, 72, 0.3);
+
+  /* 2. Official Secondary Brand Color: Warm Earth Brown (#6B3F21) */
+  --color-sts-brown: #6B3F21;
+  --color-sts-brown-light: #8F542D;
+  --color-sts-brown-dark: #522F18;
+  --color-sts-brown-deep: #3B2110;
+  --color-sts-brown-soft: #FBF6F1;
+  --color-sts-brown-muted: #EADBD0;
+  --color-sts-brown-glow: rgba(107, 63, 33, 0.25);
+
+  /* 3. Primary Semantic Brand Tokens */
+  --color-brand-primary: #1EB348;
+  --color-brand-primary-hover: #16963B;
+  --color-brand-secondary: #6B3F21;
+  --color-brand-secondary-hover: #522F18;
+  --color-brand-green: #1EB348;
+  --color-brand-brown: #6B3F21;
+
+  /* 4. Radiant Warm Cream & Canvas Surfaces */
+  --color-cream: #FCFAF6;
   --color-cream-light: #FFFFFF;
-  --color-cream-dark: #F7F3EA;
+  --color-cream-dark: #F5EFE6;
 
-  /* Soft Sand & Champagne Tones for Subtle Visual Containers */
-  --color-champagne: #F4EFE6;
-  --color-champagne-light: #F9F6F0;
-  --color-sand: #EDE5D8;
-  --color-sand-muted: #E5DAC7;
-  --color-tan: #EDE5D8;
-  --color-tan-light: #F9F6F0;
-  --color-tan-dark: #DFD2BE;
+  /* 5. Soft Sand & Earth-Tinted Champagne */
+  --color-champagne: #F5EDE3;
+  --color-champagne-light: #FAF5EE;
+  --color-sand: #EAE1D3;
+  --color-sand-muted: #DDD1C0;
+  --color-tan: #EAE1D3;
+  --color-tan-light: #FAF5EE;
+  --color-tan-dark: #D4C3AD;
 
-  /* Rich, Premium Satin Emerald Green for Headings & Accents (#1B4332) */
-  --color-emerald-headings: #1B4332;
-  --color-emerald-deep: #132E22;
-  --color-emerald-accent: #2D6A4F;
-  --color-emerald-bright: #40916C;
-  --color-emerald-soft: #D8F3DC;
+  /* 6. Deep Satin Headings & Logo Green Accents */
+  --color-emerald-headings: #143521;
+  --color-emerald-deep: #0C2316;
+  --color-emerald-accent: #1EB348;  /* Official Logo Green */
+  --color-emerald-bright: #28CF58;
+  --color-emerald-soft: #E8F8EC;    /* Official Logo Green Soft Tint */
 
-  /* Deep Velvet Obsidian (#0B1A13) & Soft Matte Charcoal (#12241B, #162C21) for Dark Mode */
-  --color-obsidian: #0B1A13;
-  --color-obsidian-surface: #11231A;
-  --color-obsidian-card: #162C21;
-  --color-obsidian-border: rgba(245, 245, 240, 0.1);
-  --color-charcoal-matte: #1A3226;
+  /* 7. Deep Velvet Obsidian for Dark Mode */
+  --color-obsidian: #09150D;
+  --color-obsidian-surface: #0E2014;
+  --color-obsidian-card: #142B1B;
+  --color-obsidian-border: rgba(247, 245, 240, 0.1);
+  --color-charcoal-matte: #1A3423;
 
-  /* Elegant Ivory Typography (#F5F5F0) */
-  --color-ivory: #F5F5F0;
-  --color-ivory-muted: rgba(245, 245, 240, 0.76);
-  --color-ivory-dim: rgba(245, 245, 240, 0.52);
+  /* 8. Elegant Ivory Typography */
+  --color-ivory: #F7F5F0;
+  --color-ivory-muted: rgba(247, 245, 240, 0.78);
+  --color-ivory-dim: rgba(247, 245, 240, 0.55);
 
-  /* Gold / Amber warmth */
-  --color-gold-warm: #E2B857;
-  --color-gold-light: #F2D07E;
+  /* 9. Warm Earth Gold Accents Infused with Logo Brown */
+  --color-gold-warm: #6B3F21;
+  --color-gold-light: #8F542D;
 
-  /* Mapped Olive Tokens to seamlessly update all components */
-  --color-olive-950: #0B1A13; /* Deep velvet obsidian */
-  --color-olive-900: #12241B; /* Soft matte charcoal dark surface */
-  --color-olive-850: #162C21; /* Soft matte charcoal card */
-  --color-olive-800: #1B4332; /* Rich satin emerald green */
-  --color-olive-700: #255841;
-  --color-olive-600: #2D6A4F;
-  --color-olive-500: #40916C;
-  --color-olive-400: #52B788;
-  --color-olive-300: #74C69D;
-  --color-olive-200: #D8F3DC;
-  --color-olive-100: #EAF7ED;
-  --color-olive-50: #F6FCF7;
+  /* 10. Mapped Olive Scale Aligned with Logo Restoration Green */
+  --color-olive-950: #09150D;
+  --color-olive-900: #0E2014;
+  --color-olive-850: #142B1B;
+  --color-olive-800: #143521;
+  --color-olive-700: #0F6B29;
+  --color-olive-600: #16963B;
+  --color-olive-500: #1EB348; /* Official Logo Green */
+  --color-olive-400: #39D667;
+  --color-olive-300: #71E592;
+  --color-olive-200: #D1F2DA;
+  --color-olive-100: #E8F8EC;
+  --color-olive-50: #F4FCF6;
 
   /* Editorial & Geometric Typography */
   --font-serif: "Newsreader", "Playfair Display", Georgia, serif;
@@ -64,13 +97,13 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #FFFDF9;
-    color: #1B4332;
+    background-color: #FCFAF6;
+    color: #143521;
   }
 
   html.dark {
-    background-color: #0B1A13;
-    color: #F5F5F0;
+    background-color: #09150D;
+    color: #F7F5F0;
   }
 
   body {

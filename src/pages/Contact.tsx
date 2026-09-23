@@ -39,8 +39,8 @@ export const Contact: React.FC = () => {
     { number: "+250 781 993 342", clean: "250781993342", label: "Secondary Hotline" },
   ];
 
-  const founderEmails = [
-    { email: "buginnocent12@gmail.com", name: "Bugingo Innocent (Founder of SAVED TO SERVE)" },
+  const contactEmails = [
+    { email: "buginnocent12@gmail.com", name: "SAVED TO SERVE Intake & Direct Support" },
   ];
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -369,7 +369,7 @@ export const Contact: React.FC = () => {
                   </p>
                 </div>
 
-                {/* Direct Founder Email Link */}
+                {/* Direct STS Support Email Link */}
                 <div className="p-5 rounded-2xl bg-champagne dark:bg-obsidian-surface border border-emerald-accent/20 dark:border-ivory/15 space-y-3">
                   <div className="flex items-center gap-2 text-xs font-semibold text-emerald-accent dark:text-gold-warm uppercase tracking-wider">
                     <Mail className="w-4 h-4" />
@@ -377,7 +377,7 @@ export const Contact: React.FC = () => {
                   </div>
 
                   <div className="space-y-2">
-                    {founderEmails.map((fe) => (
+                    {contactEmails.map((fe) => (
                       <a
                         key={fe.email}
                         href={`mailto:${fe.email}?subject=SAVED%20TO%20SERVE%20Inquiry`}

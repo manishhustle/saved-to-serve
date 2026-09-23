@@ -22,10 +22,16 @@ import {
   ExternalLink,
   MessageCircle,
   FileCheck,
+  Video,
+  Camera,
+  Film,
+  Image as ImageIcon,
 } from "lucide-react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import DailyVerse from "../components/DailyVerse";
+import TestimonyVideoPlayer from "../components/TestimonyVideoPlayer";
+import AddMediaTestimonyModal from "../components/AddMediaTestimonyModal";
 import { useLanguage } from "../context/LanguageContext";
 import { useTestimonies } from "../context/TestimonyContext";
 import { TestimonyCategory, TestimonyItem } from "../types";
@@ -50,6 +56,8 @@ export const Testimonies: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [activeStory, setActiveStory] = useState<TestimonyItem | null>(null);
   const [showSubmitModal, setShowSubmitModal] = useState<boolean>(false);
+  const [showAddMediaModal, setShowAddMediaModal] = useState<boolean>(false);
+  const [mediaToast, setMediaToast] = useState<string>("");
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   // Dynamic Data Architecture: refresh live collection on mount
@@ -164,15 +172,31 @@ export const Testimonies: React.FC = () => {
               {/* Action Buttons & Founder Portal Shortcut */}
               <div className="flex flex-wrap items-center gap-3 shrink-0">
                 <button
+                  type="button"
+                  onClick={() => setShowAddMediaModal(true)}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-emerald-headings text-cream dark:bg-ivory dark:text-obsidian text-xs font-bold uppercase tracking-wider hover:bg-emerald-deep dark:hover:bg-sand transition-all shadow-md cursor-pointer group"
+                >
+                  <Video className="w-4 h-4 text-gold-warm group-hover:scale-110 transition-transform" />
+                  <Camera className="w-3.5 h-3.5 text-emerald-accent dark:text-gold-warm" />
+                  <span>
+                    {language === "rw"
+                      ? "Ongeraho Amashusho n'Ifoto"
+                      : language === "fr"
+                      ? "Ajouter Vidéo & Photo"
+                      : "Add Video & Photo"}
+                  </span>
+                </button>
+
+                <button
                   onClick={() => setShowSubmitModal(true)}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-emerald-headings text-cream dark:bg-ivory dark:text-obsidian text-xs font-semibold uppercase tracking-wider hover:bg-emerald-deep dark:hover:bg-sand transition-all shadow-xs cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-sand dark:border-ivory/20 bg-cream/70 dark:bg-obsidian-card text-emerald-headings dark:text-ivory text-xs font-semibold uppercase tracking-wider hover:bg-champagne dark:hover:bg-obsidian-surface transition-all shadow-xs cursor-pointer"
                 >
                   <PlusCircle className="w-4 h-4" />
                   <span>
                     {language === "rw"
-                      ? "Tanga Ubuhamya Bwawe"
+                      ? "Tanga Ubuhamya Bwanditse"
                       : language === "fr"
-                      ? "Partager votre témoignage"
+                      ? "Partager par écrit"
                       : "Share Your Story"}
                   </span>
                 </button>
@@ -185,7 +209,7 @@ export const Testimonies: React.FC = () => {
                 </a>
 
                 <Link
-                  to={isAdmin ? "/admin-dashboard" : "/co-founder-portal"}
+                  to={isAdmin ? "/admin-dashboard" : "/admin-login"}
                   className={`inline-flex items-center gap-1.5 px-4 py-3 rounded-full border text-xs font-medium tracking-wider uppercase transition-all ${
                     isAdmin
                       ? "bg-gold-warm/20 text-emerald-headings dark:text-gold-warm border-gold-warm/60 font-semibold shadow-xs"
@@ -193,7 +217,7 @@ export const Testimonies: React.FC = () => {
                   }`}
                 >
                   <Lock className="w-3.5 h-3.5" />
-                  <span>{isAdmin ? "Founder Dashboard" : "Founder Portal"}</span>
+                  <span>{isAdmin ? "Admin Dashboard" : "Admin Portal"}</span>
                 </Link>
               </div>
             </div>
@@ -214,7 +238,7 @@ export const Testimonies: React.FC = () => {
                     ? "Nta nkuru z'amahimbano. Ubuhamya bwose buva mu bikorwa byacu byo ku muhanda no gusura imiryango ku nzu n'inzu i Kigali. Twongeramo ubuhamya bwacu bw'abantu bafashijwe n'umuryango."
                     : language === "fr"
                     ? "Aucun profil fictif. Tous les témoignages proviennent directement de nos maraudes dans les rues de Kigali et de nos visites familiales porte-à-porte. Nous publions nos propres récits de transformation."
-                    : "Zero fake profiles, stock pictures, or template stories. Our foundation rests strictly on the verified testimony of Founder Bugingo Innocent and authenticated recovery journeys reviewed by leadership."}
+                    : "Zero fake profiles, stock pictures, or template stories. Our foundation rests strictly on genuine recovery journeys from street outreach and door-to-door community missions reviewed by leadership."}
                 </p>
               </div>
               <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-accent dark:text-gold-warm shrink-0 self-end sm:self-auto">
@@ -231,10 +255,10 @@ export const Testimonies: React.FC = () => {
               <div className="space-y-2">
                 <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-emerald-accent dark:text-gold-warm">
                   <Sparkles className="w-4 h-4" />
-                  <span>Founding Leader · Verified Baseline</span>
+                  <span>Founding Journey · Grounded in Truth</span>
                 </div>
                 <h2 className="font-serif text-2xl sm:text-3xl font-bold text-emerald-headings dark:text-ivory">
-                  The Founder's Living Testimony
+                  The Story Behind Our Mission
                 </h2>
                 <p className="text-xs sm:text-sm text-emerald-headings/75 dark:text-ivory/70 max-w-2xl leading-relaxed">
                   The mission of SAVED TO SERVE was born from personal redemption. This real, unaltered journey represents the standard of absolute authenticity for our community.
@@ -344,12 +368,53 @@ export const Testimonies: React.FC = () => {
                 </p>
               </div>
 
+              <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
+                <button
+                  type="button"
+                  onClick={() => setShowAddMediaModal(true)}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-headings text-cream dark:bg-ivory dark:text-obsidian text-xs font-bold uppercase tracking-wider hover:bg-emerald-deep dark:hover:bg-sand transition-all shadow-md cursor-pointer group"
+                >
+                  <Video className="w-4 h-4 text-gold-warm group-hover:scale-110 transition-transform" />
+                  <Camera className="w-3.5 h-3.5 text-emerald-accent dark:text-gold-warm" />
+                  <span>+ Add Video & Photo</span>
+                </button>
+
+                <button
+                  onClick={() => setShowSubmitModal(true)}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-sand dark:border-ivory/20 bg-cream/70 dark:bg-obsidian-card text-emerald-headings dark:text-ivory text-xs font-semibold uppercase tracking-wider hover:bg-champagne dark:hover:bg-obsidian-surface transition-all shadow-xs cursor-pointer"
+                >
+                  <PlusCircle className="w-4 h-4" />
+                  <span>Share Written Story</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Founder & Media Studio Banner */}
+            <div className="p-4 sm:p-5 rounded-2xl bg-champagne/60 dark:bg-obsidian-card border border-sand dark:border-ivory/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-2xl bg-emerald-headings dark:bg-ivory text-cream dark:text-obsidian flex items-center justify-center shrink-0 shadow-xs">
+                  <Film className="w-5 h-5 text-gold-warm" />
+                </div>
+                <div>
+                  <h3 className="font-serif text-sm sm:text-base font-bold text-emerald-headings dark:text-ivory flex items-center gap-2">
+                    <span>Testimony Video & Photo Studio</span>
+                    <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold uppercase">
+                      Live
+                    </span>
+                  </h3>
+                  <p className="text-xs text-emerald-headings/70 dark:text-ivory/70">
+                    Upload street outreach recordings, detox milestone videos, and photographs directly to this testimonies page.
+                  </p>
+                </div>
+              </div>
+
               <button
-                onClick={() => setShowSubmitModal(true)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-headings text-cream dark:bg-ivory dark:text-obsidian text-xs font-semibold uppercase tracking-wider hover:bg-emerald-deep transition-all shadow-xs cursor-pointer self-start sm:self-auto"
+                type="button"
+                onClick={() => setShowAddMediaModal(true)}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-headings text-cream dark:bg-ivory dark:text-obsidian text-xs font-bold uppercase tracking-wider hover:bg-emerald-deep dark:hover:bg-sand transition-all shadow-xs cursor-pointer shrink-0"
               >
-                <PlusCircle className="w-4 h-4" />
-                <span>Share Your Recovery Journey</span>
+                <Video className="w-4 h-4 text-gold-warm" />
+                <span>Upload Video & Photo</span>
               </button>
             </div>
 
@@ -415,10 +480,19 @@ export const Testimonies: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="pt-2">
+                <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setShowAddMediaModal(true)}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-headings text-cream dark:bg-ivory dark:text-obsidian text-xs font-bold uppercase tracking-wider hover:bg-emerald-deep dark:hover:bg-sand transition-all shadow-md cursor-pointer"
+                  >
+                    <Video className="w-4 h-4 text-gold-warm" />
+                    <span>Add Video & Photo Story</span>
+                  </button>
+
                   <button
                     onClick={() => setShowSubmitModal(true)}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-headings text-cream dark:bg-ivory dark:text-obsidian text-xs font-semibold uppercase tracking-wider hover:bg-emerald-deep transition-all shadow-xs cursor-pointer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-sand dark:border-ivory/20 text-emerald-headings dark:text-ivory text-xs font-semibold uppercase tracking-wider hover:bg-champagne dark:hover:bg-obsidian-surface transition-all shadow-xs cursor-pointer"
                   >
                     <PlusCircle className="w-4 h-4" />
                     <span>Submit Your Story For Review</span>
@@ -443,6 +517,59 @@ export const Testimonies: React.FC = () => {
                           <span>{item.recoveryDuration}</span>
                         </span>
                       </div>
+
+                      {/* Video Player or Photo Showcase */}
+                      {item.videoUrl ? (
+                        <div className="space-y-2 pt-1">
+                          <div className="flex items-center justify-between text-[11px]">
+                            <span className="inline-flex items-center gap-1 font-bold text-emerald-headings dark:text-gold-warm">
+                              <Video className="w-3.5 h-3.5 text-gold-warm" />
+                              <span>Video Testimony</span>
+                            </span>
+                            {item.imageUrl && (
+                              <span className="inline-flex items-center gap-1 text-[10px] text-emerald-headings/70 dark:text-ivory-dim font-medium">
+                                <Camera className="w-3 h-3 text-gold-warm" />
+                                <span>Photo attached</span>
+                              </span>
+                            )}
+                          </div>
+                          <TestimonyVideoPlayer
+                            videoUrl={item.videoUrl}
+                            poster={item.imageUrl}
+                            title={item.title}
+                          />
+                          {item.imageUrl && (
+                            <div className="mt-2.5 p-2 rounded-xl bg-champagne/40 dark:bg-obsidian-surface/60 border border-sand dark:border-ivory/10 flex items-center gap-3">
+                              <div className="w-14 h-11 rounded-lg overflow-hidden shrink-0 border border-sand dark:border-ivory/15 bg-black/10">
+                                <img
+                                  src={item.imageUrl}
+                                  alt={item.title}
+                                  className="w-full h-full object-cover"
+                                />
+                              </div>
+                              <div className="text-[11px] leading-tight">
+                                <span className="font-semibold text-emerald-headings dark:text-ivory block">
+                                  Recovery Photo
+                                </span>
+                                <span className="text-[10px] text-emerald-headings/60 dark:text-ivory-dim">
+                                  Full portrait in story details
+                                </span>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      ) : item.imageUrl ? (
+                        <div className="pt-1">
+                          <div className="aspect-video w-full rounded-2xl overflow-hidden bg-black/10 border border-sand dark:border-ivory/15">
+                            <img
+                              src={item.imageUrl}
+                              alt={item.title}
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                              loading="lazy"
+                            />
+                          </div>
+                        </div>
+                      ) : null}
 
                       <h3 className="font-serif text-lg font-bold text-emerald-headings dark:text-ivory leading-snug group-hover:text-emerald-accent dark:group-hover:text-gold-warm transition-colors">
                         {item.title}
@@ -618,6 +745,47 @@ export const Testimonies: React.FC = () => {
               </p>
             </div>
 
+            {/* Video Player in Active Story Modal */}
+            {activeStory.videoUrl && (
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold uppercase tracking-wider text-emerald-headings dark:text-gold-warm flex items-center gap-1.5">
+                    <Video className="w-4 h-4 text-gold-warm" />
+                    <span>Watch Video Testimony</span>
+                  </span>
+                  {activeStory.videoFileName && (
+                    <span className="text-[10px] text-emerald-headings/60 dark:text-ivory-dim">
+                      {activeStory.videoFileName}
+                    </span>
+                  )}
+                </div>
+                <TestimonyVideoPlayer
+                  videoUrl={activeStory.videoUrl}
+                  poster={activeStory.imageUrl}
+                  title={activeStory.title}
+                />
+              </div>
+            )}
+
+            {/* Photo in Active Story Modal */}
+            {activeStory.imageUrl && (
+              <div className="space-y-2">
+                {activeStory.videoUrl && (
+                  <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-headings dark:text-gold-warm">
+                    <Camera className="w-4 h-4 text-gold-warm" />
+                    <span>Recovery & Outreach Photograph</span>
+                  </div>
+                )}
+                <div className="aspect-video w-full rounded-2xl overflow-hidden bg-black/10 border border-sand dark:border-ivory/15 shadow-sm">
+                  <img
+                    src={activeStory.imageUrl}
+                    alt={activeStory.name}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+            )}
+
             <blockquote className="p-4 rounded-2xl bg-champagne dark:bg-obsidian-card border-l-4 border-gold-warm italic font-serif text-sm sm:text-base text-emerald-headings dark:text-ivory leading-relaxed">
               "{activeStory.quote}"
             </blockquote>
@@ -675,6 +843,33 @@ export const Testimonies: React.FC = () => {
             </button>
             <ShareStoryForm onSuccess={() => setShowSubmitModal(false)} isModal={true} />
           </div>
+        </div>
+      )}
+
+      {/* Add Video & Photo Media Modal */}
+      <AddMediaTestimonyModal
+        isOpen={showAddMediaModal}
+        onClose={() => setShowAddMediaModal(false)}
+        onSuccess={(testimony) => {
+          setMediaToast(`Video & photo testimony for "${testimony.name}" published to live page!`);
+          refreshTestimonies();
+          setTimeout(() => setMediaToast(""), 5000);
+        }}
+      />
+
+      {/* Floating Success Toast */}
+      {mediaToast && (
+        <div className="fixed bottom-6 right-6 z-50 max-w-md p-4 rounded-2xl bg-emerald-deep text-cream dark:bg-ivory dark:text-obsidian shadow-2xl border border-gold-warm/40 flex items-center justify-between gap-3 animate-in slide-in-from-bottom-5">
+          <div className="flex items-center gap-2.5">
+            <CheckCircle2 className="w-5 h-5 text-gold-warm shrink-0" />
+            <p className="text-xs font-semibold">{mediaToast}</p>
+          </div>
+          <button
+            onClick={() => setMediaToast("")}
+            className="p-1 rounded-full hover:bg-white/10 dark:hover:bg-black/10 cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
         </div>
       )}
 

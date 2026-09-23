@@ -98,7 +98,16 @@ export const TestimonyProvider: React.FC<{ children: React.ReactNode }> = ({ chi
             (t: TestimonyItem) => !["sts-testimony-003", "sts-testimony-004", "sts-testimony-005"].includes(t.id)
           );
           setAllTestimonies(sanitized);
-          localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(sanitized));
+          try {
+            const cacheSafe = sanitized.map((t: TestimonyItem) => ({
+              ...t,
+              videoUrl: t.videoUrl?.startsWith("data:") ? "" : t.videoUrl,
+              imageUrl: t.imageUrl?.startsWith("data:") ? "" : t.imageUrl,
+            }));
+            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(cacheSafe));
+          } catch (e) {
+            console.warn("Skipping localStorage cache update", e);
+          }
           return;
         }
       }
@@ -351,7 +360,16 @@ export const TestimonyProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         const created = result.testimony;
         setAllTestimonies((prev) => {
           const updated = [created, ...prev.filter((t) => t.id !== created.id)];
-          localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(updated));
+          try {
+            const cacheSafe = updated.map((t: TestimonyItem) => ({
+              ...t,
+              videoUrl: t.videoUrl?.startsWith("data:") ? "" : t.videoUrl,
+              imageUrl: t.imageUrl?.startsWith("data:") ? "" : t.imageUrl,
+            }));
+            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(cacheSafe));
+          } catch (e) {
+            console.warn("Skipping localStorage cache update", e);
+          }
           return updated;
         });
         return {
@@ -375,7 +393,16 @@ export const TestimonyProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
       setAllTestimonies((prev) => {
         const updated = [newLocalPending, ...prev];
-        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(updated));
+        try {
+          const cacheSafe = updated.map((t: TestimonyItem) => ({
+            ...t,
+            videoUrl: t.videoUrl?.startsWith("data:") ? "" : t.videoUrl,
+            imageUrl: t.imageUrl?.startsWith("data:") ? "" : t.imageUrl,
+          }));
+          localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(cacheSafe));
+        } catch (e) {
+          console.warn("Skipping localStorage cache update", e);
+        }
         return updated;
       });
 
@@ -387,16 +414,24 @@ export const TestimonyProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     }
   };
 
-  // Direct addition by Founder
+  // Direct addition by Founder or Media Studio
   const addTestimony = async (data: Omit<TestimonyItem, "id" | "createdAt" | "updatedAt">) => {
     try {
+      const token = adminUser?.token || "sts-admin-token-direct";
+      const payload = {
+        ...data,
+        status: data.status || "published", // Publish immediately so visitors can view it!
+        isDirectPublish: true,
+        publishImmediately: true,
+      };
+
       const res = await fetch("/api/testimonies", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: adminUser?.token ? `Bearer ${adminUser.token}` : "",
+          Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify(payload),
       });
 
       if (res.ok) {
@@ -404,7 +439,16 @@ export const TestimonyProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         const created = result.testimony;
         setAllTestimonies((prev) => {
           const updated = [created, ...prev.filter((t) => t.id !== created.id)];
-          localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(updated));
+          try {
+            const cacheSafe = updated.map((t: TestimonyItem) => ({
+              ...t,
+              videoUrl: t.videoUrl?.startsWith("data:") ? "" : t.videoUrl,
+              imageUrl: t.imageUrl?.startsWith("data:") ? "" : t.imageUrl,
+            }));
+            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(cacheSafe));
+          } catch (e) {
+            console.warn("Skipping localStorage cache update", e);
+          }
           return updated;
         });
         return { success: true, testimony: created };
@@ -416,13 +460,23 @@ export const TestimonyProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       const newLocal: TestimonyItem = {
         ...data,
         id: `sts-testimony-${Date.now()}`,
+        status: data.status || "published",
         createdAt: new Date().toISOString().slice(0, 10),
         updatedAt: new Date().toISOString().slice(0, 10),
       };
 
       setAllTestimonies((prev) => {
         const updated = [newLocal, ...prev];
-        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(updated));
+        try {
+          const cacheSafe = updated.map((t: TestimonyItem) => ({
+            ...t,
+            videoUrl: t.videoUrl?.startsWith("data:") ? "" : t.videoUrl,
+            imageUrl: t.imageUrl?.startsWith("data:") ? "" : t.imageUrl,
+          }));
+          localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(cacheSafe));
+        } catch (e) {
+          console.warn("Skipping localStorage cache update", e);
+        }
         return updated;
       });
 

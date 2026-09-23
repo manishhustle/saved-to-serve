@@ -1,5 +1,23 @@
 [
   {
+    "id": "sts-testimony-1790148497801",
+    "name": "Mutesi Aline",
+    "title": "From Isolation to Youth Leadership in Kimisagara",
+    "category": "Youth Mentorship",
+    "recoveryDuration": "2 Years Clean",
+    "location": "Kimisagara, Kigali",
+    "quote": "Saved to Serve gave me back my voice and my family.",
+    "fullStory": "After two years in recovery, I now teach youth workshops in Kigali.",
+    "imageUrl": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1200&q=80",
+    "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+    "videoFileName": "aline_testimony.mp4",
+    "isAnonymous": false,
+    "status": "published",
+    "isFeatured": false,
+    "createdAt": "2026-09-23",
+    "updatedAt": "2026-09-23"
+  },
+  {
     "id": "sts-testimony-002",
     "name": "Bugingo Innocent",
     "title": "From the Grip of Substances to Reaching Homes Door-to-Door in Kigali",
@@ -13,6 +31,24 @@
     "isFeatured": true,
     "authorEmail": "buginnocent12@gmail.com",
     "createdAt": "2026-08-18"
+  },
+  {
+    "id": "sts-testimony-101",
+    "name": "Jean-Claude Hakizimana",
+    "title": "A Light in the Alleyways of Nyamirambo: 3 Years Free from Substances",
+    "category": "Addiction Recovery",
+    "recoveryDuration": "3 Years Clean & Rebuilding",
+    "location": "Nyamirambo, Nyarugenge, Kigali",
+    "quote": "I walked these streets with my head down in shame for five years. Today, through SAVED TO SERVE, I return with an open heart to bring meals, medical referrals, and living hope to brothers still trapped.",
+    "fullStory": "My descent into chemical dependency started during a period of deep family crisis and unemployment in Kigali. At first, it was an escape from emotional pain; soon, it became a daily prison that consumed every coin, alienated my siblings, and stripped away my self-respect.\n\nThe turning point arrived on a rainy Tuesday morning in Nyamirambo when Bugingo Innocent and the outreach brothers from SAVED TO SERVE approached me. Instead of judgment, they offered a warm meal, clean clothes, and a listening ear. They stayed beside me during clinical detox at Caraes Ndera and walked with me through every agonizing stage of withdrawal.\n\nNow, after three years of sustained sobriety, I lead door-to-door visits in the very neighborhoods where I once hid. We provide ongoing brotherhood, job skills mentoring, and spiritual grounding. This video and photo are proof that no life in Kigali is too broken to be redeemed.",
+    "scriptureOrAnchor": "Isaiah 61:1 — 'He has sent me to bind up the brokenhearted, to proclaim freedom for the captives.'",
+    "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+    "videoFileName": "kigali_street_outreach_testimony.mp4",
+    "videoFileSize": "3.8 MB",
+    "imageUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=80",
+    "status": "published",
+    "isFeatured": true,
+    "authorEmail": "buginnocent12@gmail.com",
+    "createdAt": "2026-09-20"
   }
 ]
-

@@ -257,8 +257,8 @@ export const HumuraHub: React.FC = () => {
               </h1>
 
               <p className="text-sm sm:text-base text-cream/80 dark:text-ivory/80 leading-relaxed">
-                Free practical books, vocational manuals, relapse prevention blueprints, and mental wellness workbooks curated by Founder{" "}
-                <strong className="text-white dark:text-gold-warm font-semibold">Bugingo Innocent (Founder of SAVED TO SERVE)</strong> and Rwandan clinical specialists.
+                Free practical books, vocational manuals, relapse prevention blueprints, and mental wellness workbooks curated by the{" "}
+                <strong className="text-white dark:text-gold-warm font-semibold">SAVED TO SERVE team</strong> and Rwandan clinical specialists.
               </p>
             </div>
 

@@ -71,6 +71,8 @@ export interface TestimonyItem {
   audioUrl?: string;
   audioFileName?: string;
   videoUrl?: string;
+  videoFileName?: string;
+  videoFileSize?: string;
   attachmentUrl?: string;
   attachmentName?: string;
   attachmentType?: string;

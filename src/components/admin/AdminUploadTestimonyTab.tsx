@@ -24,7 +24,9 @@ import {
   User,
   HeartHandshake,
   Download,
+  Film,
 } from "lucide-react";
+import TestimonyVideoPlayer from "../TestimonyVideoPlayer";
 import { useTestimonies } from "../../context/TestimonyContext";
 import { TestimonyCategory, TestimonyItem } from "../../types";
 
@@ -69,6 +71,8 @@ export const AdminUploadTestimonyTab: React.FC<Props> = ({ onSuccess, onNotify }
   const [audioFileName, setAudioFileName] = useState<string>("");
 
   const [videoUrl, setVideoUrl] = useState<string>("");
+  const [videoFileName, setVideoFileName] = useState<string>("");
+  const [videoFileSize, setVideoFileSize] = useState<string>("");
 
   const [attachmentUrl, setAttachmentUrl] = useState<string>("");
   const [attachmentName, setAttachmentName] = useState<string>("");
@@ -92,6 +96,7 @@ export const AdminUploadTestimonyTab: React.FC<Props> = ({ onSuccess, onNotify }
   const masterFileInputRef = useRef<HTMLInputElement | null>(null);
   const photoInputRef = useRef<HTMLInputElement | null>(null);
   const audioInputRef = useRef<HTMLInputElement | null>(null);
+  const videoInputRef = useRef<HTMLInputElement | null>(null);
   const docInputRef = useRef<HTMLInputElement | null>(null);
 
   // Helper to format file size
@@ -157,7 +162,29 @@ export const AdminUploadTestimonyTab: React.FC<Props> = ({ onSuccess, onNotify }
       return;
     }
 
-    // 3. If Audio file (Voice Testimony recording)
+    // 3. If Video file (.mp4, .webm, .mov, .m4v, .mkv)
+    if (
+      fType.startsWith("video/") ||
+      fName.endsWith(".mp4") ||
+      fName.endsWith(".webm") ||
+      fName.endsWith(".mov") ||
+      fName.endsWith(".m4v") ||
+      fName.endsWith(".mkv")
+    ) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const dataUrl = e.target?.result as string;
+        setVideoUrl(dataUrl);
+        setVideoFileName(fName);
+        setVideoFileSize(fSize);
+        setIsProcessingFile(false);
+        setAutoFillNotice(`Video testimony "${fName}" (${fSize}) uploaded. Preview player loaded below.`);
+      };
+      reader.readAsDataURL(file);
+      return;
+    }
+
+    // 4. If Audio file (Voice Testimony recording)
     if (fType.startsWith("audio/") || fName.endsWith(".mp3") || fName.endsWith(".wav") || fName.endsWith(".m4a") || fName.endsWith(".ogg")) {
       const reader = new FileReader();
       reader.onload = (e) => {
@@ -302,6 +329,22 @@ export const AdminUploadTestimonyTab: React.FC<Props> = ({ onSuccess, onNotify }
     setAutoFillNotice("Loaded outreach template. You can now tweak the details or upload media.");
   };
 
+  const handleVideoFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const fName = file.name;
+    const fSize = formatFileSize(file.size);
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const dataUrl = event.target?.result as string;
+      setVideoUrl(dataUrl);
+      setVideoFileName(fName);
+      setVideoFileSize(fSize);
+      setAutoFillNotice(`Video file "${fName}" (${fSize}) selected for testimony.`);
+    };
+    reader.readAsDataURL(file);
+  };
+
   // Submit Handler
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -342,6 +385,8 @@ export const AdminUploadTestimonyTab: React.FC<Props> = ({ onSuccess, onNotify }
         audioUrl: audioUrl || undefined,
         audioFileName: audioFileName || undefined,
         videoUrl: videoUrl.trim() || undefined,
+        videoFileName: videoFileName || undefined,
+        videoFileSize: videoFileSize || undefined,
         attachmentUrl: attachmentUrl || undefined,
         attachmentName: attachmentName || undefined,
         attachmentType: attachmentType || undefined,
@@ -963,22 +1008,90 @@ export const AdminUploadTestimonyTab: React.FC<Props> = ({ onSuccess, onNotify }
               )}
             </div>
 
-            {/* Attachment 4: Video Link */}
+            {/* Attachment 4: Video Testimony Uploader & Player */}
             <div className="rounded-2xl border border-sand dark:border-ivory/15 p-4 bg-champagne/30 dark:bg-obsidian-surface/30 space-y-3">
-              <span className="text-xs font-bold text-emerald-headings dark:text-ivory flex items-center gap-1.5">
-                <Video className="w-4 h-4 text-emerald-headings" />
-                <span>Video Testimony Link (Optional)</span>
-              </span>
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-emerald-headings dark:text-ivory flex items-center gap-1.5">
+                  <Video className="w-4 h-4 text-emerald-headings" />
+                  <span>Video Testimony (File Upload or Stream)</span>
+                </span>
+                {videoUrl && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setVideoUrl("");
+                      setVideoFileName("");
+                      setVideoFileSize("");
+                    }}
+                    className="text-[11px] text-rose-500 hover:text-rose-600 flex items-center gap-1 cursor-pointer"
+                  >
+                    <Trash2 className="w-3 h-3" />
+                    <span>Remove Video</span>
+                  </button>
+                )}
+              </div>
+
+              {/* Hidden file picker */}
               <input
-                type="text"
-                value={videoUrl}
-                onChange={(e) => setVideoUrl(e.target.value)}
-                placeholder="https://youtube.com/watch?v=... or Vimeo link"
-                className="w-full px-4 py-2.5 rounded-xl text-xs bg-white dark:bg-obsidian border border-sand dark:border-ivory/20 text-emerald-headings dark:text-ivory focus:outline-none focus:border-emerald-accent"
+                ref={videoInputRef}
+                type="file"
+                accept="video/*,.mp4,.webm,.mov,.m4v,.mkv"
+                onChange={handleVideoFileChange}
+                className="hidden"
               />
-              <p className="text-[10px] text-emerald-headings/60 dark:text-ivory/60">
-                Paste link to YouTube, Vimeo, or video stream for public viewing.
-              </p>
+
+              {videoUrl ? (
+                <div className="space-y-2">
+                  <TestimonyVideoPlayer videoUrl={videoUrl} title="Admin Uploaded Video Preview" />
+                  <div className="flex items-center justify-between text-[11px] text-emerald-headings/70 dark:text-ivory/70">
+                    <span className="font-semibold truncate max-w-[200px]">
+                      {videoFileName || "Video ready for publication"}
+                    </span>
+                    {videoFileSize && (
+                      <span className="px-2 py-0.5 rounded-md bg-emerald-headings/10 dark:bg-ivory/10 text-[10px]">
+                        {videoFileSize}
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => videoInputRef.current?.click()}
+                      className="text-emerald-headings dark:text-gold-warm font-semibold underline cursor-pointer"
+                    >
+                      Change Video File
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  <button
+                    type="button"
+                    onClick={() => videoInputRef.current?.click()}
+                    className="w-full py-4 rounded-xl border border-dashed border-emerald-accent/40 hover:border-emerald-accent bg-white dark:bg-obsidian text-xs text-emerald-headings dark:text-ivory flex items-center justify-center gap-2 cursor-pointer transition-all group"
+                  >
+                    <Film className="w-4 h-4 text-gold-warm group-hover:scale-110 transition-transform" />
+                    <span className="font-bold">Upload Video Testimony File (.mp4, .webm, .mov)</span>
+                  </button>
+
+                  <div className="relative flex items-center justify-center">
+                    <div className="border-t border-sand dark:border-ivory/15 w-full" />
+                    <span className="bg-champagne/30 dark:bg-obsidian-surface/30 px-2 text-[10px] uppercase font-bold text-emerald-headings/40 dark:text-ivory/40">
+                      Or Link Stream (YouTube / Vimeo / CDN)
+                    </span>
+                    <div className="border-t border-sand dark:border-ivory/15 w-full" />
+                  </div>
+
+                  <input
+                    type="text"
+                    value={videoUrl}
+                    onChange={(e) => setVideoUrl(e.target.value)}
+                    placeholder="https://youtube.com/watch?v=... or direct video link"
+                    className="w-full px-4 py-2.5 rounded-xl text-xs bg-white dark:bg-obsidian border border-sand dark:border-ivory/20 text-emerald-headings dark:text-ivory focus:outline-none focus:border-emerald-accent"
+                  />
+                  <p className="text-[10px] text-emerald-headings/60 dark:text-ivory/60">
+                    Upload street interview clips, rehabilitation graduation videos, or paste YouTube/Vimeo links.
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         </div>

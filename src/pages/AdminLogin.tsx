@@ -157,16 +157,15 @@ export default function AdminLogin() {
 
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-soft dark:bg-obsidian-card border border-emerald-accent/30 dark:border-ivory/15 text-xs font-semibold uppercase tracking-wider text-emerald-headings dark:text-gold-warm shadow-xs">
               <ShieldCheck className="w-4 h-4 text-emerald-accent dark:text-gold-warm" />
-              <span>Superadmin Portal · Founder Access</span>
+              <span>Admin Portal · Secure Access</span>
             </div>
 
             <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-emerald-headings dark:text-ivory">
-              Superadmin Portal
+              Administrator Portal
             </h1>
 
             <p className="text-xs sm:text-sm text-emerald-headings/70 dark:text-ivory/70 max-w-sm mx-auto leading-relaxed">
-              Superadmin login for Founder{" "}
-              <strong className="text-emerald-headings dark:text-ivory font-semibold">Bugingo Innocent</strong>.
+              Secure portal for SAVED TO SERVE leadership and outreach administration.
             </p>
           </div>
 
@@ -210,7 +209,7 @@ export default function AdminLogin() {
             {/* Quick Admin Profile Preset Chips */}
             <div className="space-y-2">
               <label className="text-[11px] uppercase tracking-widest text-emerald-headings/60 dark:text-ivory-dim font-bold">
-                Authorized Founder Account
+                Authorized Account
               </label>
               <div className="grid grid-cols-1 gap-2">
                 {AUTHORIZED_ACCOUNTS.map((acc) => {

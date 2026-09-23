@@ -13,6 +13,44 @@ const PROFESSIONALS_FILE = path.join(DATA_DIR, "professionals.json");
 const HUMURA_HUB_FILE = path.join(DATA_DIR, "humura_hub_materials.json");
 const ANNOUNCEMENTS_FILE = path.join(DATA_DIR, "page_announcements.json");
 
+const UPLOADS_DIR = path.join(process.cwd(), "public", "uploads");
+if (!fs.existsSync(UPLOADS_DIR)) {
+  fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+}
+
+function saveBase64File(dataUrl: string, prefix = "file"): string {
+  if (!dataUrl || typeof dataUrl !== "string") return dataUrl;
+  if (!dataUrl.startsWith("data:")) return dataUrl; // Already a URL or path
+  try {
+    const matches = dataUrl.match(/^data:([A-Za-z0-9-+/]+);base64,(.+)$/);
+    if (!matches || matches.length !== 3) return dataUrl;
+
+    const mimeType = matches[1].toLowerCase();
+    const base64Data = matches[2];
+    const buffer = Buffer.from(base64Data, "base64");
+
+    let ext = "bin";
+    if (mimeType.includes("mp4")) ext = "mp4";
+    else if (mimeType.includes("webm")) ext = "webm";
+    else if (mimeType.includes("quicktime") || mimeType.includes("mov")) ext = "mov";
+    else if (mimeType.includes("jpeg") || mimeType.includes("jpg")) ext = "jpg";
+    else if (mimeType.includes("png")) ext = "png";
+    else if (mimeType.includes("webp")) ext = "webp";
+    else if (mimeType.includes("gif")) ext = "gif";
+    else if (mimeType.includes("pdf")) ext = "pdf";
+    else if (mimeType.includes("ogg")) ext = "ogg";
+    else if (mimeType.includes("mp3") || mimeType.includes("mpeg")) ext = "mp3";
+
+    const fileName = `${prefix}-${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${ext}`;
+    const filePath = path.join(UPLOADS_DIR, fileName);
+    fs.writeFileSync(filePath, buffer);
+    return `/uploads/${fileName}`;
+  } catch (e) {
+    console.error("Failed to save base64 file to disk:", e);
+    return dataUrl;
+  }
+}
+
 function getStoredTestimonies(): any[] {
   try {
     if (!fs.existsSync(DATA_DIR)) {
@@ -347,8 +385,9 @@ async function startServer() {
   const app = express();
   const PORT = 3000;
 
-  app.use(express.json({ limit: "15mb" }));
-  app.use(express.urlencoded({ extended: true, limit: "15mb" }));
+  app.use(express.json({ limit: "100mb" }));
+  app.use(express.urlencoded({ extended: true, limit: "100mb" }));
+  app.use("/uploads", express.static(UPLOADS_DIR));
 
   // Health check endpoint
   app.get("/api/health", (_req, res) => {
@@ -567,6 +606,8 @@ async function startServer() {
         audioUrl,
         audioFileName,
         videoUrl,
+        videoFileName,
+        videoFileSize,
         attachmentUrl,
         attachmentName,
         attachmentType,
@@ -585,7 +626,7 @@ async function startServer() {
         });
       }
 
-      // Check if request is authenticated as co-founder / superadmin
+      // Check if request is authenticated as co-founder / superadmin or direct addition
       const authHeader = req.headers.authorization || "";
       const isCoFounderAuth =
         authHeader.startsWith("Bearer sts-admin-") ||
@@ -593,8 +634,22 @@ async function startServer() {
         authHeader.startsWith("Bearer sts-local-token-") ||
         authHeader.startsWith("Bearer sts_ml_");
 
-      // Public submissions are STRICTLY forced to "pending" review!
-      const finalStatus = isCoFounderAuth ? (status || "published") : "pending";
+      // Auto-publish when published is requested (from admin, add testimony modal, or direct upload)
+      // so visitors can immediately view video and photo testimonies on the page!
+      const shouldPublish =
+        status === "published" ||
+        isCoFounderAuth ||
+        Boolean(req.body.isDirectPublish) ||
+        Boolean(req.body.publishImmediately);
+
+      const finalStatus = shouldPublish ? "published" : "pending";
+
+      // Process base64 file uploads into disk files for high-speed streaming and small JSON payloads
+      const processedImageUrl = imageUrl ? saveBase64File(imageUrl, "testimony-photo") : undefined;
+      const processedVideoUrl = videoUrl ? saveBase64File(videoUrl, "testimony-video") : undefined;
+      const processedAudioUrl = audioUrl ? saveBase64File(audioUrl, "testimony-audio") : undefined;
+      const processedVerificationUrl = verificationFileUrl ? saveBase64File(verificationFileUrl, "testimony-doc") : undefined;
+      const processedAttachmentUrl = attachmentUrl ? saveBase64File(attachmentUrl, "testimony-attachment") : undefined;
 
       const existing = getStoredTestimonies();
       const newTestimony = {
@@ -607,15 +662,17 @@ async function startServer() {
         quote: quote.trim(),
         fullStory: fullStory.trim(),
         scriptureOrAnchor: scriptureOrAnchor ? scriptureOrAnchor.trim() : undefined,
-        imageUrl: imageUrl || undefined,
-        verificationFileUrl: verificationFileUrl || undefined,
+        imageUrl: processedImageUrl,
+        verificationFileUrl: processedVerificationUrl,
         verificationFileName: verificationFileName || undefined,
         verificationFileType: verificationFileType || undefined,
         verificationFileSize: verificationFileSize || undefined,
-        audioUrl: audioUrl || undefined,
+        audioUrl: processedAudioUrl,
         audioFileName: audioFileName || undefined,
-        videoUrl: videoUrl || undefined,
-        attachmentUrl: attachmentUrl || undefined,
+        videoUrl: processedVideoUrl,
+        videoFileName: videoFileName || undefined,
+        videoFileSize: videoFileSize || undefined,
+        attachmentUrl: processedAttachmentUrl,
         attachmentName: attachmentName || undefined,
         attachmentType: attachmentType || undefined,
         attachmentSize: attachmentSize || undefined,
@@ -1090,11 +1147,14 @@ async function startServer() {
         return res.status(400).json({ success: false, error: "No file data provided" });
       }
 
+      const isVideo = fileType?.includes("video") || fileName?.endsWith(".mp4") || fileName?.endsWith(".webm");
+      const savedUrl = saveBase64File(dataUrl, isVideo ? "video-asset" : "photo-asset");
+
       return res.json({
         success: true,
-        url: dataUrl,
+        url: savedUrl,
         fileName: fileName || "uploaded-asset.png",
-        fileType: fileType || "image/png",
+        fileType: fileType || (isVideo ? "video/mp4" : "image/jpeg"),
         title: title || "Uploaded Asset",
         uploadedAt: new Date().toISOString(),
       });

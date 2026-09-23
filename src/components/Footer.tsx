@@ -43,8 +43,8 @@ export const Footer: React.FC = () => {
       <div className="bg-obsidian-surface border-b border-ivory/10 py-8 px-6">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-gold-warm/15 border border-gold-warm/30 flex items-center justify-center shrink-0">
-              <Hospital className="w-6 h-6 text-gold-warm" />
+            <div className="w-12 h-12 rounded-2xl bg-sts-brown/25 border border-sts-brown/40 flex items-center justify-center shrink-0">
+              <Hospital className="w-6 h-6 text-sts-brown-light" />
             </div>
             <div>
               <h4 className="font-serif font-bold text-lg text-ivory mb-1">
@@ -59,7 +59,7 @@ export const Footer: React.FC = () => {
           <div className="flex items-center md:justify-end gap-3">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 bg-emerald-accent hover:bg-emerald-headings text-ivory px-6 py-3 rounded-full text-xs font-bold tracking-widest uppercase transition-all shadow-sm"
+              className="inline-flex items-center gap-2 bg-sts-green hover:bg-sts-green-dark text-white px-6 py-3 rounded-full text-xs font-bold tracking-widest uppercase transition-all shadow-md shadow-sts-green/20"
             >
               <PhoneCall className="w-4 h-4" />
               <span>{t.nav.emergency}</span>
@@ -87,7 +87,7 @@ export const Footer: React.FC = () => {
               </span>
             </div>
 
-            <p className="font-serif italic text-ivory text-base leading-snug border-l-2 border-emerald-bright pl-4 py-0.5">
+            <p className="font-serif italic text-ivory text-base leading-snug border-l-2 border-sts-green pl-4 py-0.5">
               "{t.motto}"
             </p>
 
@@ -96,8 +96,8 @@ export const Footer: React.FC = () => {
             </p>
 
             {/* Promise of Absolute Truth Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-obsidian-card border border-emerald-accent/40 text-emerald-soft text-xs font-medium">
-              <ShieldCheck className="w-4 h-4" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-obsidian-card border border-sts-green/40 text-sts-green-light text-xs font-medium">
+              <ShieldCheck className="w-4 h-4 text-sts-green" />
               <span>{t.footer.truthBadge}</span>
             </div>
           </div>

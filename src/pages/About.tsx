@@ -156,10 +156,10 @@ export const About: React.FC = () => {
             </h3>
             <p className="text-emerald-deep/80 dark:text-ivory/70 text-base">
               {language === "rw"
-                ? "Bugingo Innocent ahora yiteguye kwakira buri wese nta kwishisha."
+                ? "Ikipe yacu n'abajyanama b'inararibonye bahora biteguye kwakira buri wese nta kwishisha."
                 : language === "fr"
-                ? "Bugingo Innocent se tient toujours prêt à vous écouter avec bienveillance."
-                : "Bugingo Innocent remains on the ground in Kigali, ready to walk with you."}
+                ? "Notre équipe de terrain et nos mentors dévoués se tiennent toujours prêts à vous écouter avec bienveillance."
+                : "Our frontline team and peer counselors remain on the ground in Kigali, ready to walk with you."}
             </p>
             <div className="pt-2">
               <Link

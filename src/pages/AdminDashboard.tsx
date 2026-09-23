@@ -27,6 +27,9 @@ import {
   ArrowRight,
   Stethoscope,
   Layers,
+  Video,
+  Film,
+  Image as ImageIcon,
 } from "lucide-react";
 import { useTestimonies } from "../context/TestimonyContext";
 import { TestimonyItem, TestimonyCategory } from "../types";
@@ -220,7 +223,7 @@ export default function AdminDashboard() {
             </div>
 
             <p className="text-xs sm:text-sm text-cream/80 max-w-2xl leading-relaxed pt-1">
-              Authenticated Superadmin: <strong className="text-cream">{adminUser.name}</strong> ({adminUser.email}).
+              Authenticated Administrator: <strong className="text-cream">{adminUser.name}</strong> ({adminUser.email}).
               Full management privileges enabled: verify testimonies, register professional psychologists and doctors, publish books & skill guides to HUMURA Hub, and upload assets across the platform.
             </p>
           </div>
@@ -649,6 +652,18 @@ export default function AdminDashboard() {
                         <span className="px-2.5 py-1 rounded-full bg-emerald-soft dark:bg-obsidian-surface text-emerald-headings dark:text-ivory text-[11px] font-medium">
                           {item.category}
                         </span>
+                        {item.videoUrl && (
+                          <span className="px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-700 dark:text-blue-300 text-[10px] font-bold flex items-center gap-1 border border-blue-500/20">
+                            <Video className="w-3 h-3" />
+                            <span>Video</span>
+                          </span>
+                        )}
+                        {item.imageUrl && (
+                          <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold flex items-center gap-1 border border-emerald-500/20">
+                            <ImageIcon className="w-3 h-3" />
+                            <span>Photo</span>
+                          </span>
+                        )}
                       </div>
 
                       {item.isFeatured && (

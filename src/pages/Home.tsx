@@ -25,9 +25,10 @@ export const Home: React.FC = () => {
         <div className="flex justify-center mb-6">
           <SavedToServeLogo className="w-24 h-24 sm:w-28 sm:h-28 drop-shadow-2xl" animated />
         </div>
-        <p className="text-[11px] uppercase tracking-[0.3em] text-cream/70 mb-6 font-semibold">
-          {t.subLocation}
-        </p>
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sts-green/20 border border-sts-green/40 text-sts-green-light text-[11px] font-bold tracking-widest uppercase mb-6">
+          <span className="w-2 h-2 rounded-full bg-sts-green animate-pulse" />
+          <span>{t.subLocation}</span>
+        </div>
         <h1 className="font-serif text-4xl sm:text-5xl md:text-7xl leading-[1.08] text-cream tracking-tight mb-8 max-w-4xl mx-auto">
           {t.motto}
         </h1>
@@ -37,14 +38,14 @@ export const Home: React.FC = () => {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 bg-cream text-olive-950 hover:bg-cream-dark px-10 py-4 text-xs sm:text-sm tracking-widest uppercase font-bold transition-all transform hover:-translate-y-0.5 rounded-full shadow-lg"
+            className="inline-flex items-center gap-2 bg-sts-green hover:bg-sts-green-dark text-white px-10 py-4 text-xs sm:text-sm tracking-widest uppercase font-bold transition-all transform hover:-translate-y-0.5 rounded-full shadow-xl shadow-sts-green/25"
           >
             <span>{t.home.getHelpBtn}</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
           <Link
             to="/programs"
-            className="inline-block border border-cream/50 text-cream/90 hover:bg-cream/10 px-10 py-4 text-xs sm:text-sm tracking-widest uppercase transition-colors rounded-full font-medium"
+            className="inline-block border border-sts-brown-light/40 text-cream/90 hover:bg-sts-brown/20 px-10 py-4 text-xs sm:text-sm tracking-widest uppercase transition-colors rounded-full font-medium"
           >
             {t.home.ourProgramsBtn}
           </Link>
@@ -158,7 +159,7 @@ export const Home: React.FC = () => {
 
             <Link
               to="/testimonies"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-emerald-headings text-cream dark:bg-ivory dark:text-obsidian text-xs font-semibold uppercase tracking-wider hover:bg-emerald-deep dark:hover:bg-sand transition-all shadow-xs self-start md:self-end shrink-0"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-sts-green hover:bg-sts-green-dark text-white text-xs font-bold uppercase tracking-wider transition-all shadow-xs hover:shadow-md hover:shadow-sts-green/20 self-start md:self-end shrink-0"
             >
               <span>Explore All Testimonies</span>
               <ArrowRight className="w-4 h-4" />
